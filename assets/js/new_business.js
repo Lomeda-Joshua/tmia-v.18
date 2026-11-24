@@ -739,26 +739,8 @@ $(document).ready( function () {
     type:"POST",
     url:"fetch_customer_type.php",
     success: function(data) {
-    
-      let options = '<option value="">PLEASE SELECT</option>';
-
-      // Iterate over JSON objects and build <option> elements
-      $.each(data, function(index, item) {
-        options += `<option value="${item.Customer_TID}">${item.Customer_Type}</option>`;
-      });
-
-      // Inject populated options into dropdown
-      $("#cbogroup").html(options);
-
-      // Pre-select province code if available
-      if (cmcode !== null && cmcode !== '') {
-        $("#cbogroup").val(cmcode);
-      }
-
-      // Force Select2 to refresh its display
-      $("#cbogroup").trigger('change.select2');
-
-
+      $("#cbogroup").html(data);
+      $("#cbogroup").trigger("change.select2");
     }
   });
 
@@ -1084,7 +1066,7 @@ $(document).ready( function () {
     autoclose: true,
     format:'dd-MM-yyyy',
     todayHighlight : true
-  });
+  }).datepicker("setDate", new Date());
 
   $("#dpissuedate").datepicker({
     autoclose: true,
@@ -1295,6 +1277,48 @@ function LoadTransactionData() {
   viewexpiring = false;
 }
 //======================================//
+
+//============== COPY CELL delegation and function ============//
+// Event delegation: works after paging, sorting, searching, and AJAX redraws
+$('#table_trans tbody').on('click', 'td.copy-cell', function () {
+    var value = table.cell(this).data();   // raw data, not the HTML
+    copyToClipboard(value, this);
+});
+
+
+function copyToClipboard(text, cellElement) {
+    text = String(text).trim();
+
+    function done() {
+        var $cell = $(cellElement);
+
+        // avoid stacking multiple badges on rapid clicks
+        if ($cell.find('.copied-text').length) return;
+
+        // visual feedback
+        $cell.addClass('copied');
+
+        var $msg = $('<span class="copied-text">Copied!</span>');
+        $cell.append($msg);
+
+        setTimeout(function () {
+            $msg.fadeOut(200, function () { $(this).remove(); });
+            $cell.removeClass('copied');
+        }, 1000);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+    } else {
+        // Fallback for plain http:// (common on internal systems)
+        var $temp = $('<textarea>').val(text).appendTo('body').select();
+        document.execCommand('copy');
+        $temp.remove();
+        done();
+    }
+}
+//======================================//
+
 
 //============== Customer List ============//
 function LoadCustomerData() {
@@ -5053,30 +5077,30 @@ $(document).on("click", "#btnsubmit", function () {
   }
 
   const vehicleValidation = [
-    { key: "vin", selector: "#txtvin", message: "Please fill out VIN." },
-    { key: "make", selector: "#txtmake", message: "Please fill out Make." },
-    { key: "model", selector: "#txtmodel", message: "Please fill out Model." },
-    { key: "modelyear", selector: "#txtmodelyear", message: "Please fill out Model Year." },
-    { key: "color", selector: "#txtcolor", message: "Please fill out Color." },
-    { key: "engineno", selector: "#txtengineno", message: "Please fill out Engine No." },
-    // { key: "orderno", selector: "#txtorderno", message: "Please fill out Order No." },
-    // { key: "orderstatus", selector: "#txtorderstatus", message: "Please fill out Order Status." },
-    { key: "paidprice", selector: "#txtsrp", message: "Please fill out Paid Price." },
-    { key: "vsidate", selector: "#dpvsidate", message: "Please fill out VSI Date." },
-    { key: "reldate", selector: "#dpreldate", message: "Please fill out Released Date." },
-    // { key: "techdate", selector: "#dptechdate", message: "Please fill out Technical Date." },
-    // { key: "msalecode", selector: "#txtmsalecode", message: "Please fill out Model Sales Code." },
-    { key: "variant", selector: "#txtvariant", message: "Please fill out Variant." },
-    { key: "bodytype", selector: "#cbobodytype", message: "Please fill out Body Type." },
-    { key: "transmission", selector: "#txttransmission", message: "Please fill out Power Transmission." },
-    { key: "fueltype", selector: "#cbofueltype", message: "Please fill out Fuel Type." },
-    { key: "seats", selector: "#txtseats", message: "Please fill out Seats." },
-    // { key: "unloadweight", selector: "#txtunloadweight", message: "Please fill out Unloaded Weight." },
-    // { key: "maxweight", selector: "#txtmaxweight", message: "Please fill out Maximum Weight." },
-    { key: "prodclass", selector: "#cboprodclass", message: "Please fill out Product Classification." },
-    { key: "owntype", selector: "#cboowntype", message: "Please fill out Owner Type." },
-    { key: "voname", selector: "#txtvoname", message: "Please fill out Vehicle Owner Name." },
-    { key: "mpname", selector: "#txtmpname", message: "Please fill out Marketing Professional." }
+    // { key: "vin", selector: "#txtvin", message: "Please fill out VIN." },
+    // { key: "make", selector: "#txtmake", message: "Please fill out Make." },
+    // { key: "model", selector: "#txtmodel", message: "Please fill out Model." },
+    // { key: "modelyear", selector: "#txtmodelyear", message: "Please fill out Model Year." },
+    // { key: "color", selector: "#txtcolor", message: "Please fill out Color." },
+    // { key: "engineno", selector: "#txtengineno", message: "Please fill out Engine No." },
+    // // { key: "orderno", selector: "#txtorderno", message: "Please fill out Order No." },
+    // // { key: "orderstatus", selector: "#txtorderstatus", message: "Please fill out Order Status." },
+    // { key: "paidprice", selector: "#txtsrp", message: "Please fill out Paid Price." },
+    // { key: "vsidate", selector: "#dpvsidate", message: "Please fill out VSI Date." },
+    // { key: "reldate", selector: "#dpreldate", message: "Please fill out Released Date." },
+    // // { key: "techdate", selector: "#dptechdate", message: "Please fill out Technical Date." },
+    // // { key: "msalecode", selector: "#txtmsalecode", message: "Please fill out Model Sales Code." },
+    // { key: "variant", selector: "#txtvariant", message: "Please fill out Variant." },
+    // { key: "bodytype", selector: "#cbobodytype", message: "Please fill out Body Type." },
+    // { key: "transmission", selector: "#txttransmission", message: "Please fill out Power Transmission." },
+    // { key: "fueltype", selector: "#cbofueltype", message: "Please fill out Fuel Type." },
+    // { key: "seats", selector: "#txtseats", message: "Please fill out Seats." },
+    // // { key: "unloadweight", selector: "#txtunloadweight", message: "Please fill out Unloaded Weight." },
+    // // { key: "maxweight", selector: "#txtmaxweight", message: "Please fill out Maximum Weight." },
+    // { key: "prodclass", selector: "#cboprodclass", message: "Please fill out Product Classification." },
+    // { key: "owntype", selector: "#cboowntype", message: "Please fill out Owner Type." },
+    // { key: "voname", selector: "#txtvoname", message: "Please fill out Vehicle Owner Name." },
+    // { key: "mpname", selector: "#txtmpname", message: "Please fill out Marketing Professional." }
   ];
 
   if (!runValidation(vehicleValidation.map(v => ({
@@ -5193,7 +5217,7 @@ $(document).on("click", "#btnsubmit", function () {
       } else {
         swal({
           title: "Error",
-          text: "Failed to save the record.",
+          text: result.error || result.message || "Failed to save the record.",
           type: "error",
           confirmButtonColor: "#DD6B55",
           confirmButtonText: "OK"

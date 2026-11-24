@@ -213,10 +213,13 @@ include_once __DIR__ . '/../includes/sidebar.php';
 
         <header class="dashboard-header">
           <h1>Client Milestones Overview</h1>
-          <p>March 2026 • Personal & Asset Milestones</p>
+          <p><?php echo date('F Y') ?> &bull; Personal &amp; Asset Milestones</p>
         </header>
 
         <div class="row">
+
+         
+
 
 
           <!-- Birthdays -->
