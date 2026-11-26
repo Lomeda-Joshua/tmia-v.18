@@ -272,7 +272,22 @@
                 <div class="help-block with-errors"></div>
               </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
+                <div class="form-group">
+                  <label for="dpFilterSelect">Filter</label>
+                  <select id="dpFilterSelect" class="form-control input-sm" data-error="Insurance Staff is required.">
+                    <option Value="trans_date" selected>Transaction date</option>
+                    <option Value="issue_date">Issue date</option>
+                    <option Value="incep_date">Start Inception date</option>
+                    <option Value="polexpire_date">Policy Expiration date</option>
+                  </select>
+                </div>
+                <small class="text-muted d-block">
+                    <i class="fas fa-info-circle"></i> Filters the records base on selection then date
+                  </small>
+                <div class="help-block with-errors"></div>
+            </div>
+            <div class="col-md-2">
               <div class="form-group">
                 <label for="dpdatefrom">Date From</label>
                 <div class="input-group date">
@@ -284,7 +299,7 @@
                 <div class="help-block with-errors"></div>
               </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
               <div class="form-group">
                 <label for="dpdateto">Date To</label>
                 <div class="input-group date">
@@ -305,7 +320,7 @@
         </div>
         <div class="row">
           <div class="btnactionud pull-right" hidden>
-            <button type="button" id="btnPolicyStatusList" class="btn btn-box-tool" style="font-size: 15px !important;" data-toggle="tooltip" title="Expiring and policy status"><i class="fa fa-list"></i> Expiring Soon</button>
+            <button type="button" id="btnPolicyStatusList" class="btn btn-box-tool" data-toggle="tooltip" title="Expiring and policy status" style="font-size: 15px !important; background-color:red !important; color:white !important;" ><i class="fa fa-list"></i> Expiring Soon</button>
             <button type="button" id="btnnblist" class="btn btn-box-tool" style="font-size: 15px !important;" data-toggle="tooltip" title="New Business Expired & Expiring Soon (90Days)"><i class="fa fa-list"></i> NB Expired & 90D</button>
             <button type="button" id="btnadd" class="btn btn-box-tool" style="font-size: 15px !important;"><i class="fa fa-plus"></i> Add New</button>
           </div>
@@ -317,14 +332,13 @@
             <tr class="tableheader">
               <th>No.</th>
               <th>Insurance No.</th>
-              <th>Trans. Date & Time</th>
-              <th>Status</th>
-              <th>Customer No.</th>
+              <th style="background-color: #87CEEB; color:black;">Trans. Date & Time</th>
+              <th style="background-color:red; color:white;">Status</th>
+              <th style="background-color:#E5E500; color:black;">Customer No.</th>
               <th>Customer Name</th>
               <th>Contact No.</th>
               <th>VIN</th>
-              <th>CS No.</th>
-              <th>Plate No.</th>
+              <th>CS No./Plate No.</th>
               <th>Model</th>
               <th>Variant</th>
               <th>Insurance Partner</th>
@@ -1179,7 +1193,7 @@
               <div class="page" id="page4">
                 <div class="box box-solid">
                   <div class="box-header with-border">
-                    <h2 class="box-title"><i class="fa fa-building-shield"></i> Insurer Information</h2>
+                    <h2 class="box-title"><i class="fa fa-building-shield"></i>Insurer Information</h2>
                   </div>
                   <div class="box-body" style="max-width:100%;"> 
                     <div class="insurer-info">
@@ -1207,7 +1221,7 @@
                               <div class="col-md-4">
                                     <div class="form-group">
                                       <label for="cboprevinsco">Previous Insurance Company *</label>
-                                      <input type="text" id="cboprevinsco" class="form-control input-sm clearable-s"
+                                      <input type="text" id="cboprevinsco" class="form-control input-sm clearable-s cboprevinsco"
                                         placeholder="Previous insurance company" autocomplete="off" readonly>
                                       <div class="help-block with-errors"></div>
                                   </div>
@@ -1237,13 +1251,13 @@
                           </div>
                           <div class="row">
                             <div class="col-md-6">
-                              <div class="form-group">
-                                <label for="dpstartdate">Start / Inception Date *</label>
+                               <div class="form-group">
+                                <label for="dpissuedate">Issue Date *</label>
                                 <div class="input-group date">
                                   <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                   </div>
-                                  <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
+                                  <input id="dpissuedate" type="text" class="form-control input-sm pull-right" required="required" data-error="Issue Date is required.">
                                 </div>
                                 <div class="help-block with-errors"></div>
                               </div>
@@ -1258,13 +1272,13 @@
                           </div>
                           <div class="row">
                             <div class="col-md-6">
-                              <div class="form-group">
-                                <label for="dpissuedate">Issue Date *</label>
+                               <div class="form-group">
+                                <label for="dpstartdate">Inception Date *</label>
                                 <div class="input-group date">
                                   <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                   </div>
-                                  <input id="dpissuedate" type="text" class="form-control input-sm pull-right" required="required" data-error="Issue Date is required.">
+                                  <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
                                 </div>
                                 <div class="help-block with-errors"></div>
                               </div>
@@ -1276,7 +1290,7 @@
                                   <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                   </div>
-                                  <input id="dppexpiredate" type="text" class="form-control input-sm pull-right" required="required" data-error="Expiration Date is required.">
+                                  <input id="dppexpiredate" type="text" class="form-control input-sm pull-right dppexpiredate" required="required" data-error="Expiration Date is required.">
                                 </div>
                                 <div class="help-block with-errors"></div>
                               </div>
@@ -1421,7 +1435,7 @@
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">VIN:
                                 </th>
                                 <td style="width: 32%;">
-                                  <input type="text" id="txtvin" class="form-control input-sm" style="width: 100%;"
+                                  <input type="text" id="txtvin" class="form-control input-sm txtvin" style="width: 100%;"
                                     data-error="VIN is required." disabled>
                                 </td>
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">

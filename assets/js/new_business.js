@@ -1877,17 +1877,17 @@ function LoadVehicleInfo() {
           }
         }
 
-        $("#txtvin").val(value.VIN);
-        $("#txtmake").val(value.Make);
-        $("#txtmodel").val(value.Model);
-        $("#txtmodelyear").val(value.Model_Year);
-        $("#txtcolor").val(value.Color);
-        $("#txtengineno").val(value.Engine_No);
+        $("#txtvin, .txtvin").val(value.VIN);
+        $("#txtmake, .txtmake").val(value.Make);
+        $("#txtmodel, .txtmodel").val(value.Model);
+        $("#txtmodelyear, .txtmodelyear").val(value.Model_Year);
+        $("#txtcolor, .txtcolor").val(value.Color);
+        $("#txtengineno, .txtengineno").val(value.Engine_No);
         $("#txtcsno").val(value.CS_No);
         $("#txtplateno").val(value.Plate_No);
         // $("#txtorderno").val(value.Order_No);
         // $("#txtorderstatus").val(value.Order_Status);
-        $("#txtsrp").val(NumberFormat(value.SRP));
+        $("#txtsrp, #txtVehiclePrice, .txtVehiclePrice").val( "Php " + NumberFormat(value.SRP));   
         
         // Safe date handling
         if (value.VSI_Date) {
@@ -4047,10 +4047,11 @@ const parseSafeDate = (value) => {
 
 $(document).on("changeDate", "#dpreldate", function () {
   const reldate = parseSafeDate($(this).val());
-
+  
   if (reldate) {
     $("#dpstartdate").datepicker("setDate", reldate);
   }
+
 });
 
 $(document).on("changeDate", "#dpstartdate", function () {

@@ -1199,6 +1199,10 @@
                                   </div>
                                   <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
                                 </div>
+                                 <small class="text-muted d-block">
+                                        <i class="fas fa-info-circle"></i>Inception date may base on vehicle release date. 
+                                        <strong>Issue date</strong>,
+                                  </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
@@ -1211,6 +1215,10 @@
                                   </div>
                                   <input id="dppexpiredate" type="text" class="form-control input-sm pull-right" required="required" data-error="Expiration Date is required.">
                                 </div>
+                                    <small class="text-muted d-block">
+                                        <i class="fas fa-info-circle"></i>Policy expiration is based on 
+                                        <strong>Issue date</strong>,
+                                    </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
@@ -1353,7 +1361,7 @@
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">VIN:
                                 </th>
                                 <td style="width: 32%;">
-                                  <input type="text" id="txtvin" class="form-control input-sm" style="width: 100%;"
+                                  <input type="text" id="txtvin" class="form-control input-sm txtvin" style="width: 100%;"
                                     data-error="VIN is required." disabled>
                                 </td>
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">
