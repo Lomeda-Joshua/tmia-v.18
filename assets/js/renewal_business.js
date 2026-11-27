@@ -31,6 +31,7 @@ var activeVehTab;
 
 // CUstom flags added
 var renewal_flag = 0;
+let searchFlag = 0;
 
 
 ///////////////////////// FIRST LOAD SCRIPT ////////////////////////////////////
@@ -697,6 +698,68 @@ $(document).ready( function () {
   });
 
 
+  /* MODAL SHOW SEARCH MODAL EXCEL FILE */
+  $("#modal-search-policies").iziModal({
+    title: 'Search policies',
+    subtitle: 'List of searched policies.',
+    headerColor: '#198754',
+    icon: 'fa-solid fa-chart-bar',
+    iconColor: '#fcfbfb',
+    textColor: '#fcfbfb',
+    zindex: 9999,
+    width: 1500,
+    padding: 20,
+    radius: 10,
+    focusInput: true,
+    loop: true,
+    arrowKeys: true,
+    navigateCaption: true,
+    navigateArrows: true, // Boolean, 'closeToModal', 'closeScreenEdge'
+    //history: true,
+    //restoreDefaultContent: true,
+    fullscreen: true,
+    // openFullscreen: true,
+    overlay: true,
+    overlayClose: false,
+    overlayColor: 'rgba(0, 0, 0, 0.4)',
+    transitionIn: 'bounceInDown',
+    transitionOut: 'bounceOutDown',
+    transitionInOverlay: 'fadeIn',
+    transitionOutOverlay: 'fadeOut',
+    onResize: function (modal) {
+      // console.log(modal.modalHeight);
+    },
+    afterRender: function (modal) {
+      // modal.open();
+    }
+  });
+
+  $(document).on('fullscreen', '#modal-search-policies', function (e, modal) {
+    // console.log('Fullscreen: '+modal.isFullscreen);
+  });
+
+  $(document).on('opening', '#modal-search-policies', function (e) {
+    //console.dir(e);=
+  });
+
+  $(document).on('opened', '#modal-search-policies', function (e) {
+    $(".iziModal-wrap").scrollTop(0);
+  });
+
+  $(document).on('closing', '#modal-search-policies', function (e) {
+    // Fix accessibility warning: blur focused element before aria-hidden is set
+    if (document.activeElement) {
+      document.activeElement.blur();
+    }
+  });
+
+
+  $(document).on('closed', '#modal-search-policies', function (e) {
+    //console.dir(e);
+  });
+  /* END MODAL SHOW SEARCH MODAL EXCEL FILE */
+
+
   /* MODAL UPLOAD EXCEL FILE */
   $("#modal-upload").iziModal({
     title: 'Upload Excel File',
@@ -1042,12 +1105,48 @@ $(document).ready( function () {
   //======= Load pick upon selection Insurance Type =====//
   $(document).on("change", "#cboinstype", function () {
         let instype = $(this).val(); 
-        console.log(instype) ;
+        console.log('inst ytpe',instype);
         let instypeText = $(this).find("option:selected").text().trim();
 
         loadInsuranceCompanies(instype);   
         $("#cboinstype_summary").val(instypeText);
   });
+
+  /**
+   *  
+   *  Dynamic change on summary input  
+   **/
+  $(document).on("change", "#cboinsco", function () {
+    let value_input = $(this).val();
+    $("#cboinsco_summary").val(value_input);
+  });
+
+  $(document).on("change", "#dpstartdate", function () {
+    let value_input = $(this).val();
+    $("#dpstartdate_summary").val(value_input);
+  });
+
+  $(document).on("change", "#txtpolicyno", function () {
+    let value_input = $(this).val();
+    $("#txtpolicyno_summary").val(value_input);
+  });
+
+  $(document).on("change", "#dpissuedate", function () {
+    let value_input = $(this).val();
+    $("#dpissuedate_summary").val(value_input);
+  });
+
+
+  $(document).on("change", "#cbomortgage", function () {
+    let value_input = $(this).val();
+    $("#cbomortgage_summary").val(value_input);
+  });
+
+  $(document).on("change", "#dppexpiredate", function () {
+    let value_input = $(this).val();
+    $("#dppexpiredate_summary").val(value_input);
+  });
+  /////////// End Filter on Renewal of business ///////////
 
   //======= Insurance =====//
   // $.ajax({
@@ -1946,9 +2045,6 @@ function LoadInsurerInfo(insuranceno) {
         $("#cbomortgage_summary, .cbomortgage_summary").val(value.Mortgage);
         $(".dpstartdate_summary").val(value.Start_Date);
         
-
-        console.log(value);
-
         // Safe date handling
         if (value.Issue_Date) {
           const safeIDate = new Date(value.Issue_Date);
@@ -1982,6 +2078,109 @@ function LoadInsurerInfo(insuranceno) {
 }
 
 
+
+$(document).ready(function () {
+
+  const $filter = $('#dpFilterSelect');
+  let dpfiltervalue = $filter.val(); // value on page load
+   
+  $filter.on('change', function () {
+    dpfiltervalue = $(this).val();
+  });
+  
+  $('#btnsearch').on('click', function (e) {
+    e.preventDefault(); // Prevent form submission if inside a <form>
+    dpfiltervalue = $filter.val(); // current selection
+
+    console.log('selected:', dpfiltervalue);
+
+    let table_searched = $('#trans_searched_values').DataTable({
+      language: {
+        processing: "Loading Transaction List..."
+      },
+      processing: true,
+      serverSide: false,
+      searching: false,
+      destroy: true,
+      pageLength: 10,
+      responsive: true,
+      autoWidth: false,
+      ajax: {
+        url: 'dpfilter_searched_filter.php',
+        type: "POST",
+        data: function (d) {
+          d.datefrom = $('#dpdatefrom').val();
+          d.dateto = $('#dpdateto').val();
+          d.dpfilterval = dpfiltervalue;
+        }
+      },                                   // <-- closes ajax
+      columns: [
+        { data: "Insurance_No", name: "Insurance_No", defaultContent: "- - -" },        
+        { data: "Customer_No", name: "Customer_No", defaultContent: "- - -" },        
+        
+        // Conditional columns: shown only when the value matches
+        { data: 'Trans_Date', name: 'Trans_Date'},
+        { data: 'Issue_Date', name: 'Issue_Date' },
+        // { data: 'Start_Date',   visible: dpfiltervalue === 'incep_date' },
+        // { data: 'Policy_Expiration',   visible: dpfiltervalue === 'polexpire_date' },
+
+        { data: "Full_Name", name: "Full_Name", defaultContent: "- - -" },
+        { data: "Contact_No", name: "Contact number", defaultContent: "- - -" },
+        { data: "VIN", name: "VIN", defaultContent: "- - -" },
+        { data: "CS_No", name: "VIN", defaultContent: "- - -" },
+        { data: "Insurance_Company", name: "Insurance_Company", defaultContent: "- - -" },
+        { data: "ISE_Name", name: "ISE_Name", defaultContent: "- - -" },
+        { data: "MP_Name", name: "MP_Name", defaultContent: "- - -" },
+      ],
+      columnDefs: [
+        {
+          render: function (data, type, row, meta) {
+            // Use plain text for sorting, searching, and export
+            if (type !== 'display') {
+              return typeof data === 'string' ? stripHtml(data) : data;
+            }
+
+            const maxLength = 30;
+            if (typeof data !== 'string') return data;
+
+            // Cell contains HTML (e.g. status badges): return as-is, no truncation
+            if (/<[a-z][\s\S]*>/i.test(data)) {
+              return data;
+            }
+
+            if (data.length > maxLength) {
+              const truncated = data.substring(0, maxLength) + '...';
+              const safe = escapeAttr(data);
+              return `<span class="popup-data" title="${safe}" data-full="${safe}">${escapeAttr(truncated)}</span>`;
+            }
+
+            return data;
+          }
+        }
+      ]
+    });
+    
+    // Show only the date column that matches the selection
+    table_searched.column(2).visible(dpfiltervalue === 'trans_date');
+    table_searched.column(3).visible(dpfiltervalue === 'issue_date');
+
+    // Your search logic here 
+    $('#modal-search-policies').iziModal('open');
+
+  });
+
+  // Realign columns once the modal is visible
+  $(document).on('opened', '#modal-search-policies', function () {
+    $('#trans_searched_values').DataTable().columns.adjust();
+  });
+
+
+  function escapeAttr(value) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(value).replace(/[&<>"']/g, (ch) => map[ch]);
+  }
+
+});
 
 $('#modal-show-expiring-policies').on('opened', initExpiringTable);
 
@@ -2027,7 +2226,6 @@ function initExpiringTable() {
               d.datefrom = $('#dpdatefrom').val();
               d.dateto = $('#dpdateto').val();
               d.chkall = $('#chkall').is(':checked') ? 1 : 0;
-              d.dpFilter = $('#dpFilterSelect').val();
             }
           },                                   // <-- closes ajax
           columns: [
@@ -2112,6 +2310,7 @@ function initExpiringTable() {
               name: "Insurance_Company",
               defaultContent: "- - -"
             },
+
           ],
           columnDefs: [
             {
@@ -2209,7 +2408,6 @@ function initExpiringTable() {
                 d.datefrom = $('#dpdatefrom').val();
                 d.dateto = $('#dpdateto').val();
                 d.chkall = $('#chkall').is(':checked') ? 1 : 0;
-                d.dpFilter = $('#dpFilterSelect').val();
               }
             },                                   // <-- closes ajax
             columns: [
@@ -2389,7 +2587,6 @@ function initExpiringTable() {
                 d.datefrom = $('#dpdatefrom').val();
                 d.dateto = $('#dpdateto').val();
                 d.chkall = $('#chkall').is(':checked') ? 1 : 0;
-                d.dpFilter = $('#dpFilterSelect').val();
               }
             },                                   // <-- closes ajax
             columns: [
@@ -2530,7 +2727,6 @@ function initExpiringTable() {
               d.datefrom = $('#dpdatefrom').val();
               d.dateto = $('#dpdateto').val();
               d.chkall = $('#chkall').is(':checked') ? 1 : 0;
-              d.dpFilter = $('#dpFilterSelect').val();
             }
           },                                   // <-- closes ajax
           columns: [
@@ -2761,9 +2957,6 @@ function LoadCustomerInfo() {
 
 // Loading of previous insurance details
 function LoadPreviousInsuranceCo(data) {
-
-  console.log(data)
-
   // 1. Guard check: Ensure data exists and is an array with items
   if (!Array.isArray(data) || data.length === 0) {
     console.warn("No insurance history data available.");
@@ -2777,8 +2970,8 @@ function LoadPreviousInsuranceCo(data) {
   // 5. Automatically pre-select values from the LATEST entry into the dropdowns & inputs
   if (latestItem) {
     // Set dropdown values & trigger Select2 updates
-    $("#cboinstype, #cboinstype_summary").val(latestItem.Insurance_Type).trigger('change.select2');
-    $("#cboinsco, #cboprevinsco, #cboinsco_summary").val(latestItem.Insurance_Type).trigger('change.select2');
+    $("#cboinstype, .cboinstype_summary").val(latestItem.Insurance_Type).trigger('change.select2');
+    $("#cboinsco, #cboprevinsco, .cboinsco_summary").val(latestItem.Insurance_Type).trigger('change.select2');
     $("#cbomortgage, #cbomortgage_summary, .cbomortgage").val(latestItem.Mortgage).trigger('change.select2');
 
     // Set text inputs & date fields from the latest record
@@ -2839,11 +3032,11 @@ function LoadCustomerEDAFSAPInfo() {
           $(".customer-individual").fadeOut();
           $(".birth-date").fadeOut();
         }
-        $("#txtcustname").val(value.Full_Name);
-        $("#txtcustfname").val(value.First_Name);
-        $("#txtcustmname").val(value.Middle_Name);
-        $("#txtcustlname").val(value.Last_Name);
-        $("#txtcustsname").val(value.Suffix_Name);
+          $("#txtcustname, .txtcustname").val(value.Full_Name);
+          $("#txtcustfname, .txtcustfname").val(value.First_Name);
+          $("#txtcustmname, .txtcustmname").val(value.Middle_Name);
+          $("#txtcustlname, .txtcustlname").val(value.Last_Name);
+          $("#txtcustsname, .txtcustsname").val(value.Suffix_Name);
 
         // Safe date handling
         if (value.Birth_Date) {

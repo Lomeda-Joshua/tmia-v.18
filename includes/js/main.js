@@ -45,6 +45,9 @@ $.ajax({
             document.getElementById("mymenuchild1").children[1].style.display="block";
             /*=== Reports == */
             document.getElementById("mymenuchild2").children[0].style.display="block";
+
+            /*=== Accounting == */
+            document.getElementById("mymenuchild3").children[0].style.display="block";
             break;
         default:
             //SHOW CHILD
@@ -62,6 +65,9 @@ $.ajax({
             document.getElementById("mymenuchild1").children[1].style.display="block";
             /*=== Reports == */
             document.getElementById("mymenuchild2").children[0].style.display="block";
+
+            /*=== Accounting == */
+            document.getElementById("mymenuchild3").children[0].style.display="block";
             break;
         }
     }

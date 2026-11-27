@@ -260,7 +260,7 @@
       <div class="box-header with-border">
         <div class="row">
           <div class="col-md-12">
-            <div class="col-md-4">
+            <div class="col-md-3">
               <div class="form-group">
                 <label for="txtsearch">Search </label>
                 <div class="input-group input-group-sm">
@@ -311,9 +311,18 @@
                 <div class="help-block with-errors"></div>
               </div>
             </div>
-            <div class="col-md-2">
-              <div style="padding: 10px 0; width: 85px;">
-                <label id="btnrefresh" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa-solid fa-rotate"></i> Refresh</label>
+            <div class="col-md-3">
+              <div class="row d-flex" style="gap: 12px;">
+                  <div style="padding: 10px 0; width: 85px;">
+                    <label id="btnsearch" class="btn btn-box-tool" style="font-size: 15px !important; display: block;">
+                      <i class="fa-solid fa-rotate"></i> Search
+                    </label>
+                  </div>
+                  <div style="padding: 10px 0; width: 85px;">
+                    <label id="btnrefresh" class="btn btn-box-tool" style="font-size: 15px !important; display: block;">
+                      <i class="fa-solid fa-rotate"></i> Refresh
+                    </label>
+                  </div>
               </div>
             </div>
           </div>
@@ -385,6 +394,7 @@
       </div>
     </div>
     <!-- END MODAL MODIFY ISE -->
+
     <!-- MODAL ADD -->
     <div id="modal-add" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
       <div class="box box-solid">
@@ -1592,6 +1602,7 @@
       </div>
     </div>
     <!-- END MODAL ADD -->
+
     <!-- MODAL CUSTOMER LIST -->
     <div id="modal-customerlist" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
       <div class="box">
@@ -1693,6 +1704,7 @@
       </div>
     </div>
     <!-- END MODAL CUSTOMER LIST -->
+
     <!-- MODAL VEHICLE LIST -->
     <div id="modal-vehiclelist" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
       <div class="box">
@@ -2270,83 +2282,123 @@
     <!-- END MODAL NB LIST -->
 
 
-       <!-- Added Showing policy expiration -->
-        <style>
-          #modal-show-expiring-policies .iziModal-header-title,
-          #modal-show-expiring-policies .iziModal-header-subtitle {
-            color: #fff !important;
-          }
-        </style>
+    <!-- Added Showing policy expiration -->
+    <style>
+      #modal-show-expiring-policies .iziModal-header-title,
+      #modal-show-expiring-policies .iziModal-header-subtitle {
+        color: #fff !important;
+      }
+    </style>
 
-        <!-- MODAL SHOW EXPIRING POLICIES -->
-        <div id="modal-show-expiring-policies" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
-          <div class="box">
-            <div class="box-body">
+    <!-- MODAL SHOW EXPIRING POLICIES -->
+    <div id="modal-show-expiring-policies" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
+      <div class="box">
+        <div class="box-body">
 
-              <ul class="nav nav-tabs approvaltab">
-                <li class="active"><a href="#before_expiration" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase;">90 days before expiration <span id="before_expiration_no">0</span></a></li>
-                <li class=""><a href="#expired" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase !important;">Expired <span id="expired_tab">0</span></a></li>
-                <li class=""><a href="#renewedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Renewed</a></li>
-                <li class=""><a href="#completedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Completed</a></li>
-              </ul>
+          <ul class="nav nav-tabs approvaltab">
+            <li class="active"><a href="#before_expiration" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase;">90 days before expiration <span id="before_expiration_no">0</span></a></li>
+            <li class=""><a href="#expired" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase !important;">Expired <span id="expired_tab">0</span></a></li>
+            <li class=""><a href="#renewedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Renewed</a></li>
+            <li class=""><a href="#completedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Completed</a></li>
+          </ul>
 
-              <div class="tab-content" style="mt-1">
-                  <div class="tab-pane active" id="before_expiration">
-                    <div class="box">
-                        <div class="box-body">
-                          <div class="box-header with-border">
-                              <h3 class="box-title"></h3>
+          <div class="tab-content" style="mt-1">
+              <div class="tab-pane active" id="before_expiration">
+                <div class="box">
+                    <div class="box-body">
+                      <div class="box-header with-border">
+                          <h3 class="box-title"></h3>
+                      </div>
+                      <div class="box-body">
+                          <div class="table-responsive">
+                                <table id="table_before_expiration_list" class="table table-striped table-bordered table-hover">
+                                  <thead>
+                                    <tr class="tableheader">
+                                      <th>Insurance No.</th>
+                                      <th>Trans. Date & Time</th>  
+                                      <th>Days before expiration</th>
+                                      <th>Start Date</th>
+                                      <th>Policy Expiration</th>
+                                      <th>Issue Date</th>
+                                      <th>Status</th>
+                                      <th>Customer No.</th>
+                                      <th>Customer Name</th>
+                                      <th>Contact No.</th>
+                                      <th>VIN</th>
+                                      <th>CS No. / Plate No.</th>
+                                      <th>Model</th>
+                                      <th>Variant</th>
+                                      <th>Insurance Partner</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                  </tbody>
+                                </table>
+
+                                <p style="font-size:12px;font-style: italic;">
+                                  <b>Note:</b> The entries included within this list are expiring within 90 days.
+                                </p>
                           </div>
-                          <div class="box-body">
-                              <div class="table-responsive">
-                                    <table id="table_before_expiration_list" class="table table-striped table-bordered table-hover">
-                                      <thead>
-                                        <tr class="tableheader">
-                                          <th>Insurance No.</th>
-                                          <th>Trans. Date & Time</th>  
-                                          <th>Days before expiration</th>
-                                          <th>Start Date</th>
-                                          <th>Policy Expiration</th>
-                                          <th>Issue Date</th>
-                                          <th>Status</th>
-                                          <th>Customer No.</th>
-                                          <th>Customer Name</th>
-                                          <th>Contact No.</th>
-                                          <th>VIN</th>
-                                          <th>CS No. / Plate No.</th>
-                                          <th>Model</th>
-                                          <th>Variant</th>
-                                          <th>Insurance Partner</th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                      </tbody>
-                                    </table>
-
-                                    <p style="font-size:12px;font-style: italic;">
-                                      <b>Note:</b> The entries included within this list are expiring within 90 days.
-                                    </p>
-                              </div>
-                          </div>
-                          
-                        </div>
+                      </div>
+                      
                     </div>
-                  </div>
+                </div>
+              </div>
 
-                  <div class="tab-pane" id="expired">
-                    <div class="box">
+              <div class="tab-pane" id="expired">
+                <div class="box">
+                    <div class="box-body">
+                      <div class="box-header with-border">
+                      </div>
+                      <div class="box-body">
+                          <div class="table-responsive">
+                                <table id="table_expired_list" class="table table-striped table-bordered table-hover">
+                                  <thead>
+                                    <tr class="tableheader">
+                                      <th>Insurance No.</th>
+                                      <th>Trans. Date & Time</th>
+                                      <th>Days before expiration</th>
+                                      <th>Start Date</th>
+                                      <th>Policy Expiration</th>
+                                      <th>Status</th>
+                                      <th>Customer No.</th>
+                                      <th>Customer Name</th>
+                                      <th>Contact No.</th>
+                                      <th>VIN</th>
+                                      <th>CS No.</th>
+                                      <th>Plate No.</th>
+                                      <th>Model</th>
+                                      <th>Variant</th>
+                                      <th>Insurance Partner</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                  </tbody>
+                                </table>
+
+                                <p style="font-size:12px;font-style: italic;">
+                                  <b>Note:</b> The entries included within this list are expiring within 90 days.
+                                </p>
+                          </div>
+                      </div>
+                      
+                    </div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="renewedTab">
+                  <div class="box">
                         <div class="box-body">
                           <div class="box-header with-border">
                           </div>
                           <div class="box-body">
                               <div class="table-responsive">
-                                    <table id="table_expired_list" class="table table-striped table-bordered table-hover">
+                                    <table id="renewedTable" class="table table-striped table-bordered table-hover">
                                       <thead>
                                         <tr class="tableheader">
                                           <th>Insurance No.</th>
                                           <th>Trans. Date & Time</th>
-                                          <th>Days before expiration</th>
-                                          <th>Start Date</th>
+                                          <th>Issue Date</th>
                                           <th>Policy Expiration</th>
                                           <th>Status</th>
                                           <th>Customer No.</th>
@@ -2369,164 +2421,160 @@
                                     </p>
                               </div>
                           </div>
-                          
-                        </div>
-                    </div>
-                  </div>
-
-                  <div class="tab-pane" id="renewedTab">
-                      <div class="box">
-                            <div class="box-body">
-                              <div class="box-header with-border">
-                              </div>
-                              <div class="box-body">
-                                  <div class="table-responsive">
-                                        <table id="renewedTable" class="table table-striped table-bordered table-hover">
-                                          <thead>
-                                            <tr class="tableheader">
-                                              <th>Insurance No.</th>
-                                              <th>Trans. Date & Time</th>
-                                              <th>Issue Date</th>
-                                              <th>Policy Expiration</th>
-                                              <th>Status</th>
-                                              <th>Customer No.</th>
-                                              <th>Customer Name</th>
-                                              <th>Contact No.</th>
-                                              <th>VIN</th>
-                                              <th>CS No.</th>
-                                              <th>Plate No.</th>
-                                              <th>Model</th>
-                                              <th>Variant</th>
-                                              <th>Insurance Partner</th>
-                                            </tr>
-                                          </thead>
-                                          <tbody>
-                                          </tbody>
-                                        </table>
-
-                                        <p style="font-size:12px;font-style: italic;">
-                                          <b>Note:</b> The entries included within this list are expiring within 90 days.
-                                        </p>
-                                  </div>
-                              </div>
-                          </div>
                       </div>
                   </div>
+              </div>
 
-                  <div class="tab-pane" id="completedTab">
-                      <div class="box">
-                            <div class="box-body">
-                              <div class="box-header with-border">
-                              </div>
-                              <div class="box-body">
-                                  <div class="table-responsive">
-                                        <table id="completedTable" class="table table-striped table-bordered table-hover">
-                                          <thead>
-                                            <tr class="tableheader">
-                                              <th>Insurance No.</th>
-                                              <th>Trans. Date & Time</th>
-                                              <th>Issue Date</th>
-                                              <th>Policy Expiration</th>
-                                              <th>Status</th>
-                                              <th>Customer No.</th>
-                                              <th>Customer Name</th>
-                                              <th>Contact No.</th>
-                                              <th>VIN</th>
-                                              <th>CS No.</th>
-                                              <th>Plate No.</th>
-                                              <th>Model</th>
-                                              <th>Variant</th>
-                                              <th>Insurance Partner</th>
-                                            </tr>
-                                          </thead>
-                                          <tbody>
-                                          </tbody>
-                                        </table>
+              <div class="tab-pane" id="completedTab">
+                  <div class="box">
+                        <div class="box-body">
+                          <div class="box-header with-border">
+                          </div>
+                          <div class="box-body">
+                              <div class="table-responsive">
+                                    <table id="completedTable" class="table table-striped table-bordered table-hover">
+                                      <thead>
+                                        <tr class="tableheader">
+                                          <th>Insurance No.</th>
+                                          <th>Trans. Date & Time</th>
+                                          <th>Issue Date</th>
+                                          <th>Policy Expiration</th>
+                                          <th>Status</th>
+                                          <th>Customer No.</th>
+                                          <th>Customer Name</th>
+                                          <th>Contact No.</th>
+                                          <th>VIN</th>
+                                          <th>CS No.</th>
+                                          <th>Plate No.</th>
+                                          <th>Model</th>
+                                          <th>Variant</th>
+                                          <th>Insurance Partner</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                      </tbody>
+                                    </table>
 
-                                        <p style="font-size:12px;font-style: italic;">
-                                          <b>Note:</b> The entries included within this list are expiring within 90 days.
-                                        </p>
-                                  </div>
+                                    <p style="font-size:12px;font-style: italic;">
+                                      <b>Note:</b> The entries included within this list are expiring within 90 days.
+                                    </p>
                               </div>
                           </div>
                       </div>
                   </div>
               </div>
-
-            </div>
           </div>
+
         </div>
-        <!-- END MODAL SHOW EXPIRING POLICIES -->
+      </div>
+    </div>
+    <!-- END MODAL SHOW EXPIRING POLICIES -->
 
+    <!-- MODAL SHOW EXPIRING POLICIES -->
+    <div id="modal-statistics-policies" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
+      <div class="box">
+        <div class="box-body">
 
-        <!-- MODAL SHOW EXPIRING POLICIES -->
-        <div id="modal-statistics-policies" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
-          <div class="box">
-            <div class="box-body">
+          <ul class="nav nav-tabs approvaltab">
+            <li class="active"><a href="#before_expiration" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase;">Policy Statistics</a></li>
+          </ul>
 
-              <ul class="nav nav-tabs approvaltab">
-                <li class="active"><a href="#before_expiration" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase;">Policy Statistics</a></li>
-              </ul>
+          <div class="tab-content" style="mt-1">
 
-              <div class="tab-content" style="mt-1">
-
-                  <div class="chart-wrap">
-                    <canvas id="policyChart" role="img" aria-label="Donut chart of policies by status"> Pending 1, Expiring soon 2, Expired 3.</canvas>
-                    <div class="chart-center">
-                      <span class="chart-center__num" id="chartTotal">0</span>
-                      <span class="chart-center__label">policies</span>
-                    </div>
-                  </div>
-
-                  <div class="chart-legend" id="chartLegend"></div>
-                  
-                  <!-- Right: Custom Legend List -->
-                  <div class="col-md-5">
-                      <ul class="policy-legend-list list-unstyled mb-0">
-                          <li class="policy-legend-item">
-                              <div class="d-flex align-items-center">
-                                  <span class="legend-dot" style="background-color: #36A2EB;"></span>
-                                  <span class="legend-label">Pending</span>
-                              </div>
-                              <div class="legend-value">
-                                  <span>{{ $pendingCount ?? 1 }}</span>
-                                  <span class="mx-1">&middot;</span>
-                                  <span>{{ $pendingPercent ?? 17 }}%</span>
-                              </div>
-                          </li>
-
-                          <li class="policy-legend-item">
-                              <div class="d-flex align-items-center">
-                                  <span class="legend-dot" style="background-color: #FF6384;"></span>
-                                  <span class="legend-label">Expiring soon</span>
-                              </div>
-                              <div class="legend-value">
-                                  <span>{{ $expiringSoonCount ?? 2 }}</span>
-                                  <span class="mx-1">&middot;</span>
-                                  <span>{{ $expiringSoonPercent ?? 33 }}%</span>
-                              </div>
-                          </li>
-
-                          <li class="policy-legend-item">
-                              <div class="d-flex align-items-center">
-                                  <span class="legend-dot" style="background-color: #FFCE56;"></span>
-                                  <span class="legend-label">Expired</span>
-                              </div>
-                              <div class="legend-value">
-                                  <span>{{ $expiredCount ?? 3 }}</span>
-                                  <span class="mx-1">&middot;</span>
-                                  <span>{{ $expiredPercent ?? 50 }}%</span>
-                              </div>
-                          </li>
-                      </ul>
-                  </div>
-
+              <div class="chart-wrap">
+                <canvas id="policyChart" role="img" aria-label="Donut chart of policies by status"> Pending 1, Expiring soon 2, Expired 3.</canvas>
+                <div class="chart-center">
+                  <span class="chart-center__num" id="chartTotal">0</span>
+                  <span class="chart-center__label">policies</span>
+                </div>
               </div>
 
-            </div>
+              <div class="chart-legend" id="chartLegend"></div>
+              
+              <!-- Right: Custom Legend List -->
+              <div class="col-md-5">
+                  <ul class="policy-legend-list list-unstyled mb-0">
+                      <li class="policy-legend-item">
+                          <div class="d-flex align-items-center">
+                              <span class="legend-dot" style="background-color: #36A2EB;"></span>
+                              <span class="legend-label">Pending</span>
+                          </div>
+                          <div class="legend-value">
+                              <span>{{ $pendingCount ?? 1 }}</span>
+                              <span class="mx-1">&middot;</span>
+                              <span>{{ $pendingPercent ?? 17 }}%</span>
+                          </div>
+                      </li>
+
+                      <li class="policy-legend-item">
+                          <div class="d-flex align-items-center">
+                              <span class="legend-dot" style="background-color: #FF6384;"></span>
+                              <span class="legend-label">Expiring soon</span>
+                          </div>
+                          <div class="legend-value">
+                              <span>{{ $expiringSoonCount ?? 2 }}</span>
+                              <span class="mx-1">&middot;</span>
+                              <span>{{ $expiringSoonPercent ?? 33 }}%</span>
+                          </div>
+                      </li>
+
+                      <li class="policy-legend-item">
+                          <div class="d-flex align-items-center">
+                              <span class="legend-dot" style="background-color: #FFCE56;"></span>
+                              <span class="legend-label">Expired</span>
+                          </div>
+                          <div class="legend-value">
+                              <span>{{ $expiredCount ?? 3 }}</span>
+                              <span class="mx-1">&middot;</span>
+                              <span>{{ $expiredPercent ?? 50 }}%</span>
+                          </div>
+                      </li>
+                  </ul>
+              </div>
+
           </div>
+
         </div>
-        <!-- END MODAL SHOW EXPIRING POLICIES -->
+      </div>
+    </div>
+    <!-- END MODAL SHOW EXPIRING POLICIES -->
+
+    <!-- MODAL SHOW SEARCH MODAL -->
+     <div id="modal-search-policies" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
+      <div class="box">
+        <div class="box-body">
+
+          <div class="tab-content" style="mt-1">
+
+              <h3 class="search-title-header"></h3>
+
+              <table id="trans_searched_values" class="table table-striped table-bordered table-hover">
+                <thead>
+                    <tr class="tableheader">
+                      <th>Insurance No.</th>
+                      <th>Customer No.</th>
+                      <th>Trans Date</th>
+                      <th>Issue Date</th>
+                      <th>Fullname</th>
+                      <th>Contact No.</th>
+                      <th>VIN</th>
+                      <th>CS No. / Plate No.</th>
+                      <th>Insurance Company</th>
+                      <th>ISE Name</th>
+                      <th>MP Name</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  </tbody>
+              </table>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+     <!-- END MODAL SHOW SEARCH MODAL -->
+
 
     
   </section>
