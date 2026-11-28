@@ -1,6 +1,6 @@
 //================== GET USER LOG IN INFORMATION =================//
 $.ajax({
-    url: "fetch_variable",
+    url: "../fetch_variable",
     dataType: 'json',
     cache: false,
     success: function(data) {
@@ -115,7 +115,7 @@ function loadNotifications() {
   isLoading = true;
 
   $.ajax({
-    url: 'fetch_notifications.php',
+    url: '../fetch_notifications.php',
     method: 'GET',
     dataType: 'json',
     success: function(data) {
@@ -399,10 +399,10 @@ function getPaymentConfig(item) {
 //============= FETCH BOTH QUEUES & MERGE ============//
 let allNotificationsQueue = [];
 
-fetchNotifications("fetch_promised_pay_date.php", "notify_payment_", getPaymentConfig, function(paymentQueue) {
+fetchNotifications("../fetch_promised_pay_date.php", "notify_payment_", getPaymentConfig, function(paymentQueue) {
     allNotificationsQueue = paymentQueue;
 
-    fetchNotifications("fetch_insurance_expiry.php", "notify_policy_expiry_", getPolicyExpiryConfig, function(expirationQueue) {
+    fetchNotifications("../fetch_insurance_expiry.php", "notify_policy_expiry_", getPolicyExpiryConfig, function(expirationQueue) {
         allNotificationsQueue = allNotificationsQueue.concat(expirationQueue);
 
         // Sort by urgency (most critical first)

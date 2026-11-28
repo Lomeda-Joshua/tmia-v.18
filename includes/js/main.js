@@ -115,7 +115,7 @@ function loadNotifications() {
   isLoading = true;
 
   $.ajax({
-    url: 'fetch_notifications.php',
+    url: '../fetch_notifications.php',
     method: 'GET',
     dataType: 'json',
     success: function(data) {

@@ -16,6 +16,7 @@
 	// Get POST data safely
 	$searchval = isset($_POST['searchval']) ? trim($_POST['searchval']) : '';
 	$btnselect = isset($_POST['btnselect']) ? trim($_POST['btnselect']) : '';
+	$requestPath = $_SERVER['REQUEST_URI'] ?? '';
 
 	// Base WHERE clause
 	$whereClause = "WHERE Full_Name IS NOT NULL ";
@@ -60,6 +61,9 @@
 
 			// Common action: View Vehicle List
 			// $button .= '<label custno="' . $CustNoEscaped . '" class="btn btn-success btn-action btnhistory" title="View Vehicle List"><i class="fa fa-file-text"></i></label>';
+
+			
+			$button .= '<label custno="' . $CustNoEscaped . '" class="btn btn-success btn-action btnAccountHistory" data-toggle="tooltip" data-placement="top" title="View account history"><i class="fa fa-clock"></i></label>';
 			$button .= '<label custno="' . $CustNoEscaped . '" class="btn btn-success btn-action btnvehicle" data-toggle="tooltip" data-placement="top" title="View Vehicle"><i class="fa fa-car"></i></label>';
 			$button .= '<label custno="' . $CustNoEscaped . '" class="btn btn-success btn-action btnedit" data-toggle="tooltip" data-placement="top" title="View & Modify"><i class="fa fa-edit"></i></label>';
 			if ($ulevel === 'ADMINISTRATOR' || $ulevel === 'INSURANCE STAFF') {

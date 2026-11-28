@@ -10,14 +10,10 @@
     <!-- ========================================================================================================== -->
     
     <!--============<******* JAVA SCRIPT (JS) *******>============-->
-    <!-- jQuery v3.7.1  -->
-    <script type="text/javascript" src="../../../plugins/jquery/dist/jquery.min.js"></script>
-    <!-- jQuery-JSON v2.6.0 -->
-    <script type="text/javascript" src="../../../plugins/jquery-json/dist/jquery.json.min.js"></script>
     <!-- Bootstrap 3.3.6 -->
-    <script type="text/javascript" src="../../../plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="../../plugins/bootstrap/js/bootstrap.min.js"></script>
     <!-- Select2 -->
-    <script type="text/javascript" src="../../../plugins/select2/select2.full.min.js"></script>
+    <script type="text/javascript" src="../../plugins/select2/select2.full.min.js"></script>
     <!-- InputMask -->
     <script type="text/javascript" src="../../plugins/input-mask/jquery.inputmask.js"></script>
     <script type="text/javascript" src="../../plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
@@ -75,7 +71,7 @@
     <script type="text/javascript" src="../../assets/js/validator.js"></script>
     <script type="text/javascript" src="../../assets/js/initializevalidity.js"></script>
     <script type="text/javascript" src="../../assets/js/timeout.js"></script>
-    <script type="text/javascript" src="../../includes/js/main.js"></script>
+    <script type="text/javascript" src="includes/js/main.js"></script>
     <!-- Page script -->
   </body>
 </html>

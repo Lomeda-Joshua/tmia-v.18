@@ -68,21 +68,23 @@
                 </ul>
             </li>
 
-            <li><a href="accounting/accounting_page_index"><i class="fa fa-dashboard"></i> <span>Accounting Quickbook</span></a></li>
 
-            <!-- Accounting quickbooks -->
-            <!-- <li class="treeview <?php echo $current_page == 'accounting_page' ? 'active menu-open' : ''; ?>">
+            <li class="<?php echo ($current_page == 'accounting_page_index') ? 'active' : ''; ?>"><a href="accounting/accounting_page_index"><i class="fa fa-dashboard"></i> <span>Accounting</span></a></li>
+
+            <!-- <li class="treeview <?php echo ($current_page == 'accounting_page_index') ? 'active menu-open' : ''; ?>">
                 <a href="#">
-                    <i class="fa fa-paperclip"></i>
-                    <span>Accounting quickbooks</span>
+                    <i class="fa fa-book"></i>
+                    <span>Accounting</span>
                     <span class="pull-right-container">
-                    <i class="fa-solid fa-angle-left pull-right"></i></span>
+                        <i class="fa-solid fa-angle-left pull-right"></i>
+                    </span>
                 </a>
-                <ul class="treeview-menu" id="mymenuchild3">
-                    <li class="<?php echo ($current_page == 'accounting_page' || $current_page == 'accounting_page_stats') ? 'active' : ''; ?>" hidden><a href="accounting/accounting_page_index"><i class="fa-solid fa-file"></i> Dashboard</a></li>
-                </ul>
-            </li> -->
 
+                <ul class="treeview-menu" id="mymenuchild3">
+                    <li class="<?php echo ($current_page == 'accounting_page_index') ? 'active' : ''; ?>"><a href="accounting/accounting_page_index"><i class="fa fa-file-text"></i> <span>Journal Entry</span></a></li>
+                </ul>
+
+            </li> -->
         </ul>
     </section>
     <!-- /.sidebar -->

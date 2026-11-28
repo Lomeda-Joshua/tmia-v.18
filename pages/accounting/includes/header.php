@@ -57,6 +57,10 @@
     <meta name="theme-color" content="#ffffff"/>
 
     <!--============<******* CASCADING STYLE SHEETS (CSS) *******>============-->
+        <!-- jQuery v3.7.1  -->
+    <script type="text/javascript" src="../../plugins/jquery/dist/jquery.min.js"></script>
+    <!-- jQuery-JSON v2.6.0 -->
+    <script type="text/javascript" src="../../plugins/jquery-json/dist/jquery.json.min.js"></script>
     <!-- Bootstrap 3.3.6 -->
     <link rel="stylesheet" type="text/css" href="../../../plugins/bootstrap/css/bootstrap.min.css"/>
     <!-- Font Awesome -->
@@ -107,7 +111,7 @@
           <span class="logo-lg"><IMG SRC="../../assets/images/logo.png" style="width:100px;height:100px;"></span>
         </a>
         <!-- Header Navbar: style can be found in header.less -->
-        <nav class="navbar navbar-static-top">
+        <nav class="navbar navbar-static-top" style="background-color: #0f5132;">
           <!-- Sidebar toggle button-->
           <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
             <span class="sr-only">Toggle navigation</span>

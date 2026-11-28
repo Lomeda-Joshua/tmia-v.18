@@ -3,7 +3,7 @@
     $current_page = pathinfo($_SERVER['PHP_SELF'], PATHINFO_FILENAME);
 ?>
 <!-- Left side column. contains the sidebar -->
-<aside class="main-sidebar">
+<aside class="main-sidebar" style="background-color:#0f5132">
     <!-- sidebar: style can be found in sidebar.less -->
     <section class="sidebar">
         <!-- Sidebar user panel -->
@@ -19,67 +19,32 @@
 
         <!-- sidebar menu: : style can be found in sidebar.less -->
         <ul class="sidebar-menu" id="mymenu">
-            <li class="header"><b><font size="1.5px" face="arial black" color="white" style="text-transform:uppercase;">Accounting Quickbooks</font></b></li>
-            <li class="<?php echo ($current_page == 'home') ? 'active' : ''; ?>"><a href="../home"><i class="fa fa-dashboard"></i> <span>Back to Insurance</span></a></li>
-            <li class="treeview <?php echo ($current_page == 'customer_list' || $current_page == 'vehicle_list' || $current_page == 'new_business' || $current_page == 'new_business_modify' || $current_page == 'renewal_business'  || $current_page == 'renewal_business_modify') ? 'active menu-open' : ''; ?>" hidden>
-                <a href="#">
-                <i class="fa fa-tasks"></i>
-                <span>Transactions</span>
-                <span class="pull-right-container">
-                    <i class="fa-solid fa-angle-left pull-right"></i>
-                </span>
-                </a>
-                <ul class="treeview-menu" id="mymenuchild0">
-                    <li class="<?php echo ($current_page == 'new_business' || $current_page == 'new_business_modify') ? 'active' : ''; ?>" hidden><a href="new_business"><i class="fa-solid fa-car"></i> New Business Insurance</a></li>
-                    <li class="<?php echo ($current_page == 'renewal_business' || $current_page == 'renewal_business_modify') ? 'active' : ''; ?>" hidden><a href="renewal_business"><i class="fa-solid fa-car-side"></i> Renewal Business Insurance</a></li>
-                    <li class="<?php echo ($current_page == 'customer_list') ? 'active' : ''; ?>" hidden><a href="customer_list"><i class="fa fa-list-alt"></i> Customer List</a></li>
-                    <li class="<?php echo ($current_page == 'vehicle_list') ? 'active' : ''; ?>" hidden><a href="vehicle_list"><i class="fa fa-list-alt"></i> Vehicle List</a></li>
-                    <!-- <li class="<?php echo ($current_page == 'forecast_list_km') ? 'active' : ''; ?>" hidden><a href="forecast_list_km"><i class="fa fa-list-alt"></i> Forecast List (KM-Based)</a></li> -->
-                    <!-- <li class="<?php echo ($current_page == 'forecast_list_1km') ? 'active' : ''; ?>" hidden><a href="new_business_1km"><i class="fa fa-list-alt"></i> Forecast List (1KM-Based)</a></li> -->
-                </ul>
-            </li>
-
-          
-
-            <li class="treeview <?php echo ($current_page == 'user' || $current_page == 'user_account') ? 'active menu-open' : ''; ?>" hidden>
-                <a href="#">
-                <i class="fa fa-gears"></i>
-                <span>Settings</span>
-                <span class="pull-right-container">
-                    <i class="fa-solid fa-angle-left pull-right"></i>
-                </span>
-                </a>
-                <ul class="treeview-menu" id="mymenuchild1">
-                    <li class="<?php echo ($current_page == 'user') ? 'active' : ''; ?>" hidden><a href="user"><i class="fa fa-user"></i> <span>Users</span></a></li>
-                    <li class="<?php echo ($current_page == 'user_account') ? 'active' : ''; ?>" hidden><a href="user_account"><i class="fa fa-user"></i> <span>Account</span></a></li>
-                </ul>
-            </li>
-
-            <li class="treeview <?php echo ($current_page == 'nbrb_report') ? 'active menu-open' : ''; ?>" hidden>
-                <a href="#">
-                <i class="fa fa-book"></i>
-                <span>Reports</span>
-                <span class="pull-right-container">
-                    <i class="fa-solid fa-angle-left pull-right"></i>
-                </span>
-                </a>
-                <ul class="treeview-menu" id="mymenuchild2">
-                    <li class="<?php echo ($current_page == 'nbrb_report') ? 'active' : ''; ?>" hidden><a href="nbrb_report"><i class="fa fa-file-text"></i> <span>New Business / Renewal Business Report</span></a></li>
-                </ul>
-            </li>
-
+            <li class="header" style="text-transform:uppercase;"><b><font size="1.5px" face="arial black" color="white" >Accounting</font></b></li>
+            <li class="<?php echo ($current_page == 'home') ? 'active' : ''; ?>"><a href="../home"><i class="fa fa-undo"></i> <span>Back to Insurance</span></a></li>
+        
             <!-- Accounting quickbooks -->
-            <li class="treeview <?php echo $current_page == 'accounting_page' ? 'active menu-open' : ''; ?>">
-                <a href="#">
+            <li class="treeview <?php echo $current_page == 'accounting_page_index' ? 'active menu-open' : ''; ?>">
+                <a href="accounting_page_index">
                     <i class="fa fa-paperclip"></i>
-                    <span>Accounting</span>
+                    <span>Journal Entry</span>
                     <span class="pull-right-container">
-                    <i class="fa-solid fa-angle-left pull-right"></i></span>
                 </a>
-                <ul class="treeview-menu" id="mymenuchild3">
-                    <li class="<?php echo ($current_page == 'accounting_page' || $current_page == 'accounting_page_stats') ? 'active' : ''; ?>" hidden><a href="accounting/accounting_page_index"><i class="fa-solid fa-file"></i> Dashboard</a></li>
-                </ul>
             </li>
+
+
+            <li class="treeview <?php echo $current_page == 'customer_list' ? 'active menu-open' : ''; ?>">
+                <a href="customer_list"><i class="fa fa-user"></i><span>Customer list</span><span class="pull-right-container"></a>
+            </li>
+
+            <li class="treeview <?php echo $current_page == 'banks_balances' ? 'active menu-open' : ''; ?>">
+                <a href="customer_list"><i class="fa fa-bank"></i><span> Banks & Balances</span><span class="pull-right-container"></a>
+            </li>
+
+            <li class="treeview <?php echo $current_page == 'banks_balances' ? 'active menu-open' : ''; ?>">
+                <a href="customer_list"><i class="fa fa-bank"></i><span> Banks & Balances</span><span class="pull-right-container"></a>
+            </li>
+
+
 
         </ul>
     </section>

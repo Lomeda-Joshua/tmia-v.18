@@ -9,12 +9,12 @@
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
   <!-- Content Header (Page header) -->
-  <section class="content-header">
+  <section class="content-header" style="padding-bottom:15px;">
     <h1>
-      Accounting Quickbooks
+      Journal Entry
     </h1>
     <ol class="breadcrumb">
-      <li><a href="home"><i class="fa fa-dashboard"></i> Accounting quickbooks</a></li>
+      <li><a href="home" style="font-weight:800;"><i class="fa fa-dashboard"></i>Journal Entry</a></li>
       <li class="active">Dashboard</li>
     </ol>
   </section>
@@ -201,6 +201,11 @@
     </div>     -->
     <!--end::Row-->
 
+    <style>
+      .panel-header{
+        background-color: #0f5132;
+      }
+    </style>
 
 
     <!-- BIRTH DAY AND ANNIVERSARRY -->
@@ -210,46 +215,37 @@
 
       <div class="box-body dashboard-container">
 
-        <header class="dashboard-header">
-          <h1>Client Milestones Overview</h1>
-          <p><?php echo date('F Y') ?> &bull; Personal &amp; Asset Milestones</p>
-        </header>
-
+      
         <div class="row">
 
-         
-
-
-
-          <!-- Birthdays -->
-          <div class="col-md-5">
+          <div class="col-md-4">
             <div class="panel">
               <div class="panel-header">
-                <h6><i class="fa fa-birthday-cake text-yellow"></i> Monthly Birthdays</h6>
+                <h6 style="color:white"><i class="fa fa-university"></i> | CASH AND BANK BALANCES</h6>
               </div>
 
               <div class="table-responsive">
                 <table id="birthTable" class="table table-hover w-100">
                   <thead>
                     <tr>
-                      <th>Date</th>
-                      <th>Client</th>
-                      <th>Turning Age</th>
+                      <th>Last transaction</th>
+                      <th>Bank</th>
+                      <th>Account held</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td><span class="badge badge-muted">Mar 04</span></td>
+                      <td><span class="badge badge-muted">Mar 04, 2026</span></td>
                       <td>
-                        <span class="client-name">Jonathan Wick</span>
+                        <span class="client-name">STANDARD INSURANCE</span>
                         <span class="client-id">UID: 4402</span>
                       </td>
                       <td>45</td>
                     </tr>
                     <tr>
-                      <td><span class="badge badge-muted">Mar 12</span></td>
+                      <td><span class="badge badge-muted">APR 12, 2026</span></td>
                       <td>
-                        <span class="client-name">Elena Rodriguez</span>
+                        <span class="client-name">STRONGHOLD INSURANCE</span>
                         <span class="client-id">UID: 3912</span>
                       </td>
                       <td>32</td>
@@ -260,11 +256,175 @@
             </div>
           </div>
 
-          <!-- Vehicle Anniversaries -->
-          <div class="col-md-7">
+          <div class="col-md-4">
             <div class="panel">
               <div class="panel-header">
-                <h6><i class="fa fa-car text-black"></i> Vehicle Purchase Anniversaries</h6>
+                <h6 style="color:white"><i class="fa fa-file-invoice-dollar"></i> | RECEIVABLES AGING</h6>
+              </div>
+
+              <div class="table-responsive">
+                <table id="anniTable" class="table table-hover w-100">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Vehicle</th>
+                      <th>Purchase Date</th>
+                      <th>Years Owned</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span class="client-name">Thomas Miller</span>
+                        <span class="client-id">UID: 8821</span>
+                      </td>
+                      <td class="text-muted">2021 Toyota RAV4</td>
+                      <td><span class="badge badge-muted">Mar 02, 2021</span></td>
+                      <td><span class="badge badge-info">5 yrs</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="client-name">Gregory House</span>
+                        <span class="client-id">UID: 1042</span>
+                      </td>
+                      <td class="text-muted">2016 BMW X5</td>
+                      <td><span class="badge badge-muted">Mar 22, 2016</span></td>
+                      <td><span class="badge badge-info">10 yrs</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="panel">
+              <div class="panel-header">
+                <h6 style="color:white"><i class="fa fa-money-bill-wave"></i> | PAYABLES DUE</h6>
+              </div>
+
+              <div class="table-responsive">
+                <table id="anniTable" class="table table-hover w-100">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Vehicle</th>
+                      <th>Purchase Date</th>
+                      <th>Years Owned</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span class="client-name">Thomas Miller</span>
+                        <span class="client-id">UID: 8821</span>
+                      </td>
+                      <td class="text-muted">2021 Toyota RAV4</td>
+                      <td><span class="badge badge-muted">Mar 02, 2021</span></td>
+                      <td><span class="badge badge-info">5 yrs</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="client-name">Gregory House</span>
+                        <span class="client-id">UID: 1042</span>
+                      </td>
+                      <td class="text-muted">2016 BMW X5</td>
+                      <td><span class="badge badge-muted">Mar 22, 2016</span></td>
+                      <td><span class="badge badge-info">10 yrs</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="row">
+
+          <div class="col-md-4">
+            <div class="panel">
+              <div class="panel-header">
+                <h6 style="color:white"><i class="fa fa-bank"></i> | Insurance Partners</h6>
+              </div>
+
+              <div class="table-responsive">
+                <table id="birthTable" class="table table-hover w-100">
+                  <thead>
+                    <tr>
+                      <th>Last transaction</th>
+                      <th>Bank</th>
+                      <th>Account held</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="badge badge-muted">Mar 04, 2026</span></td>
+                      <td>
+                        <span class="client-name">STANDARD INSURANCE</span>
+                        <span class="client-id">UID: 4402</span>
+                      </td>
+                      <td>45</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-muted">APR 12, 2026</span></td>
+                      <td>
+                        <span class="client-name">STRONGHOLD INSURANCE</span>
+                        <span class="client-id">UID: 3912</span>
+                      </td>
+                      <td>32</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="panel">
+              <div class="panel-header">
+                <h6 style="color:white"><i class="fa fa-car"></i> | Vehicle Purchase Anniversaries</h6>
+              </div>
+
+              <div class="table-responsive">
+                <table id="anniTable" class="table table-hover w-100">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Vehicle</th>
+                      <th>Purchase Date</th>
+                      <th>Years Owned</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span class="client-name">Thomas Miller</span>
+                        <span class="client-id">UID: 8821</span>
+                      </td>
+                      <td class="text-muted">2021 Toyota RAV4</td>
+                      <td><span class="badge badge-muted">Mar 02, 2021</span></td>
+                      <td><span class="badge badge-info">5 yrs</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="client-name">Gregory House</span>
+                        <span class="client-id">UID: 1042</span>
+                      </td>
+                      <td class="text-muted">2016 BMW X5</td>
+                      <td><span class="badge badge-muted">Mar 22, 2016</span></td>
+                      <td><span class="badge badge-info">10 yrs</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="panel">
+              <div class="panel-header">
+                <h6 style="color:white"><i class="fa fa-car"></i> | Vehicle Purchase Anniversaries</h6>
               </div>
 
               <div class="table-responsive">
@@ -304,172 +464,34 @@
 
         </div>
 
-          <!--begin::Row-->
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label>Date *</label>
-                      <div class="input-group date">
-                        <div class="input-group-addon">
-                          <i class="fa fa-calendar"></i>
-                        </div>
-                        <input id="dpdate" type="text" class="form-control pull-right" required="required" data-error="Date is required.">
-                        <span class="input-group-btn">
-                          <label id="btngo" type="button" class="btn btn-success">Go!</label>
-                        </span>
-                      </div>
-                      <div class="help-block with-errors"></div>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label>Filter Charts View</label>
-                      <select id="cbofiltersc" class="form-control input-sm">
-                        <option Value="MONTH" seleted>MONTH</option>
-                        <option Value="YEAR">YEAR</option>
-                      </select>
-                      <div class="help-block with-errors"></div>
-                    </div>
-                  </div>
-                </div>
-                <br>
-                <div class="row">
-                  <div class="col-md-12">
-                    <div class="box">
-                      <div class="box-header with-border">
-                        <h3 class="box-title">Call Status Total Counts</h3>
-                        <div class="box-tools pull-right">
-                          <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-                        </div>
-                      </div>
-                      <div class="box-footer" style="background-color: #f4f4f4;">
-                        <div class="row">
-                          <div class="col-sm-3 col-xs-6" style="border-right: 1px solid #ddd;">
-                            <div class="description-block border-right">
-                              <span class="description-percentage text-yellow" style="font-weight: bold;" id="tpendingp" > 0%</span>
-                              <h5 class="description-header" style="font-weight: bold;" id="tpending">0</h5>
-                              <span class="description-text" style="font-weight: bold;">TOTAL PENDING</span>
-                            </div>
-                          </div>
-                          <div class="col-sm-3 col-xs-6" style="border-right: 1px solid #ddd;">
-                            <div class="description-block border-right">
-                              <span class="description-percentage text-green" style="font-weight: bold;" id="tsuccessp"> 0%</span>
-                              <h5 class="description-header" style="font-weight: bold;" id="tsuccess">0</h5>
-                              <span class="description-text" style="font-weight: bold;">TOTAL SUCCESSFUL</span>
-                            </div>
-                          </div>
-                          <div class="col-sm-3 col-xs-6" style="border-right: 1px solid #ddd;">
-                            <div class="description-block border-right">
-                              <span class="description-percentage text-red" style="font-weight: bold;" id="tunsuccessp"> 0%</span>
-                              <h5 class="description-header" style="font-weight: bold;" id="tunsuccess">0</h5>
-                              <span class="description-text" style="font-weight: bold;">TOTAL UNSUCCESSFUL</span>
-                            </div>
-                          </div>
-                          <div class="col-sm-3 col-xs-6">
-                            <div class="description-block">
-                              <span class="description-percentage text-blue" style="font-weight: bold;" id="tcallstatusp"> 0%</span>
-                              <h5 class="description-header" style="font-weight: bold;" id="tcallstatus">0</h5>
-                              <span class="description-text" style="font-weight: bold;">TOTAL STATUS</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col-md-12">
-                    <div class="box">
-                      <div class="box-header with-border">
-                        <h3 class="box-title" id="boxtitle1">Monthly Recap Report - Summary</h3>
-                        <div class="box-tools pull-right">
-                          <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-                        </div>
-                      </div>
-                      <div class="box-body">
-                        <div class="row">
-                          <div class="col-md-12">
-                            <div class="col-md-5">
-                              <p class="text-center">
-                                <strong>Call Status Summary</strong>
-                              </p>
-                              <table id="table_callstatus" class="table table-striped table-bordered table-hover">
-                                <thead>
-                                  <tr class="tableheader">
-                                    <th>Call Status</th>
-                                    <th>TODAY</th>
-                                    <th>MTD</th>
-                                    <th>YTD</th>
-                                  </tr>
-                                </thead>
-                                <tbody>
-                                </tbody>
-                              </table>
-                            </div>
-                            <div class="col-md-7" style="border-left: 1px solid #ddd;">
-                              <p class="text-center">
-                                <strong id="charttitle1">Daily Service Call Outcomes by Status – September 2025</strong>
-                              </p>
-                              <div id="chart-container">
-                                <canvas id="Chart1"></canvas>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col-md-12">
-                    <div class="box">
-                      <div class="box-header with-border">
-                        <h3 class="box-title" id="boxtitle2">Monthly Recap Report - Details</h3>
-                        <div class="box-tools pull-right">
-                          <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
-                        </div>
-                      </div>
-                      <div class="box-body">
-                        <div class="row">
-                          <div class="col-md-12">
-                            <div class="col-md-5" style="border-right: 1px solid #ddd;">
-                              <p class="text-center">
-                                <strong>Call Status Summary Detail</strong>
-                              </p>
-                              <table id="table_callstatusdetail" class="table table-striped table-bordered table-hover">
-                                <thead>
-                                  <tr class="tableheader">
-                                    <th>Call Status</th>
-                                    <th>Reason Description</th>
-                                    <th>Total Count</th>
-                                  </tr>
-                                </thead>
-                                <tfoot>
-                                  <tr>
-                                    <th colspan="2" style="text-align:right">Total:</th>
-                                    <th id="total-count" style="text-align:center">0</th>
-                                  </tr>
-                                </tfoot>
-                              </table>
-                            </div>
-                            <div class="col-md-7">
-                              <p class="text-center">
-                                <strong id="charttitle2">Call Reasons by Status (Stacked Breakdown) — September 2025</strong>
-                              </p>
-                              <div id="chart-container2">
-                                <div class="chart-wrapper">
-                                  <canvas id="Chart2"></canvas>
-                                </div>
-                                <div id="legend-container"></div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            <!--begin::Row-->
+            <div class="box-body" style="max-width:100%;">
+              <table id="table_trans" class="table table-striped table-bordered table-hover">
+                <thead>
+                  <tr class="tableheader">
+                    <th>No.</th>
+                    <th>Insurance No.</th>
+                    <th>Trans. Date & Time</th>
+                    <th>Status</th>
+                    <th>Customer No.</th>
+                    <th>Customer Name</th>
+                    <th>Contact No.</th>
+                    <th>VIN</th>
+                    <th>CS No. / Plate No.</th>
+                    <th>Model</th>
+                    <th>Variant</th>
+                    <th>Insurance Partner</th>
+                    <th>I.S.E</th>
+                    <th>MP Name</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>
+            </div>
             <!--end::Row-->
+
       </div>
     </div>
 
@@ -535,6 +557,9 @@
 </div>
 <!-- /.content-wrapper -->
 
-<?php include_once __DIR__ . '../../includes/footer.php'; ?>
+<script src="includes/js/accounting_index.js"></script>
 
-<script type="text/javascript" src="../../assets/js/home.js"></script>
+<?php include_once __DIR__ . '/includes/footer.php' ?>
+
+
+
