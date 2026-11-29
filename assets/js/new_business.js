@@ -5719,6 +5719,45 @@ function FormClearCall() {
 }
 ///////////////////////////////////////////////////////
 
+
+
+/**
+ *  
+ *  Dynamic change on summary input  
+ **/
+$(document).on("change", "#cboinsco", function () {
+  let value_input = $(this).val();
+  $("#cboinsco_summary").val(value_input);
+});
+
+$(document).on("change", "#dpstartdate", function () {
+  let value_input = $(this).val();
+  
+  $("#dpstartdate_summary").val(value_input);
+});
+
+$(document).on("change", "#txtpolicyno", function () {
+  let value_input = $(this).val();
+  $("#txtpolicyno_summary").val(value_input);
+});
+
+$(document).on("change", "#dpissuedate", function () {
+  let value_input = $(this).val();
+  $("#dpissuedate_summary").val(value_input);
+});
+
+
+$(document).on("change", "#cbomortgage", function () {
+  let value_input = $(this).val();
+  $("#cbomortgage_summary").val(value_input);
+});
+
+$(document).on("change", "#dppexpiredate", function () {
+  let value_input = $(this).val();
+  $("#dppexpiredate_summary").val(value_input);
+});
+
+
 ///////////// FORMATTING SETTINGS ////////////
 function formatDate(input) {
   if (!input) return "";
