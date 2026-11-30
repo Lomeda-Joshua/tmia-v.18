@@ -36,13 +36,13 @@
                 <a href="customer_list"><i class="fa fa-user"></i><span>Customer list</span><span class="pull-right-container"></a>
             </li>
 
-            <li class="treeview <?php echo $current_page == 'banks_balances' ? 'active menu-open' : ''; ?>">
+            <!-- <li class="treeview <?php echo $current_page == 'banks_balances' ? 'active menu-open' : ''; ?>">
                 <a href="customer_list"><i class="fa fa-bank"></i><span> Banks & Balances</span><span class="pull-right-container"></a>
-            </li>
+            </li> -->
 
-            <li class="treeview <?php echo $current_page == 'banks_balances' ? 'active menu-open' : ''; ?>">
+            <!-- <li class="treeview <?php echo $current_page == 'banks_balances' ? 'active menu-open' : ''; ?>">
                 <a href="customer_list"><i class="fa fa-bank"></i><span> Banks & Balances</span><span class="pull-right-container"></a>
-            </li>
+            </li> -->
 
 
 
