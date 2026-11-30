@@ -927,13 +927,47 @@ $(document).ready( function () {
     $(this).trigger("change.select2");
   });
 
+
+  //======= Load pick upon selection Insurance Type =====//
+  $(document).on("change", "#cboinstype", function () {
+        let instype = $(this).val(); 
+        console.log(instype) ;
+        let instypeText = $(this).find("option:selected").text().trim();
+
+        loadInsuranceCompanies(instype);   
+        $("#cboinstype_summary").val(instypeText);
+  });
+
+
+
   //======= Insurance =====//
-  $.ajax({
-    type:"POST",
-    url:"fetch_insurance_co.php",
-    success: function(data) {
-      $("#cboinsco").html(data);
-    }
+  // $.ajax({
+  //   type:"POST",
+  //   url:"fetch_insurance_co.php",
+  //   success: function(data) {
+  //     $("#cboinsco").html(data);
+  //   }
+  // });
+  function loadInsuranceCompanies(type) {
+    $.ajax({
+        type: "POST",
+        url: "fetch_insurance_co.php",
+        data: { insType: type || "" },
+        success: function (data) {
+          $("#cboinsco").html(data);
+          $("#cboinsco").trigger("change.select2"); // only needed if #cboinsco is a select2
+        }
+    });
+  }
+
+  loadInsuranceCompanies();
+
+  $(document).on("change", "#cboinstype", function () {
+        let instype = $(this).val();
+        let instypeText = $(this).find("option:selected").text().trim();
+
+        loadInsuranceCompanies(instype);
+        $("#cboinstype_summary").val(instypeText);
   });
 
   $("#cboinsco").select2({
@@ -1250,7 +1284,6 @@ function LoadTransactionData() {
       { data: "Contact_No" },
       { data: "VIN" },
       { data: "CS_No" },
-      { data: "Plate_No" },
       { data: "Model" },
       { data: "Variant" },
       { data: "Insurance_Company" },
@@ -1260,7 +1293,7 @@ function LoadTransactionData() {
     ],
     columnDefs: [
       {
-        targets: [5, 11, 12, 13, 14],
+        targets: [5, 11, 12, 13],
         render: function(data, type, row, meta) {
           const maxLength = 30;
           if (typeof data === 'string' && data.length > maxLength) {
@@ -1684,43 +1717,51 @@ function LoadCustomerInfo() {
           $(".customer-individual").fadeOut();
           $(".birth-date").fadeOut();
         }
-        $("#txtcustname").val(value.Full_Name);
-        $("#txtcustfname").val(value.First_Name);
-        $("#txtcustmname").val(value.Middle_Name);
-        $("#txtcustlname").val(value.Last_Name);
-        $("#txtcustsname").val(value.Suffix_Name);
+          $("#txtcustname, .txtcustname").val(value.Full_Name);
+          $("#txtcustfname, .txtcustfname").val(value.First_Name);
+          $("#txtcustmname, .txtcustmname").val(value.Middle_Name);
+          $("#txtcustlname, .txtcustlname").val(value.Last_Name);
+          $("#txtcustsname, .txtcustsname").val(value.Suffix_Name);
 
         // Safe date handling
         if (value.Birth_Date) {
           const safeDate = new Date(value.Birth_Date);
           if (!isNaN(safeDate)) {
-            $("#dpbirthdate").datepicker("setDate", safeDate);
+            $("#dpbirthdate, .dpbirthdate").datepicker("setDate", safeDate);
           }
         }
-        $("#txttin").val(value.TIN);
-        $("#txtcontactno").val(value.Contact_No);
-        $("#txtemailadd").val(value.Email_Address);
-        $("#txtaddress").val(value.Address);
+          $("#txttin, .txttin").val(value.TIN);
+          $("#txtcontactno, .txtcontactno").val(value.Contact_No);
+          $("#txtemailadd, .txtemailadd").val(value.Email_Address);
+          $("#txtaddress, .txtaddress").val(value.Address);
         
+          $("#dpissuedate").datepicker("setDate", new Date());
+          $("#dpstartdate").datepicker("setDate", new Date());
         // Location: Region
         if (value.RegCode) {
-          setSelectOption("#cboregion", value.Region, value.RegCode);
+          setSelectOption("#cboregion, .cboregion", value.Region, value.RegCode);
           FetchProv(value.RegCode, value.ProvCode);
         }
 
         // Province
         if (value.ProvCode) {
-          setSelectOption("#cboprovince", value.Province, value.ProvCode);
+          setSelectOption("#cboprovinc, .cboprovincee", value.Province, value.ProvCode);
           FetchCM(value.ProvCode, value.CMCode);
         }
 
         // City/Municipality
         if (value.CMCode) {
-          setSelectOption("#cbocity", value.CityMunicipal, value.CMCode);
+          setSelectOption("#cbocity, .cbocity", value.CityMunicipal, value.CMCode);
           FetchBrgy(value.CMCode, value.BrgyCode);
         }
 
-        $("#txtzipcode").val(value.Zip_Code);
+        if (!newdata) {
+          $("#cboinstype").prop('disabled', true).trigger('change.select2');
+          $("#cboinsco").prop('disabled', true).trigger('change.select2');
+          $("#cbomortgage").prop('disabled', true).trigger('change.select2');
+        }
+
+        $("#txtzipcode, .txtzipcode").val(value.Zip_Code);
         setSelectOption("#cbocountry", value.Country, value.Country);
       });
     }
@@ -1836,17 +1877,17 @@ function LoadVehicleInfo() {
           }
         }
 
-        $("#txtvin").val(value.VIN);
-        $("#txtmake").val(value.Make);
-        $("#txtmodel").val(value.Model);
-        $("#txtmodelyear").val(value.Model_Year);
-        $("#txtcolor").val(value.Color);
-        $("#txtengineno").val(value.Engine_No);
+        $("#txtvin, .txtvin").val(value.VIN);
+        $("#txtmake, .txtmake").val(value.Make);
+        $("#txtmodel, .txtmodel").val(value.Model);
+        $("#txtmodelyear, .txtmodelyear").val(value.Model_Year);
+        $("#txtcolor, .txtcolor").val(value.Color);
+        $("#txtengineno, .txtengineno").val(value.Engine_No);
         $("#txtcsno").val(value.CS_No);
         $("#txtplateno").val(value.Plate_No);
         // $("#txtorderno").val(value.Order_No);
         // $("#txtorderstatus").val(value.Order_Status);
-        $("#txtsrp").val(NumberFormat(value.SRP));
+        $("#txtsrp, #txtVehiclePrice, .txtVehiclePrice").val( "Php " + NumberFormat(value.SRP));   
         
         // Safe date handling
         if (value.VSI_Date) {
@@ -4006,10 +4047,11 @@ const parseSafeDate = (value) => {
 
 $(document).on("changeDate", "#dpreldate", function () {
   const reldate = parseSafeDate($(this).val());
-
+  
   if (reldate) {
     $("#dpstartdate").datepicker("setDate", reldate);
   }
+
 });
 
 $(document).on("changeDate", "#dpstartdate", function () {
@@ -5076,165 +5118,204 @@ $(document).on("click", "#btnsubmit", function () {
     return;
   }
 
-  const vehicleValidation = [
-    // { key: "vin", selector: "#txtvin", message: "Please fill out VIN." },
-    // { key: "make", selector: "#txtmake", message: "Please fill out Make." },
-    // { key: "model", selector: "#txtmodel", message: "Please fill out Model." },
-    // { key: "modelyear", selector: "#txtmodelyear", message: "Please fill out Model Year." },
-    // { key: "color", selector: "#txtcolor", message: "Please fill out Color." },
-    // { key: "engineno", selector: "#txtengineno", message: "Please fill out Engine No." },
-    // // { key: "orderno", selector: "#txtorderno", message: "Please fill out Order No." },
-    // // { key: "orderstatus", selector: "#txtorderstatus", message: "Please fill out Order Status." },
-    // { key: "paidprice", selector: "#txtsrp", message: "Please fill out Paid Price." },
-    // { key: "vsidate", selector: "#dpvsidate", message: "Please fill out VSI Date." },
-    // { key: "reldate", selector: "#dpreldate", message: "Please fill out Released Date." },
-    // // { key: "techdate", selector: "#dptechdate", message: "Please fill out Technical Date." },
-    // // { key: "msalecode", selector: "#txtmsalecode", message: "Please fill out Model Sales Code." },
-    // { key: "variant", selector: "#txtvariant", message: "Please fill out Variant." },
-    // { key: "bodytype", selector: "#cbobodytype", message: "Please fill out Body Type." },
-    // { key: "transmission", selector: "#txttransmission", message: "Please fill out Power Transmission." },
-    // { key: "fueltype", selector: "#cbofueltype", message: "Please fill out Fuel Type." },
-    // { key: "seats", selector: "#txtseats", message: "Please fill out Seats." },
-    // // { key: "unloadweight", selector: "#txtunloadweight", message: "Please fill out Unloaded Weight." },
-    // // { key: "maxweight", selector: "#txtmaxweight", message: "Please fill out Maximum Weight." },
-    // { key: "prodclass", selector: "#cboprodclass", message: "Please fill out Product Classification." },
-    // { key: "owntype", selector: "#cboowntype", message: "Please fill out Owner Type." },
-    // { key: "voname", selector: "#txtvoname", message: "Please fill out Vehicle Owner Name." },
-    // { key: "mpname", selector: "#txtmpname", message: "Please fill out Marketing Professional." }
-  ];
-
-  if (!runValidation(vehicleValidation.map(v => ({
-    value: vehicleFields[v.key],
-    selector: v.selector,
-    message: v.message
-  })))) return;
 
   // ======================================================
-  // INSURANCE CALC
-  // ======================================================
-  var tablepay = $("#table_payment-n").DataTable();
-  var allData = [];
-
-  tablepay.rows().every(function() {
-    var row = this.data();
-    // Remove commas from numeric fields
-    if (row.Payment_Amount) {
-      row.Payment_Amount = row.Payment_Amount.toString().replace(/,/g, '');
-    }
-    allData.push(row);
-  });
-
-  const insuranceFields = {
-    grosspremium: getNum("#txtgrosspremium"),
-    netremittance: getNum("#txtnetremittance"),
-    commission: getNum("#txtcommission"),
-    optiontype: $('input[name="rdoptiontype"]:checked').val(),
-    chkpayment: $("#chkpayment").is(":checked") ? 1 : 0,
-    terms: getVal("#txtterms"),
-    monthpay: getNum("#txtmonthpay"),
-    payments:JSON.stringify(allData)
-  }
-
-  if (!runValidation([
-    { value: insuranceFields.grosspremium, selector: "#txtgrosspremium", message: "Please fill out Gross Premium." },
-    { value: insuranceFields.netremittance, selector: "#txtnetremittance", message: "Please fill out Net Remittance." },
-    // { value: insuranceFields.commission, selector: "#txtcommission", message: "Please fill out Commission." }
-  ])) return;
-
-  if (insuranceFields.chkpayment) {
-    if (!runValidation([
-      { value: insuranceFields.terms, selector: "#txtterms", message: "Please fill out Terms." },
-      { value: insuranceFields.monthpay, selector: "#txtmonthpay", message: "Please fill out Monthly Payment." },
-    ])) return;
-  }
-
-  // ======================================================
-  // INSURER INFO
-  // ======================================================
-  const insurerFields = {
-    instype: getVal("#cboinstype"),
-    insco: getVal("#cboinsco"),
-    startdate: getDate("#dpstartdate"),
-    policyno: getUpper("#txtpolicyno"),
-    issuedate: getDate("#dpissuedate"),
-    pexpiredate: getDate("#dppexpiredate"),
-    mortgage: getVal("#cbomortgage")
-    // mortaddress: getUpper("#txtmortaddress"),
-    // selectedPromo: $('input[name="promo"]:checked').val() === "YES" ? 1 : 0
-  };
-
-  if (!runValidation([
-    { value: insurerFields.instype, selector: "#cboinstype", message: "Please fill out Insurance Type." },
-    { value: insurerFields.insco, selector: "#cboinsco", message: "Please fill out Insurance Company." },
-    { value: insurerFields.startdate, selector: "#dpstartdate", message: "Please fill out Start / Inception Date." },
-    { value: insurerFields.policyno, selector: "#txtpolicyno", message: "Please fill out Policy No." },
-    { value: insurerFields.issuedate, selector: "#dpissuedate", message: "Please fill out Issue Date." },
-    { value: insurerFields.pexpiredate, selector: "#dppexpiredate", message: "Please fill out Policy Expiration Date." },
-    { value: insurerFields.mortgage, selector: "#cbomortgage", message: "Please fill out Mortgage." },
-    // { value: insurerFields.mortaddress, selector: "#txtmortaddress", message: "Please fill out Mortgage Address." },
-  ])) return;
-
-  const iseno = getVal("#cboise");
-  insuranceFields.iseno = iseno;
-
-  // ======================================================
-  // BUILD FORM DATA
-  // ======================================================
-  $("#modalsaving").iziModal("open");
-
-  const formdata = new FormData();
-  [customerFields, vehicleFields, insuranceFields, insurerFields].forEach(group => {
-    Object.entries(group).forEach(([key, val]) => formdata.append(key, val));
-  });
-
-  // ======================================================
-  // AJAX SUBMISSION
+  // Validation: Check if customers vehicles has been insured
   // ======================================================
   $.ajax({
-    url: "new_business_save.php",
+    url: "vehicleValidation.php",
     method: "POST",
-    data: formdata,
-    processData: false,
-    contentType: false,
+    data: { 'vehicle_vin':vehicleFields.vin},
     success: function (response) {
-      $("#modalsaving").iziModal('close');
+      if(response.exists){
+            swal({
+              title: "Already Exists!",
+              text: "This vehicle (VIN: " + (response.vin || "") + ") already exists in Renewal Business. Please select or change the vehicle.",
+              type: "warning",
+              confirmButtonColor: "#dd4b39",
+              confirmButtonText: "OK"
+            }, function () {
 
-      let result = jQuery.parseJSON(response);
+              if ($.fn.dataTable.isDataTable("#table_trans")) {
+                $('#table_trans').DataTable().ajax.reload(null, false);
+              }
+            });
 
-      if (result.result == 1) {
-        swal({
-          title: "Saved!",
-          text: "New record with Insurance No "+ result.Insurance_No +" has been created successfully.",
-          type: "success",
-          confirmButtonColor: "#00a65a",
-          confirmButtonText: "OK"
-        }, function () {
-          $("#modal-add").iziModal("close");
-          if ($.fn.dataTable.isDataTable("#table_trans")) {
-            $('#table_trans').DataTable().ajax.reload(null, false);
-          }
-        });
-      } else {
-        swal({
-          title: "Error",
-          text: result.error || result.message || "Failed to save the record.",
-          type: "error",
-          confirmButtonColor: "#DD6B55",
-          confirmButtonText: "OK"
-        });
+        return;
+      } else{
+                if(vehicleFields.vin){
+                    showWarning("#txtcsno", "Please fill out either CS No or Plate No.");
+                }
+
+                ////////////////////////////////////////////////
+
+                const vehicleValidation = [
+                  // { key: "vin", selector: "#txtvin", message: "Please fill out VIN." },
+                  // { key: "make", selector: "#txtmake", message: "Please fill out Make." },
+                  // { key: "model", selector: "#txtmodel", message: "Please fill out Model." },
+                  // { key: "modelyear", selector: "#txtmodelyear", message: "Please fill out Model Year." },
+                  // { key: "color", selector: "#txtcolor", message: "Please fill out Color." },
+                  // { key: "engineno", selector: "#txtengineno", message: "Please fill out Engine No." },
+                  // // { key: "orderno", selector: "#txtorderno", message: "Please fill out Order No." },
+                  // // { key: "orderstatus", selector: "#txtorderstatus", message: "Please fill out Order Status." },
+                  // { key: "paidprice", selector: "#txtsrp", message: "Please fill out Paid Price." },
+                  // { key: "vsidate", selector: "#dpvsidate", message: "Please fill out VSI Date." },
+                  // { key: "reldate", selector: "#dpreldate", message: "Please fill out Released Date." },
+                  // // { key: "techdate", selector: "#dptechdate", message: "Please fill out Technical Date." },
+                  // // { key: "msalecode", selector: "#txtmsalecode", message: "Please fill out Model Sales Code." },
+                  // { key: "variant", selector: "#txtvariant", message: "Please fill out Variant." },
+                  // { key: "bodytype", selector: "#cbobodytype", message: "Please fill out Body Type." },
+                  // { key: "transmission", selector: "#txttransmission", message: "Please fill out Power Transmission." },
+                  // { key: "fueltype", selector: "#cbofueltype", message: "Please fill out Fuel Type." },
+                  // { key: "seats", selector: "#txtseats", message: "Please fill out Seats." },
+                  // // { key: "unloadweight", selector: "#txtunloadweight", message: "Please fill out Unloaded Weight." },
+                  // // { key: "maxweight", selector: "#txtmaxweight", message: "Please fill out Maximum Weight." },
+                  // { key: "prodclass", selector: "#cboprodclass", message: "Please fill out Product Classification." },
+                  // { key: "owntype", selector: "#cboowntype", message: "Please fill out Owner Type." },
+                  // { key: "voname", selector: "#txtvoname", message: "Please fill out Vehicle Owner Name." },
+                  // { key: "mpname", selector: "#txtmpname", message: "Please fill out Marketing Professional." }
+                ];
+
+                if (!runValidation(vehicleValidation.map(v => ({
+                  value: vehicleFields[v.key],
+                  selector: v.selector,
+                  message: v.message
+                })))) return;
+
+
+
+                // ======================================================
+                // INSURANCE CALC
+                // ======================================================
+                var tablepay = $("#table_payment-n").DataTable();
+                var allData = [];
+
+                tablepay.rows().every(function() {
+                  var row = this.data();
+                  // Remove commas from numeric fields
+                  if (row.Payment_Amount) {
+                    row.Payment_Amount = row.Payment_Amount.toString().replace(/,/g, '');
+                  }
+                  allData.push(row);
+                });
+
+                const insuranceFields = {
+                  grosspremium: getNum("#txtgrosspremium"),
+                  netremittance: getNum("#txtnetremittance"),
+                  commission: getNum("#txtcommission"),
+                  optiontype: $('input[name="rdoptiontype"]:checked').val(),
+                  chkpayment: $("#chkpayment").is(":checked") ? 1 : 0,
+                  terms: getVal("#txtterms"),
+                  monthpay: getNum("#txtmonthpay"),
+                  payments:JSON.stringify(allData)
+                }
+
+                if (!runValidation([
+                  { value: insuranceFields.grosspremium, selector: "#txtgrosspremium", message: "Please fill out Gross Premium." },
+                  { value: insuranceFields.netremittance, selector: "#txtnetremittance", message: "Please fill out Net Remittance." },
+                  // { value: insuranceFields.commission, selector: "#txtcommission", message: "Please fill out Commission." }
+                ])) return;
+
+                if (insuranceFields.chkpayment) {
+                  if (!runValidation([
+                    { value: insuranceFields.terms, selector: "#txtterms", message: "Please fill out Terms." },
+                    { value: insuranceFields.monthpay, selector: "#txtmonthpay", message: "Please fill out Monthly Payment." },
+                  ])) return;
+                }
+
+                // ======================================================
+                // INSURER INFO
+                // ======================================================
+                const insurerFields = {
+                  instype: getVal("#cboinstype"),
+                  insco: getVal("#cboinsco"),
+                  startdate: getDate("#dpstartdate"),
+                  policyno: getUpper("#txtpolicyno"),
+                  issuedate: getDate("#dpissuedate"),
+                  pexpiredate: getDate("#dppexpiredate"),
+                  mortgage: getVal("#cbomortgage")
+                  // mortaddress: getUpper("#txtmortaddress"),
+                  // selectedPromo: $('input[name="promo"]:checked').val() === "YES" ? 1 : 0
+                };
+
+                if (!runValidation([
+                  { value: insurerFields.instype, selector: "#cboinstype", message: "Please fill out Insurance Type." },
+                  { value: insurerFields.insco, selector: "#cboinsco", message: "Please fill out Insurance Company." },
+                  { value: insurerFields.startdate, selector: "#dpstartdate", message: "Please fill out Start / Inception Date." },
+                  { value: insurerFields.policyno, selector: "#txtpolicyno", message: "Please fill out Policy No." },
+                  { value: insurerFields.issuedate, selector: "#dpissuedate", message: "Please fill out Issue Date." },
+                  { value: insurerFields.pexpiredate, selector: "#dppexpiredate", message: "Please fill out Policy Expiration Date." },
+                  { value: insurerFields.mortgage, selector: "#cbomortgage", message: "Please fill out Mortgage." },
+                  // { value: insurerFields.mortaddress, selector: "#txtmortaddress", message: "Please fill out Mortgage Address." },
+                ])) return;
+
+                const iseno = getVal("#cboise");
+                insuranceFields.iseno = iseno;
+
+                // ======================================================
+                // BUILD FORM DATA
+                // ======================================================
+                $("#modalsaving").iziModal("open");
+
+                const formdata = new FormData();
+                [customerFields, vehicleFields, insuranceFields, insurerFields].forEach(group => {
+                  Object.entries(group).forEach(([key, val]) => formdata.append(key, val));
+                });
+
+                // ======================================================
+                // AJAX SUBMISSION
+                // ======================================================
+                $.ajax({
+                  url: "new_business_save.php",
+                  method: "POST",
+                  data: formdata,
+                  processData: false,
+                  contentType: false,
+                  success: function (response) {
+                    $("#modalsaving").iziModal('close');
+
+                    let result = jQuery.parseJSON(response);
+
+                    if (result.result == 1) {
+                      swal({
+                        title: "Saved!",
+                        text: "New record with Insurance No "+ result.Insurance_No +" has been created successfully.",
+                        type: "success",
+                        confirmButtonColor: "#00a65a",
+                        confirmButtonText: "OK"
+                      }, function () {
+                        $("#modal-add").iziModal("close");
+                        if ($.fn.dataTable.isDataTable("#table_trans")) {
+                          $('#table_trans').DataTable().ajax.reload(null, false);
+                        }
+                      });
+                    } else {
+                      swal({
+                        title: "Error",
+                        text: result.error || result.message || "Failed to save the record.",
+                        type: "error",
+                        confirmButtonColor: "#DD6B55",
+                        confirmButtonText: "OK"
+                      });
+                    }
+                  },
+                  error: function(xhr, status, error) {
+                    $("#modalsaving").iziModal('close');
+                    swal({
+                      title: "Error",
+                      text: "Something went wrong: " + error,
+                      type: "error",
+                      confirmButtonColor: "#DD6B55",
+                      confirmButtonText: "OK"
+                    });
+                  }
+                });
       }
-    },
-    error: function(xhr, status, error) {
-      $("#modalsaving").iziModal('close');
-      swal({
-        title: "Error",
-        text: "Something went wrong: " + error,
-        type: "error",
-        confirmButtonColor: "#DD6B55",
-        confirmButtonText: "OK"
-      });
     }
   });
+  
+
+
 });
 
 $(document).on( "click", "#btndelete", function () {
@@ -6037,3 +6118,36 @@ function convertFinancialNumber(value, decimals = 2) {
   return num.toFixed(decimals);
 }
 /////////// END FORMATTING SETTING ///////////
+
+
+// Load summary populate function
+$(document).on("change", "#cboinsco", function () {
+      let value_input = $(this).val();      
+      $("#cboinsco_summary").val(value_input);
+});
+
+$(document).on("change", "#dpstartdate", function () {
+      let value_input = $(this).val();      
+      $("#dpstartdate_summary").val(value_input);
+});
+
+$(document).on("change", "#txtpolicyno", function () {
+      let value_input = $(this).val();      
+      $("#txtpolicyno_summary").val(value_input);
+});
+
+$(document).on("change", "#dpissuedate", function () {
+      let value_input = $(this).val();      
+      $("#dpissuedate_summary").val(value_input);
+});
+
+
+$(document).on("change", "#cbomortgage", function () {
+      let value_input = $(this).val();      
+      $("#cbomortgage_summary").val(value_input);
+});
+
+$(document).on("change", "#dppexpiredate", function () {
+      let value_input = $(this).val();      
+      $("#dppexpiredate_summary").val(value_input);
+});

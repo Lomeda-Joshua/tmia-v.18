@@ -3,6 +3,209 @@
   include_once __DIR__ . '/../includes/sidebar.php';
 ?>
 
+<style>
+  /* In-Flow Container Card */
+  .receipt-card-window {
+    background: #fff;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .receipt-card-header {
+    background: #222;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .receipt-card-header h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* Inner Content Area */
+  .receipt-container {
+    padding: 20px;
+    background: #fff;
+    color: #333;
+  }
+
+  .receipt-header-table,
+  .receipt-details-table,
+  .receipt-items-table,
+  .receipt-total-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed #ccc;
+    margin: 12px 0;
+  }
+
+  .receipt-section-title {
+    background: #f4f4f4;
+    padding: 4px 8px;
+    font-weight: bold;
+    font-size: 11px;
+    color: #333;
+    margin: 10px 0 6px 0;
+    border-left: 3px solid #222;
+  }
+
+  .receipt-details-table th,
+  .receipt-details-table td {
+    padding: 4px;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .receipt-details-table th {
+    color: #666;
+    font-weight: 600;
+  }
+
+  .receipt-items-table {
+    margin-top: 8px;
+  }
+
+  .receipt-items-table th {
+    border-bottom: 2px solid #ddd;
+    padding: 6px;
+    font-size: 11px;
+    background: #fafafa;
+  }
+
+  .receipt-items-table td {
+    border-bottom: 1px solid #eee;
+    padding: 6px;
+    font-size: 11px;
+  }
+
+  .receipt-total-table td {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  .total-row td {
+    font-size: 14px;
+    border-top: 2px solid #222;
+    padding-top: 6px;
+  }
+
+  /* In-Flow Actions Footer */
+  .receipt-card-footer {
+    background: #f8f9fa;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #ddd;
+  }
+
+  .btn-print-receipt {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .btn-print-receipt:hover {
+    background: #218838;
+  }
+
+  /* Print Media Directives */
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+
+    #printableReceipt,
+    #printableReceipt * {
+      visibility: visible;
+    }
+
+    #printableReceipt {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+  }
+
+  td.copy-cell {
+        position: relative;
+        cursor: pointer;
+  }
+
+  .copied-text {
+        position: absolute;
+        top: -2px;
+        right: 6px;
+        padding: 1px 8px;
+        font-size: 12px;
+        color: #fff;
+        background: #28a745;
+        border-radius: 4px;
+        pointer-events: none;
+        z-index: 10;
+  }
+
+  td.copied { 
+      background: #d4edda !important; 
+  }
+</style>
+
+<style>
+  #before_expiration_no {
+        display: inline-block;
+        min-width: 20px;
+        padding: 2px 7px;
+        margin-left: 6px;
+        border-radius: 10px;
+        background: #f39c12;   /* match your header red */
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+
+    #expired_tab {
+        display: inline-block;
+        min-width: 20px;
+        padding: 2px 7px;
+        margin-left: 6px;
+        border-radius: 10px;
+        background: #cc061a;   /* match your header red */
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        vertical-align: middle;
+    }
+</style>
+
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
   <!-- Content Header (Page header) -->
@@ -57,7 +260,7 @@
       <div class="box-header with-border">
         <div class="row">
           <div class="col-md-12">
-            <div class="col-md-4">
+            <div class="col-md-3">
               <div class="form-group">
                 <label for="txtsearch">Search </label>
                 <div class="input-group input-group-sm">
@@ -69,7 +272,22 @@
                 <div class="help-block with-errors"></div>
               </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
+                <div class="form-group">
+                  <label for="dpFilterSelect">Filter</label>
+                  <select id="dpFilterSelect" class="form-control input-sm" data-error="Insurance Staff is required.">
+                    <option Value="trans_date" selected>Transaction date</option>
+                    <option Value="issue_date">Issue date</option>
+                    <option Value="incep_date">Start Inception date</option>
+                    <option Value="polexpire_date">Policy Expiration date</option>
+                  </select>
+                </div>
+                <small class="text-muted d-block">
+                    <i class="fas fa-info-circle"></i> Filters the records base on selection then date
+                  </small>
+                <div class="help-block with-errors"></div>
+            </div>
+            <div class="col-md-2">
               <div class="form-group">
                 <label for="dpdatefrom">Date From</label>
                 <div class="input-group date">
@@ -81,7 +299,7 @@
                 <div class="help-block with-errors"></div>
               </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
               <div class="form-group">
                 <label for="dpdateto">Date To</label>
                 <div class="input-group date">
@@ -93,15 +311,25 @@
                 <div class="help-block with-errors"></div>
               </div>
             </div>
-            <div class="col-md-2">
-              <div style="padding: 10px 0; width: 85px;">
-                <label id="btnrefresh" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa-solid fa-rotate"></i> Refresh</label>
+            <div class="col-md-3">
+              <div class="row d-flex" style="gap: 12px;">
+                  <div style="padding: 10px 0; width: 85px;">
+                    <label id="btnsearch" class="btn btn-box-tool" style="font-size: 15px !important; display: block;">
+                      <i class="fa-solid fa-rotate"></i> Search
+                    </label>
+                  </div>
+                  <div style="padding: 10px 0; width: 85px;">
+                    <label id="btnrefresh" class="btn btn-box-tool" style="font-size: 15px !important; display: block;">
+                      <i class="fa-solid fa-rotate"></i> Refresh
+                    </label>
+                  </div>
               </div>
             </div>
           </div>
         </div>
         <div class="row">
           <div class="btnactionud pull-right" hidden>
+            <button type="button" id="btnPolicyStatusList" class="btn btn-box-tool" data-toggle="tooltip" title="Expiring and policy status" style="font-size: 15px !important; background-color:red !important; color:white !important;" ><i class="fa fa-list"></i> Expiring Soon</button>
             <button type="button" id="btnnblist" class="btn btn-box-tool" style="font-size: 15px !important;" data-toggle="tooltip" title="New Business Expired & Expiring Soon (90Days)"><i class="fa fa-list"></i> NB Expired & 90D</button>
             <button type="button" id="btnadd" class="btn btn-box-tool" style="font-size: 15px !important;"><i class="fa fa-plus"></i> Add New</button>
           </div>
@@ -113,14 +341,13 @@
             <tr class="tableheader">
               <th>No.</th>
               <th>Insurance No.</th>
-              <th>Trans. Date & Time</th>
-              <th>Status</th>
-              <th>Customer No.</th>
+              <th style="background-color: #87CEEB; color:black;">Trans. Date & Time</th>
+              <th style="background-color:red; color:white;">Status</th>
+              <th style="background-color:#E5E500; color:black;">Customer No.</th>
               <th>Customer Name</th>
               <th>Contact No.</th>
               <th>VIN</th>
-              <th>CS No.</th>
-              <th>Plate No.</th>
+              <th>CS No./Plate No.</th>
               <th>Model</th>
               <th>Variant</th>
               <th>Insurance Partner</th>
@@ -167,6 +394,7 @@
       </div>
     </div>
     <!-- END MODAL MODIFY ISE -->
+
     <!-- MODAL ADD -->
     <div id="modal-add" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
       <div class="box box-solid">
@@ -975,12 +1203,42 @@
               <div class="page" id="page4">
                 <div class="box box-solid">
                   <div class="box-header with-border">
-                    <h2 class="box-title"><i class="fa fa-building-shield"></i> Insurer Information</h2>
+                    <h2 class="box-title"><i class="fa fa-building-shield"></i>Insurer Information</h2>
                   </div>
                   <div class="box-body" style="max-width:100%;"> 
                     <div class="insurer-info">
                       <div class="row">
                         <div class="col-md-12">
+
+                        <div class="row">
+                            <!-- Policy action group -->
+                            <div class="row policyAction">
+                              <div class="col-md-6">
+                                <label>Policy Action</label>
+                                <div class="radio-group">
+                                  <label class="custom-radio">
+                                    <input type="radio" name="rdpolicyaction" value="RETAIN" checked>
+                                    <span class="checkmark"></span>RETAIN
+                                  </label>
+                                  <label class="custom-radio">
+                                    <input type="radio" name="rdpolicyaction" value="TRANSFER">
+                                    <span class="checkmark"></span>
+                                    TRANSFER
+                                  </label>
+                                </div>
+                              </div>
+
+                              <div class="col-md-4">
+                                    <div class="form-group">
+                                      <label for="cboprevinsco">Previous Insurance Company *</label>
+                                      <input type="text" id="cboprevinsco" class="form-control input-sm clearable-s cboprevinsco"
+                                        placeholder="Previous insurance company" autocomplete="off" readonly>
+                                      <div class="help-block with-errors"></div>
+                                  </div>
+                              </div>
+                            </div>
+                        </div>
+                          
                           <div class="row">
                             <div class="col-md-6">
                               <div class="form-group">
@@ -1003,13 +1261,13 @@
                           </div>
                           <div class="row">
                             <div class="col-md-6">
-                              <div class="form-group">
-                                <label for="dpstartdate">Start / Inception Date *</label>
+                               <div class="form-group">
+                                <label for="dpissuedate">Issue Date *</label>
                                 <div class="input-group date">
                                   <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                   </div>
-                                  <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
+                                  <input id="dpissuedate" type="text" class="form-control input-sm pull-right" required="required" data-error="Issue Date is required.">
                                 </div>
                                 <div class="help-block with-errors"></div>
                               </div>
@@ -1024,13 +1282,13 @@
                           </div>
                           <div class="row">
                             <div class="col-md-6">
-                              <div class="form-group">
-                                <label for="dpissuedate">Issue Date *</label>
+                               <div class="form-group">
+                                <label for="dpstartdate">Inception Date *</label>
                                 <div class="input-group date">
                                   <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                   </div>
-                                  <input id="dpissuedate" type="text" class="form-control input-sm pull-right" required="required" data-error="Issue Date is required.">
+                                  <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
                                 </div>
                                 <div class="help-block with-errors"></div>
                               </div>
@@ -1042,7 +1300,7 @@
                                   <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                   </div>
-                                  <input id="dppexpiredate" type="text" class="form-control input-sm pull-right" required="required" data-error="Expiration Date is required.">
+                                  <input id="dppexpiredate" type="text" class="form-control input-sm pull-right dppexpiredate" required="required" data-error="Expiration Date is required.">
                                 </div>
                                 <div class="help-block with-errors"></div>
                               </div>
@@ -1058,29 +1316,7 @@
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
-                            <div class="col-md-6">
-                              <label>Policy Action</label>
-                              <div class="radio-group">
-                                <label class="custom-radio">
-                                  <input type="radio" name="rdpolicyaction" value="RETAIN" checked>
-                                  <span class="checkmark"></span>
-                                  RETAIN
-                                </label>
-                                <label class="custom-radio">
-                                  <input type="radio" name="rdpolicyaction" value="TRANSFER">
-                                  <span class="checkmark"></span>
-                                  TRANSFER
-                                </label>
-                              </div>
 
-                              <div class="form-group">
-                                <label for="cboprevinsco">Previous Insurance Company *</label>
-                                <select id="cboprevinsco" class="form-control input-sm" required="required" data-error="Previous Insurance Company is required." disabled>
-                                  <option Value="">PLEASE SELECT</option>
-                                </select>
-                                <div class="help-block with-errors"></div>
-                              </div>
-                            </div>
                           </div>
                         </div>
                       </div>
@@ -1107,6 +1343,249 @@
                     <div class="final-submit">
                       <h4>Please review your information one last time. If everything looks correct, click "Submit" to proceed.</h4>
                     </div>
+
+                    <!-- User PRofile information -->
+                    <div class="form-data">
+                      <div class="row">
+
+                        <!-- Receipt Embedded Container -->
+                        <div class="receipt-card-window">
+                          <!-- Header -->
+                          <div class="receipt-card-header">
+                            <h5 class="m-0"><i class="fa fa-file-invoice"></i> REVIEW</h5>
+                          </div>
+
+                          <!-- Printable Receipt Content Area -->
+                          <div class="receipt-container" id="printableReceipt">
+                            <!-- Header Logos & Info -->
+                            <table class="receipt-header-table">
+                              <tr>
+                                <td style="text-align: left; width: 60%;">
+                                  <strong style="font-size: 16px; color: #333;">TOYOTA MAKATI INSURANCE AGENCY</strong><br>
+                                  <span style="font-size: 13px; color: #666;">Summary before submit</span>
+                                </td>
+                                <td style="text-align: right; width: 40%;">
+                                  <!-- <span style="font-size: 11px; font-weight: bold; color: #222;">OR #: 2026-00891</span> -->
+                                    <br>
+                                  <span style="font-size: 13px; color: #666;">Date: <?= (new DateTimeImmutable())->format('M d, Y') ?></span>
+                                </td>
+                              </tr>
+                            </table>
+
+                            <hr class="divider">
+
+                            <!-- Customer & Transaction Information -->
+                            <div class="receipt-section-title"
+                              style="font-size: 15px; font-weight: bold; color: #222; margin-bottom: 10px;">CUSTOMER
+                              INFORMATION</div>
+
+                            <table class="receipt-details-table" style="width: 100%;">
+                              <!-- Row 1: Customer Name & Contact No -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">
+                                  Customer Name:</th>
+                                <td style="width: 32%;">
+                                  <input type="text" id="txtcustname" class="form-control input-sm txtcustname"
+                                    style="width: 100%;" required="required" readonly>
+                                </td>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">
+                                  Contact No:</th>
+                                <td style="width: 32%;">
+                                  <input type="text" id="txtcontactno" class="form-control input-sm"
+                                    style="width: 100%;" required="required" data-error="Contact No. is required."
+                                    disabled>
+                                </td>
+                              </tr>
+
+                              <!-- Row 2: Birthdate & E-Mail Address -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Birthdate:</th>
+                                <td>
+                                  <input id="dpbirthdate" type="text" class="form-control input-sm" style="width: 100%;"
+                                    required="required" data-error="Birth Date is required." disabled>
+                                </td>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">E-Mail Address:
+                                </th>
+                                <td>
+                                  <input type="text" id="txtemailadd" class="form-control input-sm txtemailadd"
+                                    style="width: 100%;" required="required" data-error="Email is required." readonly
+                                    disabled>
+                                </td>
+                              </tr>
+
+                              <!-- Row 3: TIN & Address (Textarea) -->
+                              <tr>
+                                <th
+                                  style="font-size:15px; text-transform:uppercase; font-weight:bold; vertical-align: top;">
+                                  TIN:</th>
+                                <td style="vertical-align: top;">
+                                  <input type="text" id="txttin" class="form-control input-sm txttin"
+                                    style="width: 100%;" required="required" data-error="TIN is required." disabled>
+                                </td>
+                                <th
+                                  style="font-size:15px; text-transform:uppercase; font-weight:bold; vertical-align: top;">
+                                  Address:</th>
+                                <td style="vertical-align: top;">
+                                  <textarea id="txtaddress" class="form-control input-sm txtaddress"
+                                    style="width: 100%; resize: vertical;" placeholder="Address here!" rows="3"
+                                    required="required" data-error="Address is required." disabled></textarea>
+                                </td>
+                              </tr>
+                            </table>
+
+
+                            <!-- Vehicle Information -->
+                            <div class="receipt-section-title"
+                              style="font-size: 15px; font-weight: bold; color: #222; margin-bottom: 10px;">VEHICLE
+                              INFORMATION</div>
+
+                            <table class="receipt-details-table" style="width: 100%;">
+                              <!-- Row 1: VIN & Make -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">VIN:
+                                </th>
+                                <td style="width: 32%;">
+                                  <input type="text" id="txtvin" class="form-control input-sm txtvin" style="width: 100%;"
+                                    data-error="VIN is required." disabled>
+                                </td>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">
+                                  Make:</th>
+                                <td style="width: 32%;">
+                                  <input type="text" id="txtmake" class="form-control input-sm txtmake"
+                                    style="width: 100%;" data-error="Make is required." disabled>
+                                </td>
+                              </tr>
+
+                              <!-- Row 2: Model & Model Year -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Model:</th>
+                                <td>
+                                  <input type="text" id="txtmodel" class="form-control input-sm txtmodel"
+                                    style="width: 100%;" data-error="Model is required." disabled>
+                                </td>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Model Year:</th>
+                                <td>
+                                  <input type="text" id="txtmodelyear" class="form-control input-sm txtmodelyear"
+                                    style="width: 100%;" data-error="Model Year is required." disabled>
+                                </td>
+                              </tr>
+
+                              <!-- Row 3: Color & Engine Type -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Color:</th>
+                                <td>
+                                  <input type="text" id="txtcolor" class="form-control input-sm txtcolor"
+                                    style="width: 100%;" data-error="Color is required." disabled>
+                                  <div class="help-block with-errors"></div>
+                                </td>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Engine Type:
+                                </th>
+                                <td>
+                                  <input type="text" id="txtengineno" class="form-control input-sm txtengineno"
+                                    style="width: 100%;" read-only disabled>
+                                  <div class="help-block with-errors"></div>
+                                </td>
+                              </tr>
+
+                              <!-- Row 4: CS No & Plate No -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">CS No:</th>
+                                <td>
+                                  <input type="text" id="txtcsno" class="form-control input-sm txtcsno"
+                                    style="width: 100%;" required="required" data-error="CS No is required." disabled>
+                                  <div class="help-block with-errors"></div>
+                                </td>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Plate No:</th>
+                                <td>
+                                  <input type="text" id="txtplateno" class="form-control input-sm txtplateno"
+                                    style="width: 100%;" placeholder="" disabled>
+                                  <div class="help-block with-errors"></div>
+                                </td>
+                              </tr>
+
+                              <!-- Row 5: Paid Price (Spanned across the layout) -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Paid Price:</th>
+                                <td colspan="3">
+                                  <input type="text" id="txtsrp" class="form-control input-sm txtsrp" style="width: 100%;" required="required" data-error="Paid Price is required." disabled>
+                                  <div class="help-block with-errors"></div>
+                                </td>
+                              </tr>
+                            </table>
+
+                            <div class="receipt-section-title"
+                              style="font-size: 15px; font-weight: bold; color: #222; margin-bottom: 10px;">INSURANCE
+                              INFORMATION</div>
+                            <table class="receipt-details-table" style="width: 100%;">
+                              <!-- Row 1 -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">
+                                  Type:</th>
+                                <td style="width: 32%;">
+                                  <input id="cboinstype_summary" class="form-control input-sm cboinstype_summary"
+                                    style="width: 100%;" data-error="Insurance Type is required." disabled>
+                                </td>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">
+                                  Company:</th>
+                                <td style="width: 32%;">
+                                  <input id="cboinsco_summary" class="form-control input-sm cboinsco_summary"
+                                    style="width: 100%;" data-error="Insurance Company is required." disabled>
+                                </td>
+                              </tr>
+
+                              <!-- Row 2 -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Inception Date:
+                                </th>
+                                <td>
+                                  <input id="dpstartdate_summary" type="text"
+                                    class="form-control input-sm dpstartdate_summary" style="width: 100%;"
+                                    data-error="Start / Inception Date is required." disabled>
+                                </td>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Policy Number:
+                                </th>
+                                <td>
+                                  <input type="text" id="txtpolicyno_summary"
+                                    class="form-control input-sm txtpolicyno_summary" style="width: 100%;"
+                                    data-error="Policy No. is required." disabled>
+                                </td>
+                              </tr>
+
+                              <!-- Row 3 -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Issue Date:</th>
+                                <td>
+                                  <input id="dpissuedate_summary" type="text"
+                                    class="form-control input-sm dpissuedate_summary" style="width: 100%;"
+                                    data-error="Issue Date is required." disabled>
+                                </td>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Policy
+                                  Expiration:</th>
+                                <td>
+                                  <input id="dppexpiredate_summary" type="text"
+                                    class="form-control input-sm dppexpiredate_summary" style="width: 100%;"
+                                    data-error="Expiration Date is required." disabled>
+                                </td>
+                              </tr>
+
+                              <!-- Row 4 (Mortgage spans across the remaining columns) -->
+                              <tr>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Mortgage:</th>
+                                <td colspan="3">
+                                  <input id="cbomortgage_summary" class="form-control input-sm cbomortgage_summary"
+                                    style="width: 100%;" data-error="Mortgage is required." disabled>
+                                </td>
+                              </tr>
+                            </table>
+                          </div>
+
+
+                        </div>
+                        
+                      </div>
+                    </div>
+
+
                   </div>
                   <div class="box-footer with-border">
                     <div class="pull-left">
@@ -1123,6 +1602,7 @@
       </div>
     </div>
     <!-- END MODAL ADD -->
+
     <!-- MODAL CUSTOMER LIST -->
     <div id="modal-customerlist" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
       <div class="box">
@@ -1224,6 +1704,7 @@
       </div>
     </div>
     <!-- END MODAL CUSTOMER LIST -->
+
     <!-- MODAL VEHICLE LIST -->
     <div id="modal-vehiclelist" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
       <div class="box">
@@ -1799,6 +2280,303 @@
       </div>
     </div>
     <!-- END MODAL NB LIST -->
+
+
+    <!-- Added Showing policy expiration -->
+    <style>
+      #modal-show-expiring-policies .iziModal-header-title,
+      #modal-show-expiring-policies .iziModal-header-subtitle {
+        color: #fff !important;
+      }
+    </style>
+
+    <!-- MODAL SHOW EXPIRING POLICIES -->
+    <div id="modal-show-expiring-policies" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
+      <div class="box">
+        <div class="box-body">
+
+          <ul class="nav nav-tabs approvaltab">
+            <li class="active"><a href="#before_expiration" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase;">90 days before expiration <span id="before_expiration_no">0</span></a></li>
+            <li class=""><a href="#expired" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase !important;">Expired <span id="expired_tab">0</span></a></li>
+            <li class=""><a href="#renewedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Renewed</a></li>
+            <li class=""><a href="#completedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Completed</a></li>
+          </ul>
+
+          <div class="tab-content" style="mt-1">
+              <div class="tab-pane active" id="before_expiration">
+                <div class="box">
+                    <div class="box-body">
+                      <div class="box-header with-border">
+                          <h3 class="box-title"></h3>
+                      </div>
+                      <div class="box-body">
+                          <div class="table-responsive">
+                                <table id="table_before_expiration_list" class="table table-striped table-bordered table-hover">
+                                  <thead>
+                                    <tr class="tableheader">
+                                      <th>Insurance No.</th>
+                                      <th>Trans. Date & Time</th>  
+                                      <th>Days before expiration</th>
+                                      <th>Start Date</th>
+                                      <th>Policy Expiration</th>
+                                      <th>Issue Date</th>
+                                      <th>Status</th>
+                                      <th>Customer No.</th>
+                                      <th>Customer Name</th>
+                                      <th>Contact No.</th>
+                                      <th>VIN</th>
+                                      <th>CS No. / Plate No.</th>
+                                      <th>Model</th>
+                                      <th>Variant</th>
+                                      <th>Insurance Partner</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                  </tbody>
+                                </table>
+
+                                <p style="font-size:12px;font-style: italic;">
+                                  <b>Note:</b> The entries included within this list are expiring within 90 days.
+                                </p>
+                          </div>
+                      </div>
+                      
+                    </div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="expired">
+                <div class="box">
+                    <div class="box-body">
+                      <div class="box-header with-border">
+                      </div>
+                      <div class="box-body">
+                          <div class="table-responsive">
+                                <table id="table_expired_list" class="table table-striped table-bordered table-hover">
+                                  <thead>
+                                    <tr class="tableheader">
+                                      <th>Insurance No.</th>
+                                      <th>Trans. Date & Time</th>
+                                      <th>Days before expiration</th>
+                                      <th>Start Date</th>
+                                      <th>Policy Expiration</th>
+                                      <th>Status</th>
+                                      <th>Customer No.</th>
+                                      <th>Customer Name</th>
+                                      <th>Contact No.</th>
+                                      <th>VIN</th>
+                                      <th>CS No.</th>
+                                      <th>Plate No.</th>
+                                      <th>Model</th>
+                                      <th>Variant</th>
+                                      <th>Insurance Partner</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                  </tbody>
+                                </table>
+
+                                <p style="font-size:12px;font-style: italic;">
+                                  <b>Note:</b> The entries included within this list are expiring within 90 days.
+                                </p>
+                          </div>
+                      </div>
+                      
+                    </div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="renewedTab">
+                  <div class="box">
+                        <div class="box-body">
+                          <div class="box-header with-border">
+                          </div>
+                          <div class="box-body">
+                              <div class="table-responsive">
+                                    <table id="renewedTable" class="table table-striped table-bordered table-hover">
+                                      <thead>
+                                        <tr class="tableheader">
+                                          <th>Insurance No.</th>
+                                          <th>Trans. Date & Time</th>
+                                          <th>Issue Date</th>
+                                          <th>Policy Expiration</th>
+                                          <th>Status</th>
+                                          <th>Customer No.</th>
+                                          <th>Customer Name</th>
+                                          <th>Contact No.</th>
+                                          <th>VIN</th>
+                                          <th>CS No.</th>
+                                          <th>Plate No.</th>
+                                          <th>Model</th>
+                                          <th>Variant</th>
+                                          <th>Insurance Partner</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                      </tbody>
+                                    </table>
+
+                                    <p style="font-size:12px;font-style: italic;">
+                                      <b>Note:</b> The entries included within this list are expiring within 90 days.
+                                    </p>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="tab-pane" id="completedTab">
+                  <div class="box">
+                        <div class="box-body">
+                          <div class="box-header with-border">
+                          </div>
+                          <div class="box-body">
+                              <div class="table-responsive">
+                                    <table id="completedTable" class="table table-striped table-bordered table-hover">
+                                      <thead>
+                                        <tr class="tableheader">
+                                          <th>Insurance No.</th>
+                                          <th>Trans. Date & Time</th>
+                                          <th>Issue Date</th>
+                                          <th>Policy Expiration</th>
+                                          <th>Status</th>
+                                          <th>Customer No.</th>
+                                          <th>Customer Name</th>
+                                          <th>Contact No.</th>
+                                          <th>VIN</th>
+                                          <th>CS No.</th>
+                                          <th>Plate No.</th>
+                                          <th>Model</th>
+                                          <th>Variant</th>
+                                          <th>Insurance Partner</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                      </tbody>
+                                    </table>
+
+                                    <p style="font-size:12px;font-style: italic;">
+                                      <b>Note:</b> The entries included within this list are expiring within 90 days.
+                                    </p>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!-- END MODAL SHOW EXPIRING POLICIES -->
+
+    <!-- MODAL SHOW EXPIRING POLICIES -->
+    <div id="modal-statistics-policies" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
+      <div class="box">
+        <div class="box-body">
+
+          <ul class="nav nav-tabs approvaltab">
+            <li class="active"><a href="#before_expiration" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase;">Policy Statistics</a></li>
+          </ul>
+
+          <div class="tab-content" style="mt-1">
+
+              <div class="chart-wrap">
+                <canvas id="policyChart" role="img" aria-label="Donut chart of policies by status"> Pending 1, Expiring soon 2, Expired 3.</canvas>
+                <div class="chart-center">
+                  <span class="chart-center__num" id="chartTotal">0</span>
+                  <span class="chart-center__label">policies</span>
+                </div>
+              </div>
+
+              <div class="chart-legend" id="chartLegend"></div>
+              
+              <!-- Right: Custom Legend List -->
+              <div class="col-md-5">
+                  <ul class="policy-legend-list list-unstyled mb-0">
+                      <li class="policy-legend-item">
+                          <div class="d-flex align-items-center">
+                              <span class="legend-dot" style="background-color: #36A2EB;"></span>
+                              <span class="legend-label">Pending</span>
+                          </div>
+                          <div class="legend-value">
+                              <span>{{ $pendingCount ?? 1 }}</span>
+                              <span class="mx-1">&middot;</span>
+                              <span>{{ $pendingPercent ?? 17 }}%</span>
+                          </div>
+                      </li>
+
+                      <li class="policy-legend-item">
+                          <div class="d-flex align-items-center">
+                              <span class="legend-dot" style="background-color: #FF6384;"></span>
+                              <span class="legend-label">Expiring soon</span>
+                          </div>
+                          <div class="legend-value">
+                              <span>{{ $expiringSoonCount ?? 2 }}</span>
+                              <span class="mx-1">&middot;</span>
+                              <span>{{ $expiringSoonPercent ?? 33 }}%</span>
+                          </div>
+                      </li>
+
+                      <li class="policy-legend-item">
+                          <div class="d-flex align-items-center">
+                              <span class="legend-dot" style="background-color: #FFCE56;"></span>
+                              <span class="legend-label">Expired</span>
+                          </div>
+                          <div class="legend-value">
+                              <span>{{ $expiredCount ?? 3 }}</span>
+                              <span class="mx-1">&middot;</span>
+                              <span>{{ $expiredPercent ?? 50 }}%</span>
+                          </div>
+                      </li>
+                  </ul>
+              </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!-- END MODAL SHOW EXPIRING POLICIES -->
+
+    <!-- MODAL SHOW SEARCH MODAL -->
+     <div id="modal-search-policies" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
+      <div class="box">
+        <div class="box-body">
+
+          <div class="tab-content" style="mt-1">
+
+              <h3 class="search-title-header"></h3>
+
+              <table id="trans_searched_values" class="table table-striped table-bordered table-hover">
+                <thead>
+                    <tr class="tableheader">
+                      <th>Insurance No.</th>
+                      <th>Customer No.</th>
+                      <th>Trans Date</th>
+                      <th>Issue Date</th>
+                      <th>Fullname</th>
+                      <th>Contact No.</th>
+                      <th>VIN</th>
+                      <th>CS No. / Plate No.</th>
+                      <th>Insurance Company</th>
+                      <th>ISE Name</th>
+                      <th>MP Name</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  </tbody>
+              </table>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+     <!-- END MODAL SHOW SEARCH MODAL -->
+
+
+    
   </section>
 </div>
 <!-- /.content-wrapper -->

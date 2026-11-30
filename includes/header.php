@@ -29,7 +29,9 @@
       $page_title = 'User Accounts Settings';
   } else if ($current_page == 'nbrb_report') {
       $page_title = 'New Business / Renewal Business Report';
-  } 
+  } else if ($current_page == 'accounting') {
+      $page_title = 'Accounting';
+  }
 ?>
 <!DOCTYPE html>
 <html>
@@ -56,9 +58,9 @@
 
     <!--============<******* CASCADING STYLE SHEETS (CSS) *******>============-->
     <!-- Bootstrap 3.3.6 -->
-    <link rel="stylesheet" type="text/css" href="../plugins/bootstrap/css/bootstrap.min.css"/>
+    <link rel="stylesheet" type="text/css" href="../../../plugins/bootstrap/css/bootstrap.min.css"/>
     <!-- Font Awesome -->
-    <link rel="stylesheet" type="text/css" href="../plugins/fontawesome/css/all.min.css"/>
+    <link rel="stylesheet" type="text/css" href="../../../plugins/fontawesome/css/all.min.css"/>
     <!-- date range picker -->
     <link rel="stylesheet" type="text/css" href="../plugins/daterangepicker/daterangepicker.css"/>
     <!-- bootstrap datepicker -->
@@ -68,7 +70,7 @@
     <!-- Select2 -->
     <link rel="stylesheet" type="text/css" href="../plugins/select2/select2.min.css"/>
     <!-- Theme style -->
-    <link rel="stylesheet" type="text/css" href="../assets/css/AdminLTE.min.css"/>
+    <link rel="stylesheet" type="text/css" href="../../../assets/css/AdminLTE.min.css"/>
     <!-- AdminLTE Skins. Choose a skin from the css/skins folder instead of downloading all of them to reduce the load. -->
     <link rel="stylesheet" type="text/css" href="../assets/css/skins/_all-skins.min.css"/>
     <!-- datatables -->
@@ -87,7 +89,7 @@
     <!-- Bootstrap-icons -->
     <link rel="stylesheet" type="text/css" href="../plugins/bootstrap-icons/font/bootstrap-icons.css" crossorigin="anonymous"/>
     <!-- iziModal CSS -->
-    <link rel="stylesheet" type="text/css" href="../plugins/izimodal/css/iziModal.min.css"/>
+    <link rel="stylesheet" type="text/css" href="../../../plugins/izimodal/css/iziModal.min.css"/>
     <!-- Magnific-Popup -->
     <link rel="stylesheet" type="text/css" href="../plugins/magnific-popup/dist/magnific-popup.css"/>
     <!-- Customized Style -->

@@ -5,6 +5,7 @@
         header('Location: 401-error');
         exit;
     }
+    
 
     require_once("../config/newdbcontroller.php");
     $db_handle = new DBController();
@@ -15,6 +16,9 @@
 
         $ulevel = $_SESSION['ulevel'];
         $userid = $_SESSION['userid'];
+
+        $policyType = strtoupper(trim((string) ($_POST['policy_type'] ?? '')));
+        $sourceInsuranceNo = trim((string) ($_POST['source_insurance_no'] ?? ''));
 
         // ----------------------------
         // 1) CUSTOMER INFO
@@ -56,15 +60,15 @@
             // 'orderno'      => $_POST['orderno'] ?? "",
             // 'orderstatus'  => $_POST['orderstatus'] ?? "",
             'paidprice'    => floatval($_POST['paidprice'] ?? 0),
-            'vsidate'      => $_POST['vsidate'] ?? null,
+            'vsidate'      => trim((string) ($_POST['vsidate'] ?? '')),
             'reldate'      => $_POST['reldate'] ?? null,
-            'techdate'     => $_POST['techdate'] ?? null,
+            'techdate'      => trim((string) ($_POST['techdate'] ?? '')),
             // 'msalecode'    => $_POST['msalecode'] ?? "",
             'variant'      => $_POST['variant'] ?? "",
             'bodytype'     => $_POST['bodytype'] ?? "",
             'transmission' => $_POST['transmission'] ?? "",
             'fueltype'     => $_POST['fueltype'] ?? "",
-            'seats'        => $_POST['seats'] ?? "",
+            'seats'        => trim((string) ($_POST['seats'] ?? '')),
             // 'unloadweight' => floatval($_POST['unloadweight'] ?? 0),
             // 'maxweight'    => floatval($_POST['maxweight'] ?? 0),
             'prodclass'    => $_POST['prodclass'] ?? "",
@@ -205,14 +209,14 @@
                     CS_No = :csno,
                     Plate_No = :plateno,
                     SRP = :paidprice,
-                    VSI_Date = :vsidate,
-                    Released_Date = :reldate,
-                    Technical_Date = :techdate,
+                    VSI_Date = COALESCE(NULLIF(:vsidate, ''), VSI_Date),
+                    Released_Date = :reldate,                     
+                    Technical_Date = COALESCE(NULLIF(:techdate, ''), Technical_Date),
                     Variant = :variant,
                     Body_Type = :bodytype,
                     Transmission = :transmission,
                     Fuel_Type = :fueltype,
-                    Seats = :seats,
+                    Seats = COALESCE(NULLIF(:seats, ''), Seats),
                     Prod_Classify = :prodclass,
                     Owner_Type = :owntype,
                     Owner_Name = :voname,
@@ -239,8 +243,8 @@
                 Owner_Name, MP_Name, Customer_No)
                 VALUES
                 (:vin, :make, :model, :modelyear, :color, :engineno, :csno, :plateno, 
-                :paidprice, :vsidate, :reldate, :techdate, :variant, :bodytype, :transmission,
-                :fueltype, :seats, :prodclass, :owntype,
+                :paidprice, NULLIF(:vsidate, ''), :reldate, NULLIF(:vsidate, ''), :variant, :bodytype, :transmission,
+                :fueltype, NULLIF(:seats, ''), :prodclass, :owntype,
                 :voname, :mpname, :custno)
             ");
 
@@ -284,6 +288,30 @@
         }
 
         $insuranceno = "RB-{$year}-{$seq}";
+
+        if ($policyType !== '' || $sourceInsuranceNo !== '') {
+            if ($sourceInsuranceNo === '') {
+                throw new RuntimeException('The selected source policy number is missing.');
+            }
+
+            if ($policyType === 'NB') {
+                $updateSource = $conn->prepare("
+                    UPDATE transactions_nb
+                    SET Trans_Status = 'COMPLETED'
+                    WHERE Insurance_No = :insurance_no
+                ");
+            } elseif ($policyType === 'RB') {
+                $updateSource = $conn->prepare("
+                    UPDATE transactions_rb
+                    SET Trans_Status = 'RENEWED'
+                    WHERE Insurance_No = :insurance_no
+                ");
+            } else {
+                throw new RuntimeException('Invalid source policy type.');
+            }
+
+            $updateSource->execute([':insurance_no' => $sourceInsuranceNo]);
+        }
 
 
         /* ============================================================

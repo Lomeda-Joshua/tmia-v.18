@@ -3,175 +3,175 @@
   include_once __DIR__ . '/../includes/sidebar.php';
 ?>
 
-    <style>
-    /* In-Flow Container Card */
-    .receipt-card-window {
-      background: #fff;
+<style>
+  /* In-Flow Container Card */
+  .receipt-card-window {
+    background: #fff;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .receipt-card-header {
+    background: #222;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .receipt-card-header h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* Inner Content Area */
+  .receipt-container {
+    padding: 20px;
+    background: #fff;
+    color: #333;
+  }
+
+  .receipt-header-table,
+  .receipt-details-table,
+  .receipt-items-table,
+  .receipt-total-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed #ccc;
+    margin: 12px 0;
+  }
+
+  .receipt-section-title {
+    background: #f4f4f4;
+    padding: 4px 8px;
+    font-weight: bold;
+    font-size: 11px;
+    color: #333;
+    margin: 10px 0 6px 0;
+    border-left: 3px solid #222;
+  }
+
+  .receipt-details-table th,
+  .receipt-details-table td {
+    padding: 4px;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .receipt-details-table th {
+    color: #666;
+    font-weight: 600;
+  }
+
+  .receipt-items-table {
+    margin-top: 8px;
+  }
+
+  .receipt-items-table th {
+    border-bottom: 2px solid #ddd;
+    padding: 6px;
+    font-size: 11px;
+    background: #fafafa;
+  }
+
+  .receipt-items-table td {
+    border-bottom: 1px solid #eee;
+    padding: 6px;
+    font-size: 11px;
+  }
+
+  .receipt-total-table td {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  .total-row td {
+    font-size: 14px;
+    border-top: 2px solid #222;
+    padding-top: 6px;
+  }
+
+  /* In-Flow Actions Footer */
+  .receipt-card-footer {
+    background: #f8f9fa;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #ddd;
+  }
+
+  .btn-print-receipt {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .btn-print-receipt:hover {
+    background: #218838;
+  }
+
+  /* Print Media Directives */
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+
+    #printableReceipt,
+    #printableReceipt * {
+      visibility: visible;
+    }
+
+    #printableReceipt {
+      position: absolute;
+      left: 0;
+      top: 0;
       width: 100%;
-      max-width: 100%;
-      margin: 0 auto;
-      border-radius: 8px;
-      border: 1px solid #e0e0e0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-      font-family: Arial, sans-serif;
     }
+  }
 
-    .receipt-card-header {
-      background: #222;
-      color: #fff;
-      padding: 12px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+  td.copy-cell {
+        position: relative;
+        cursor: pointer;
+  }
 
-    .receipt-card-header h5 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    /* Inner Content Area */
-    .receipt-container {
-      padding: 20px;
-      background: #fff;
-      color: #333;
-    }
-
-    .receipt-header-table,
-    .receipt-details-table,
-    .receipt-items-table,
-    .receipt-total-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px dashed #ccc;
-      margin: 12px 0;
-    }
-
-    .receipt-section-title {
-      background: #f4f4f4;
-      padding: 4px 8px;
-      font-weight: bold;
-      font-size: 11px;
-      color: #333;
-      margin: 10px 0 6px 0;
-      border-left: 3px solid #222;
-    }
-
-    .receipt-details-table th,
-    .receipt-details-table td {
-      padding: 4px;
-      font-size: 11px;
-      text-align: left;
-    }
-
-    .receipt-details-table th {
-      color: #666;
-      font-weight: 600;
-    }
-
-    .receipt-items-table {
-      margin-top: 8px;
-    }
-
-    .receipt-items-table th {
-      border-bottom: 2px solid #ddd;
-      padding: 6px;
-      font-size: 11px;
-      background: #fafafa;
-    }
-
-    .receipt-items-table td {
-      border-bottom: 1px solid #eee;
-      padding: 6px;
-      font-size: 11px;
-    }
-
-    .receipt-total-table td {
-      padding: 4px 6px;
-      font-size: 12px;
-    }
-
-    .text-right {
-      text-align: right;
-    }
-
-    .total-row td {
-      font-size: 14px;
-      border-top: 2px solid #222;
-      padding-top: 6px;
-    }
-
-    /* In-Flow Actions Footer */
-    .receipt-card-footer {
-      background: #f8f9fa;
-      padding: 10px 20px;
-      display: flex;
-      justify-content: flex-end;
-      border-top: 1px solid #ddd;
-    }
-
-    .btn-print-receipt {
-      background: #28a745;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .btn-print-receipt:hover {
-      background: #218838;
-    }
-
-    /* Print Media Directives */
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-
-      #printableReceipt,
-      #printableReceipt * {
-        visibility: visible;
-      }
-
-      #printableReceipt {
+  .copied-text {
         position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-      }
-    }
+        top: -2px;
+        right: 6px;
+        padding: 1px 8px;
+        font-size: 12px;
+        color: #fff;
+        background: #28a745;
+        border-radius: 4px;
+        pointer-events: none;
+        z-index: 10;
+  }
 
-    td.copy-cell {
-          position: relative;
-          cursor: pointer;
-    }
-
-    .copied-text {
-          position: absolute;
-          top: -2px;
-          right: 6px;
-          padding: 1px 8px;
-          font-size: 12px;
-          color: #fff;
-          background: #28a745;
-          border-radius: 4px;
-          pointer-events: none;
-          z-index: 10;
-    }
-
-    td.copied { 
-        background: #d4edda !important; 
-    }
-  </style>
+  td.copied { 
+      background: #d4edda !important; 
+  }
+</style>
 
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
@@ -288,8 +288,7 @@
               <th>Customer Name</th>
               <th>Contact No.</th>
               <th>VIN</th>
-              <th>CS No.</th>
-              <th>Plate No.</th>
+              <th>CS No. / Plate No.</th>
               <th>Model</th>
               <th>Variant</th>
               <th>Insurance Partner</th>
@@ -1172,12 +1171,12 @@
                           <div class="row">
                             <div class="col-md-6">
                               <div class="form-group">
-                                <label for="dpstartdate">Start / Inception Date *</label>
+                                <label for="dpissuedate">Issue Date *</label>
                                 <div class="input-group date">
                                   <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                   </div>
-                                  <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
+                                  <input id="dpissuedate" type="text" class="form-control input-sm pull-right" required="required" data-error="Issue Date is required.">
                                 </div>
                                 <div class="help-block with-errors"></div>
                               </div>
@@ -1193,13 +1192,17 @@
                           <div class="row">
                             <div class="col-md-6">
                               <div class="form-group">
-                                <label for="dpissuedate">Issue Date *</label>
+                                <label for="dpstartdate">Inception Date *</label>
                                 <div class="input-group date">
                                   <div class="input-group-addon">
                                     <i class="fa fa-calendar"></i>
                                   </div>
-                                  <input id="dpissuedate" type="text" class="form-control input-sm pull-right" required="required" data-error="Issue Date is required.">
+                                  <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
                                 </div>
+                                 <small class="text-muted d-block">
+                                        <i class="fas fa-info-circle"></i>Inception date may base on vehicle release date. 
+                                        <strong>Issue date</strong>,
+                                  </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
@@ -1212,6 +1215,10 @@
                                   </div>
                                   <input id="dppexpiredate" type="text" class="form-control input-sm pull-right" required="required" data-error="Expiration Date is required.">
                                 </div>
+                                    <small class="text-muted d-block">
+                                        <i class="fas fa-info-circle"></i>Policy expiration is based on 
+                                        <strong>Issue date</strong>,
+                                    </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
@@ -1354,7 +1361,7 @@
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">VIN:
                                 </th>
                                 <td style="width: 32%;">
-                                  <input type="text" id="txtvin" class="form-control input-sm" style="width: 100%;"
+                                  <input type="text" id="txtvin" class="form-control input-sm txtvin" style="width: 100%;"
                                     data-error="VIN is required." disabled>
                                 </td>
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold; width: 18%;">

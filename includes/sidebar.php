@@ -38,6 +38,9 @@
                     <!-- <li class="<?php echo ($current_page == 'forecast_list_1km') ? 'active' : ''; ?>" hidden><a href="new_business_1km"><i class="fa fa-list-alt"></i> Forecast List (1KM-Based)</a></li> -->
                 </ul>
             </li>
+
+          
+
             <li class="treeview <?php echo ($current_page == 'user' || $current_page == 'user_account') ? 'active menu-open' : ''; ?>" hidden>
                 <a href="#">
                 <i class="fa fa-gears"></i>
@@ -51,6 +54,7 @@
                     <li class="<?php echo ($current_page == 'user_account') ? 'active' : ''; ?>" hidden><a href="user_account"><i class="fa fa-user"></i> <span>Account</span></a></li>
                 </ul>
             </li>
+
             <li class="treeview <?php echo ($current_page == 'nbrb_report') ? 'active menu-open' : ''; ?>" hidden>
                 <a href="#">
                 <i class="fa fa-book"></i>
@@ -63,6 +67,24 @@
                     <li class="<?php echo ($current_page == 'nbrb_report') ? 'active' : ''; ?>" hidden><a href="nbrb_report"><i class="fa fa-file-text"></i> <span>New Business / Renewal Business Report</span></a></li>
                 </ul>
             </li>
+
+
+            <li class="<?php echo ($current_page == 'accounting_page_index') ? 'active' : ''; ?>"><a href="accounting/accounting_page_index"><i class="fa fa-dashboard"></i> <span>Accounting</span></a></li>
+
+            <!-- <li class="treeview <?php echo ($current_page == 'accounting_page_index') ? 'active menu-open' : ''; ?>">
+                <a href="#">
+                    <i class="fa fa-book"></i>
+                    <span>Accounting</span>
+                    <span class="pull-right-container">
+                        <i class="fa-solid fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+
+                <ul class="treeview-menu" id="mymenuchild3">
+                    <li class="<?php echo ($current_page == 'accounting_page_index') ? 'active' : ''; ?>"><a href="accounting/accounting_page_index"><i class="fa fa-file-text"></i> <span>Journal Entry</span></a></li>
+                </ul>
+
+            </li> -->
         </ul>
     </section>
     <!-- /.sidebar -->
