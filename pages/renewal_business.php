@@ -206,6 +206,21 @@
     }
 </style>
 
+<style>
+  #modal-search-policies .iziModal-header-title {
+    color: #ffffff !important;
+  }
+
+  #modal-search-policies .iziModal-header-subtitle {
+    color: #e8f5e9 !important;
+  }
+
+  /* header icon */
+  #modal-search-policies .iziModal-header-icon {
+    color: #ffffff !important;
+  }
+</style>
+
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
   <!-- Content Header (Page header) -->
@@ -1290,6 +1305,10 @@
                                   </div>
                                   <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
                                 </div>
+                                <small class="text-muted d-block">
+                                        <i class="fas fa-info-circle"></i>Inception date may base on vehicle release date. 
+                                        <strong>Issue date</strong>,
+                                  </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
@@ -1302,6 +1321,10 @@
                                   </div>
                                   <input id="dppexpiredate" type="text" class="form-control input-sm pull-right dppexpiredate" required="required" data-error="Expiration Date is required.">
                                 </div>
+                                  <small class="text-muted d-block">
+                                          <i class="fas fa-info-circle"></i>Policy expiration is based on 
+                                          <strong>Inception date</strong>,
+                                  </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
@@ -2551,17 +2574,19 @@
               <table id="trans_searched_values" class="table table-striped table-bordered table-hover">
                 <thead>
                     <tr class="tableheader">
-                      <th>Insurance No.</th>
-                      <th>Customer No.</th>
-                      <th>Trans Date</th>
-                      <th>Issue Date</th>
-                      <th>Fullname</th>
-                      <th>Contact No.</th>
-                      <th>VIN</th>
-                      <th>CS No. / Plate No.</th>
-                      <th>Insurance Company</th>
-                      <th>ISE Name</th>
-                      <th>MP Name</th>
+                         <th>Insurance No</th>
+                          <th>Customer No</th>
+                          <th>Transaction Date</th>
+                          <th>Issue Date</th>
+                          <th>Inception Date</th>
+                          <th>Policy Expiration</th>
+                          <th>Full Name</th>
+                          <th>Contact No</th>
+                          <th>VIN</th>
+                          <th>CS No</th>
+                          <th>Insurance Company</th>
+                          <th>ISE Name</th>
+                          <th>MP Name</th>
                     </tr>
                   </thead>
                   <tbody>

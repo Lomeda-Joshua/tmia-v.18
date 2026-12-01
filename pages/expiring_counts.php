@@ -21,8 +21,10 @@
       $userRole = isset($_SESSION['role']) ? strtoupper(trim($_SESSION['role'])) : '';   // TODO: confirm session key
       $restrict = ($userRole === 'INSURANCE STAFF');
 
-      $rbWhere = "Trans_Status = 'PENDING'
-                  AND CURDATE() BETWEEN DATE_SUB(Policy_Expiration, INTERVAL 90 DAY) AND Policy_Expiration";
+      $rbWhere = "Trans_Status = 'PENDING' AND CURDATE() 
+                    BETWEEN DATE_SUB(Policy_Expiration, 
+                    INTERVAL 90 DAY) AND Policy_Expiration";
+                    
       $nbWhere = $rbWhere;
 
       if ($restrict) {

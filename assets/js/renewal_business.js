@@ -56,7 +56,21 @@ $(document).ready( function () {
       }
     }
   });
+
+  function goToStep(step) {
+      var $modal = $('#modal-add');
+      // $modal.find('.step').removeClass('active');
+      // $modal.find('.step[data-step="' + step + '"]').addClass('active');
+
+      $modal.find('.page').removeClass('active');
+      $modal.find('#page' + step).addClass('active');
+
+      // if your Next/Back buttons use a variable, reset it too, e.g.
+      // currentStep = step;
+  }
   //=============== END GET USER LOG IN INFORMATION  =================//
+
+
 
   //============= TOOLTIPS ============//
   // Enable tooltips globally
@@ -209,12 +223,16 @@ $(document).ready( function () {
     if (document.activeElement) {
         document.activeElement.blur();
     }
+
+    goToStep("goToStep1");
   });
 
   $(document).on('closed', '#modal-add', function (e) {
     editinfo = false;
     FormClear();
     FormDisable(true);
+    goToStep("goToStep1");
+
     $("#cboise").val("").trigger('change.select2');
     $(".box-body").validator('reset');
   });
@@ -673,6 +691,8 @@ $(document).ready( function () {
       // modal.open();
     }
   });
+
+  $('#modal-show-expiring-policies').on('opened', initExpiringTable);
 
   $(document).on('fullscreen', '#modal-show-expiring-policies', function (e, modal) {
     // console.log('Fullscreen: '+modal.isFullscreen);
@@ -1732,8 +1752,8 @@ window.loadExpiredCount = function () {
     url: "expired_counts.php",
     method: "GET",
     dataType: "json"
-  })
-    .done(function (response) {
+  }).done(function (response) {
+      console.log('load expire count',response);
       const count = Number(response?.Expired_Counts);
 
       if (!Number.isSafeInteger(count) || count < 0) {
@@ -2005,6 +2025,9 @@ function LoadInsurerInfo(insuranceno) {
     url:"fetch_transactions_nb.php",
     data:{insuranceno:insuranceno},
     success: function(data){
+
+      console.log(data);
+
       var data = jQuery.parseJSON(data);
 
       $.each(data, function(i, value) {
@@ -2092,8 +2115,6 @@ $(document).ready(function () {
     e.preventDefault(); // Prevent form submission if inside a <form>
     dpfiltervalue = $filter.val(); // current selection
 
-    console.log('selected:', dpfiltervalue);
-
     let table_searched = $('#trans_searched_values').DataTable({
       language: {
         processing: "Loading Transaction List..."
@@ -2115,22 +2136,26 @@ $(document).ready(function () {
         }
       },                                   // <-- closes ajax
       columns: [
-        { data: "Insurance_No", name: "Insurance_No", defaultContent: "- - -" },        
-        { data: "Customer_No", name: "Customer_No", defaultContent: "- - -" },        
-        
+        { data: "Insurance_No", name: "Insurance_No", defaultContent: "- - -" },
+        { data: "Customer_No", name: "Customer_No", defaultContent: "- - -" },
+
         // Conditional columns: shown only when the value matches
-        { data: 'Trans_Date', name: 'Trans_Date'},
-        { data: 'Issue_Date', name: 'Issue_Date' },
-        // { data: 'Start_Date',   visible: dpfiltervalue === 'incep_date' },
-        // { data: 'Policy_Expiration',   visible: dpfiltervalue === 'polexpire_date' },
+        { data: "Trans_Date", name: "Trans_Date", defaultContent: "- - -",
+          visible: dpfiltervalue === "trans_date" },
+        { data: "Issue_Date", name: "Issue_Date", defaultContent: "- - -",
+          visible: dpfiltervalue === "issue_date" },
+        { data: "Start_Date", name: "Start_Date", defaultContent: "- - -",
+          visible: dpfiltervalue === "incep_date" },
+        { data: "Policy_Expiration", name: "Policy_Expiration", defaultContent: "- - -",
+          visible: dpfiltervalue === "polexpire_date" },
 
         { data: "Full_Name", name: "Full_Name", defaultContent: "- - -" },
-        { data: "Contact_No", name: "Contact number", defaultContent: "- - -" },
+        { data: "Contact_No", name: "Contact_No", defaultContent: "- - -" },
         { data: "VIN", name: "VIN", defaultContent: "- - -" },
-        { data: "CS_No", name: "VIN", defaultContent: "- - -" },
+        { data: "CS_No", name: "CS_No", defaultContent: "- - -" },
         { data: "Insurance_Company", name: "Insurance_Company", defaultContent: "- - -" },
         { data: "ISE_Name", name: "ISE_Name", defaultContent: "- - -" },
-        { data: "MP_Name", name: "MP_Name", defaultContent: "- - -" },
+        { data: "MP_Name", name: "MP_Name", defaultContent: "- - -" }
       ],
       columnDefs: [
         {
@@ -2184,6 +2209,11 @@ $(document).ready(function () {
 
 $('#modal-show-expiring-policies').on('opened', initExpiringTable);
 
+/**
+ *  
+ *  Initialize Expiring table  
+ * 
+ **/
 function initExpiringTable() { 
     function stripHtml(html) {
       return $('<div>').html(html).text();
@@ -2343,19 +2373,15 @@ function initExpiringTable() {
 
         // 2) SINGLE CLICK: select the row and load its data
         $('#table_before_expiration_list tbody').off('click', 'tr').on('click', 'tr', function () {
+
             const row = tableExpiring.row(this).data();
             if (!row) return;    // ignores responsive child rows
 
             tableExpiring.$('tr.selected').removeClass('selected');
             $(this).addClass('selected');
 
-            renewal_flag = 1;
-            before_expiration_flag = 1;
-            LoadInsurerInfo(insuranceno, true);
-
             $('.policyAction').show();
             $('#cboprevinsco').val(row.Insurance_Company || '');
-            
 
             policy_source = row.Source;
             xcustno = row.Customer_No;
@@ -2364,17 +2390,23 @@ function initExpiringTable() {
             xcsno = row.CS_No;
             xplateno = row.Plate_No;
             insuranceno = row.Insurance_No;
+
+            renewal_flag = 1;
+            before_expiration_flag = 1;
+
+            console.log('second count',insuranceno);
+            LoadInsurerInfo(insuranceno, true);
         });
 
         // 3) DOUBLE CLICK: confirm selection and close the modal
         $('#table_before_expiration_list tbody').off('dblclick', 'tr').on('dblclick', 'tr', function () {
-          before_expiration_flag = 1;
+            before_expiration_flag = 1;
 
-          $('#modal-show-expiring-policies').iziModal('close');
-          $('#btnnbselect').trigger('click');
+            $('#modal-show-expiring-policies').iziModal('close');
+            $('#btnnbselect').trigger('click');
 
-          LoadInsurerInfo(insuranceno, true);
-          // $('#btncustselect').trigger('click');
+            LoadInsurerInfo(insuranceno, true);
+            // $('#btncustselect').trigger('click');
         });
 
     }
@@ -2526,36 +2558,37 @@ function initExpiringTable() {
             ]
           });
 
+
           // 2) SINGLE CLICK: select the row and load its data
           $('#table_expired_list tbody').off('click', 'tr').on('click', 'tr', function () {
-            const row = tableExpired.row(this).data();
-            if (!row) return;                       // ignores responsive child rows
+              const row = tableExpired.row(this).data();
+              if (!row) return;                       // ignores responsive child rows
 
-            tableExpired.$('tr.selected').removeClass('selected');
-            $(this).addClass('selected');
-            LoadInsurerInfo(insuranceno, true);
+              tableExpired.$('tr.selected').removeClass('selected');
+              $(this).addClass('selected');
+              LoadInsurerInfo(insuranceno, true);
 
-            renewal_flag = 1;
-            expired_flag = 1;
-            policy_source = row.Source;            
-            xcustno = row.Customer_No;
-            xcustnoupload = row.Customer_No;
-            xvin = row.VIN;
-            xcsno = row.CS_No;
-            xplateno = row.Plate_No;
-            insuranceno = row.Insurance_No;
+              renewal_flag = 1;
+              expired_flag = 1;
+              policy_source = row.Source;            
+              xcustno = row.Customer_No;
+              xcustnoupload = row.Customer_No;
+              xvin = row.VIN;
+              xcsno = row.CS_No;
+              xplateno = row.Plate_No;
+              insuranceno = row.Insurance_No;
 
           });
 
+
           // 3) DOUBLE CLICK: confirm selection and close the modal
           $('#table_expired_list tbody').off('dblclick', 'tr').on('dblclick', 'tr', function () {
-              // $('#btncustselect').trigger('click');
               expired_flag = 1;
-
+              // $('#btncustselect').trigger('click');
               $('#btnnbselect').trigger('click');
+
               LoadInsurerInfo(insuranceno, true);
               // $('#policyAction').attr();
-              $('#modal-show-expiring-policies').iziModal('close');
           });
     }
 
@@ -5582,19 +5615,21 @@ $(document).on( "click", "#btnadd", function () {
   $('input[name="rdpolicyaction"][value="RETAIN"]').prop('checked', true);
 
   if ( ulevel == 'INSURANCE STAFF') { 
-    $("#cboise").val(userid).trigger("change.select2");
     $('#modal-add').iziModal('open');
-
+    $("#cboise").val(userid).trigger("change.select2");
   } else {
     $('#modal-modify-ise').iziModal('open');
-
   }
+
 });
 
 
 // Listen for changes on the radio action group
 $(document).on("change", "input[name='rdpolicyaction']", function () {
   let actionVal = $("input[name='rdpolicyaction']:checked").val();
+
+  console.log(actionVal);
+  console.log(insuranceno);
 
   if (actionVal === "RETAIN") {
     // window.showLoading("loading data...");
@@ -6313,6 +6348,8 @@ $(document).on("click", "#btnupdatecall", function () {
   });
 });
 
+
+
 $(document).on("click", "#btnsubmit", function () {
   // ======================================================
   // Helper Utilities
@@ -6541,6 +6578,7 @@ $(document).on("click", "#btnsubmit", function () {
     ])) return;
   }
 
+
   // ======================================================
   // INSURER INFO
   // ======================================================
@@ -6617,6 +6655,19 @@ $(document).on("click", "#btnsubmit", function () {
               }
           }
       });
+  }
+
+  function goToStep(step) {
+    var $modal = $('#modal-add');
+
+    $modal.find('.step').removeClass('active');
+    $modal.find('.step[data-step="' + step + '"]').addClass('active');
+
+    $modal.find('.page').removeClass('active');
+    $modal.find('#page' + step).addClass('active');
+
+    // if your Next/Back buttons use a variable, reset it too, e.g.
+    // currentStep = step;
   }
 
   function renewalBusinessSave(){

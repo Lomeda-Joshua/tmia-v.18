@@ -78,7 +78,7 @@
 	];
 
 	// Build dynamic WHERE conditions
-	if (isset($dateColumns[$searchFilterValue]) && $from && $to) {
+	if (isset($dateColumns[$searchFilterValue]) && $from && $to){
 		$column              = $dateColumns[$searchFilterValue];
 		$conditions[]        = "$column BETWEEN :datefrom AND :dateto";
 		$params[':datefrom'] = $from->setTime(0, 0, 0)->format('Y-m-d H:i:s');

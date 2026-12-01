@@ -1217,7 +1217,7 @@
                                 </div>
                                     <small class="text-muted d-block">
                                         <i class="fas fa-info-circle"></i>Policy expiration is based on 
-                                        <strong>Issue date</strong>,
+                                        <strong>Inception date</strong>,
                                     </small>
                                 <div class="help-block with-errors"></div>
                               </div>
