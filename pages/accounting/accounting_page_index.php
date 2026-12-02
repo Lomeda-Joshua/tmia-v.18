@@ -9,10 +9,7 @@
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
   <!-- Content Header (Page header) -->
-  <section class="content-header" style="padding-bottom:15px;">
-    <h1>
-      Journal Entry
-    </h1>
+  <section class="content-header" style="padding-bottom:15px; padding-top:40px;">
     <ol class="breadcrumb">
       <li><a href="home" style="font-weight:800;"><i class="fa fa-dashboard"></i>Journal Entry</a></li>
       <li class="active">Dashboard</li>
@@ -225,7 +222,7 @@
               </div>
 
               <div class="table-responsive">
-                <table id="birthTable" class="table table-hover w-100">
+                <table id="cash_and_bank_balances" class="table table-hover w-100">
                   <thead>
                     <tr>
                       <th>Last transaction</th>
@@ -234,6 +231,7 @@
                     </tr>
                   </thead>
                   <tbody>
+
                     <tr>
                       <td><span class="badge badge-muted">Mar 04, 2026</span></td>
                       <td>
@@ -242,6 +240,7 @@
                       </td>
                       <td>45</td>
                     </tr>
+
                     <tr>
                       <td><span class="badge badge-muted">APR 12, 2026</span></td>
                       <td>
@@ -250,6 +249,7 @@
                       </td>
                       <td>32</td>
                     </tr>
+
                   </tbody>
                 </table>
               </div>

@@ -32,7 +32,7 @@ var activeVehTab;
 $(document).ready(function(){
 
 
-//============== Transaction List ============//
+//============== TRANSACTION LIST TABLE FUNCTIONS ============//
 function LoadTransactionData() {
 
     if ($.fn.dataTable.isDataTable('#table_trans')) {
@@ -87,8 +87,6 @@ function LoadTransactionData() {
     viewpending = false;
     viewexpiring = false;
 }
-//======================================//
-
 
 //============== COPY CELL delegation and function ============//
 // Event delegation: works after paging, sorting, searching, and AJAX redraws
@@ -131,6 +129,64 @@ function copyToClipboard(text, cellElement) {
 
 LoadTransactionData();
 //======================================//
+
+
+
+//============== Transaction List ============//
+function LoadCashBankData() {
+    if ($.fn.dataTable.isDataTable('#table_trans')) {
+        $('#table_trans').DataTable().clear().destroy();               
+    }
+
+    table = $('#cash_and_bank_balances').DataTable({
+        language: {
+        processing: "Loading Transaction List..."
+        },
+        processing: true,
+        serverSide: false,
+        pageLength: 10,
+        responsive: true,
+        autoWidth: false,
+        ajax: {
+        url: "../accounting_data.php",
+        type: "POST",
+        },
+        columns: [
+            { data: "urutan" },
+            { data: "Insurance_No" },
+            { data: "Trans_Date" },
+            { data: "Trans_Status" },
+            { data: "Customer_No" },
+            { data: "Full_Name" },
+            { data: "Contact_No" },
+            { data: "VIN" },
+            { data: "CS_No" },
+            { data: "Model" },
+            { data: "Variant" },
+            { data: "Insurance_Company" },
+            { data: "ISE_Name" },
+            { data: "MP_Name" },
+            { data: "button" }
+        ],
+        columnDefs: [
+        {
+            targets: [5, 11, 12, 13],
+            render: function(data, type, row, meta) {
+            const maxLength = 30;
+            if (typeof data === 'string' && data.length > maxLength) {
+                const truncated = data.substring(0, maxLength) + '...';
+                return `<span class="popup-data" title="${data}" data-full="${data}">${truncated}</span>`;
+            }
+            return data;
+            }
+        }
+        ]
+    });
+    
+    viewpending = false;
+    viewexpiring = false;
+}
+
 
 });
 

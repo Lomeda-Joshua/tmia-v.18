@@ -24,6 +24,9 @@
         LIMIT 1
     ");
 
+
+
+
     $insertCall = $conn->prepare(
         "INSERT INTO transactions_rb_call_logs
         (Insurance_No, Communication_ID, Call_SID, Reason_ID, Promised_Pay_Date, Call_Remarks, Call_Log_Date, User_ID)
@@ -100,6 +103,8 @@
 
         } else {
             // First record
+            var_dump($call);
+            exit;
             $insertCall->execute($call);
         }
 
@@ -111,15 +116,34 @@
         ]);
 
     } catch (Exception $e) {
-        $conn->rollBack();
+        // $conn->rollBack();
 
-        // Don't expose raw DB error in production
-        echo json_encode([
-            'result' => 0,
-            'error' => 'Something went wrong. Please try again.'
-        ]);
+        // // Don't expose raw DB error in production
+        // echo json_encode([
+        //     'result' => 0,
+        //     'error' => 'Something went wrong. Please try again.'
+        // ]);
 
-        // Optional: log actual error
-        // error_log($e->getMessage());
+        // // Optional: log actual error
+        // // error_log($e->getMessage());
+
+            // Roll back only if a transaction is still open
+            if ($conn->inTransaction()) {
+                $conn->rollBack();
+            }
+
+            // Log the real error on the server (never send it to the browser)
+            error_log('Save failed: ' . $e->getMessage());
+
+            // Send a 500 status so the AJAX error callback runs
+            http_response_code(500);
+            echo json_encode([
+                'result'  => 0,
+                'message' => 'Something went wrong. Please try again.',
+                'error'   => 'Something went wrong. Please try again.'   // kept so existing code that reads "error" still works
+            ]);
+            exit;
     }
+
+    
 ?>

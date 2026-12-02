@@ -2148,7 +2148,7 @@ $(document).ready(function () {
           visible: dpfiltervalue === "incep_date" },
         { data: "Policy_Expiration", name: "Policy_Expiration", defaultContent: "- - -",
           visible: dpfiltervalue === "polexpire_date" },
-
+ 
         { data: "Full_Name", name: "Full_Name", defaultContent: "- - -" },
         { data: "Contact_No", name: "Contact_No", defaultContent: "- - -" },
         { data: "VIN", name: "VIN", defaultContent: "- - -" },
@@ -6335,16 +6335,45 @@ $(document).on("click", "#btnupdatecall", function () {
         });
       }
     },
-    error: function () {
-      $("#modalsaving").modal("hide");
-      swal({
-        title: "Error",
-        text: "An unexpected error occurred.",
-        type: "error",
-        confirmButtonColor: "#dd4b39",
-        confirmButtonText: "OK"
-      });
-    }
+    // error: function () {
+    //   $("#modalsaving").modal("hide");
+    //   swal({
+    //     title: "Error",
+    //     text: "An unexpected error occurred.",
+    //     type: "error",
+    //     confirmButtonColor: "#dd4b39",
+    //     confirmButtonText: "OK"
+    //   });
+    // }
+          error: function (xhr, status, errorThrown) {
+            $("#modalsaving").modal("hide");
+
+            // Message from the backend, if it sent JSON like {"message": "..."}
+            let msg = "An unexpected error occurred.";
+
+            if (xhr.responseJSON && xhr.responseJSON.message) {
+              msg = xhr.responseJSON.message;
+            } else if (xhr.status === 0) {
+              msg = "Cannot reach the server. Check your connection.";
+            } else if (xhr.status === 401) {
+              msg = "Your session has expired. Please log in again.";
+            } else if (xhr.status === 404) {
+              msg = "The save file was not found.";
+            } else if (xhr.status === 500) {
+              msg = "Server error. Please try again or contact support.";
+            }
+
+            console.log(xhr.status, xhr.responseText);   // full details for debugging
+
+            swal({
+              title: "Error",
+              text: msg,
+              type: "error",
+              confirmButtonColor: "#dd4b39",
+              confirmButtonText: "OK"
+            });
+          }
+
   });
 });
 

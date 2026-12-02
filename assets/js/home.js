@@ -289,6 +289,93 @@ $(document).ready( function () {
     // showData2();
     // showChart1();
     // showChart2();
+
+    // Birthday event tables
+    function escapeHtml(str) {
+      return $('<div>').text(str ?? '').html();
+    }
+
+    function birthTable() {
+      $.ajax({
+        url: "fetch_conditional_customer_data.php",
+        method: "GET",
+        dataType: "json",
+        beforeSend: function () {
+          $('#birthTable tbody').html('<tr><td colspan="3">Loading...</td></tr>');
+        },
+        success: function (response) {
+          let list = (response.data || []).slice(0, 5);   // only 5 entries
+          let rows = '';
+
+          if (list.length === 0) {
+            rows = '<tr><td colspan="3">No birthdays this month.</td></tr>';
+          } else {
+
+            $.each(list, function (i, r) {
+              rows += '<tr' + (r.Is_Today ? ' class="bg-success"' : '') + '>' +
+                '<td><span class="badge badge-muted">' + escapeHtml(r.Birth_Label) + '</span></td>' +
+                '<td>' +
+                  '<span class="client-name">' + escapeHtml(r.Full_Name) + '</span>' +
+                  '<span class="client-id">UID: ' + escapeHtml(r.Customer_No) + '</span>' +
+                '</td>' +
+                '<td>' + escapeHtml(r.Turning_Age) + '</td>' +
+              '</tr>';
+            });
+
+          }
+
+          $('#birthTable tbody').html(rows);
+        },
+        error: function (xhr) {
+          console.log(xhr.responseText);
+          $('#birthTable tbody').html('<tr><td colspan="3">Failed to load.</td></tr>');
+        }
+      });
+    }
+
+    birthTable();
+
+
+    // Birthday event tables
+    function vehicleAnniversary() {
+      $.ajax({
+        url: "fetch_vehicle_anniversary.php",
+        method: "GET",
+        dataType: "json",
+        beforeSend: function () {
+          $('#anniTable tbody').html('<tr><td colspan="3">Loading...</td></tr>');
+        },
+        success: function (response) {
+              console.log(response);
+
+              let list = (response.data || []).slice(0, 5);   // only 5 entries
+              let rows = '';
+
+              if (list.length === 0) {
+                rows = '<tr><td colspan="3">No vehicle release anniversaries this month.</td></tr>';
+              } else {
+                $.each(list, function (i, r) {
+                  rows += '<tr' + (r.Is_Today ? ' class="bg-success"' : '') + '>' +
+                    '<td><span class="badge badge-muted">' + r.Release_Label + '</span></td>' +
+                    '<td>' +
+                      '<span class="client-name">' + escapeHtml(r.Full_Name) + '</span>' +
+                      '<span class="client-id">' + escapeHtml(r.Variant) + ' &middot; ' + escapeHtml(r.VIN) + '</span>' +
+                    '</td>' +
+                    '<td>' + escapeHtml(r.Years_owned) + ' yrs</td>' +
+                  '</tr>';
+                });
+              }
+
+              $('#anniTable tbody').html(rows);
+        },
+        error: function (xhr) {
+          console.log(xhr.responseText);
+          $('#anniTable tbody').html('<tr><td colspan="3">Failed to load.</td></tr>');
+        }
+      });
+    }
+
+    vehicleAnniversary();
 });
 
 function capitalizeFirstLetter(words) {
@@ -531,6 +618,10 @@ function showChart1() {
         url: "home_chart1.php",
         data: { dpdateyear, dpdatemonth, dpdatetoday, filterby },
         success: function(response) {
+
+
+            console.log(response);
+
             if (response.error) {
                 alert("Error: " + response.error);
                 return;
@@ -909,10 +1000,10 @@ function renderCustomLegend(chart) {
 
 
 $(document).on("click","#btngo",function(){
-  showData1();
-  showData2();
+  // showData1();
+  // showData2();
   showChart1();
-  showChart2();
+  // showChart2();
 });
 
 $(document).on("change","#cbofiltersc",function(){

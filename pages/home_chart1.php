@@ -39,13 +39,13 @@
 
 		$stmt = $pdo->prepare("
 			SELECT 
-				DATE(Last_Update) AS call_day,
-				SUM(CASE WHEN Call_Status = 'PENDING' THEN 1 ELSE 0 END) AS PENDING,
-				SUM(CASE WHEN Call_Status = 'SUCCESSFUL' THEN 1 ELSE 0 END) AS SUCCESSFUL,
-				SUM(CASE WHEN Call_Status = 'UNSUCCESSFUL' THEN 1 ELSE 0 END) AS UNSUCCESSFUL
-			FROM service_forecast
-			WHERE DATE(Last_Update) BETWEEN :start AND :end
-			GROUP BY DATE(Last_Update)
+				DATE(trl.Call_Log_Date) AS call_day,
+				SUM(CASE WHEN trl.Call_SID = 1 THEN 1 ELSE 0 END) AS PENDING,
+				SUM(CASE WHEN trl.Call_SID = 2 THEN 1 ELSE 0 END) AS SUCCESSFUL,
+				SUM(CASE WHEN trl.Call_SID = 3 THEN 1 ELSE 0 END) AS UNSUCCESSFUL
+			FROM transactions_rb_call_logs trl
+			WHERE DATE(trl.Call_Log_Date) BETWEEN :start AND :end
+			GROUP BY DATE(trl.Call_Log_Date)
 		");
 
 		$stmt->execute([
@@ -81,12 +81,12 @@
 
 		$stmt = $pdo->prepare("
 			SELECT 
-				DATE_FORMAT(Last_Update, '%Y-%m') AS call_month,
+				DATE_FORMAT(Call_Log_Date, '%Y-%m') AS call_month,
 				SUM(CASE WHEN Call_Status = 'PENDING' THEN 1 ELSE 0 END) AS PENDING,
 				SUM(CASE WHEN Call_Status = 'SUCCESSFUL' THEN 1 ELSE 0 END) AS SUCCESSFUL,
 				SUM(CASE WHEN Call_Status = 'UNSUCCESSFUL' THEN 1 ELSE 0 END) AS UNSUCCESSFUL
-			FROM service_forecast
-			WHERE DATE(Last_Update) BETWEEN :start AND :end
+			FROM transactions_rb_call_logs
+			WHERE DATE(Call_Log_Date) BETWEEN :start AND :end
 			GROUP BY call_month
 		");
 

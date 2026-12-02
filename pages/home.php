@@ -233,28 +233,12 @@ include_once __DIR__ . '/../includes/sidebar.php';
                 <table id="birthTable" class="table table-hover w-100">
                   <thead>
                     <tr>
-                      <th>Date</th>
+                      <th>Birth Date</th>
                       <th>Client</th>
                       <th>Turning Age</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td><span class="badge badge-muted">Mar 04</span></td>
-                      <td>
-                        <span class="client-name">Jonathan Wick</span>
-                        <span class="client-id">UID: 4402</span>
-                      </td>
-                      <td>45</td>
-                    </tr>
-                    <tr>
-                      <td><span class="badge badge-muted">Mar 12</span></td>
-                      <td>
-                        <span class="client-name">Elena Rodriguez</span>
-                        <span class="client-id">UID: 3912</span>
-                      </td>
-                      <td>32</td>
-                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -272,31 +256,12 @@ include_once __DIR__ . '/../includes/sidebar.php';
                 <table id="anniTable" class="table table-hover w-100">
                   <thead>
                     <tr>
-                      <th>Client</th>
-                      <th>Vehicle</th>
-                      <th>Purchase Date</th>
+                      <th>Purchase Date </th>
+                      <th>Client & Vehicle</th>
                       <th>Years Owned</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td>
-                        <span class="client-name">Thomas Miller</span>
-                        <span class="client-id">UID: 8821</span>
-                      </td>
-                      <td class="text-muted">2021 Toyota RAV4</td>
-                      <td><span class="badge badge-muted">Mar 02, 2021</span></td>
-                      <td><span class="badge badge-info">5 yrs</span></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <span class="client-name">Gregory House</span>
-                        <span class="client-id">UID: 1042</span>
-                      </td>
-                      <td class="text-muted">2016 BMW X5</td>
-                      <td><span class="badge badge-muted">Mar 22, 2016</span></td>
-                      <td><span class="badge badge-info">10 yrs</span></td>
-                    </tr>
                   </tbody>
                 </table>
               </div>
