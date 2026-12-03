@@ -271,9 +271,12 @@
           </div>
         </div>
         <div class="row">
-          <div class="btnactionud pull-right" hidden>
-            <button type="button" id="btnadd" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa fa-plus"></i> Add New</button>
-          </div>
+            <div class="btnactionud pull-right" style="margin-left: 10px;" hidden>
+                  <button type="button" id="btnadd" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa fa-plus"></i> Add New</button>
+            </div>
+            <div class="btnactionud pull-right" style="margin-left: 10px;" hidden>
+                <button type="button" id="btnreport" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa fa-plus"></i> Report</button>
+            </div>
         </div>
       </div>
       <div class="box-body" style="max-width:100%;">
@@ -2156,6 +2159,44 @@
       </div>
     </div>
     <!-- END MODAL CALL LOGS -->
+
+
+    <!-- MODAL REPORT LOGS -->
+    <div id="modal-report" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
+      <div class="box">
+        <!-- <div class="box-header with-border">
+          <h3 class="box-title">Call Logs History</h3>
+        </div> -->
+        
+        <div class="box-body">
+          <div class="col-md-12">
+            <table id="table_logs" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
+              <thead>
+                <tr class="tableheader">
+                  <th>No.</th>
+                  <th>Call Log ID</th>
+                  <th>Call Log Date</th>
+                  <th>Insurance No.</th>
+                  <th>Customer Name</th>
+                  <th>Contact No.</th>
+                  <th>VIN</th>
+                  <th>Mode of Comm.</th>
+                  <th>Call Status</th>
+                  <th>Reason Desc</th>
+                  <th>Promised Pay Date</th>
+                  <th>Call Remarks</th>
+                  <th>User Name</th>
+                </tr>
+              </thead>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+     <!-- END MODAL REPORT LOGS -->
+
+
   </section>
 </div>
 <!-- /.content-wrapper -->

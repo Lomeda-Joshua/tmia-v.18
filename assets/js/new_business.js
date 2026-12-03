@@ -691,7 +691,7 @@ $(document).ready( function () {
     // onOpening: function() { console.log('Loading modal opened'); }
   });
 
-   $("#modalsaving").iziModal({
+  $("#modalsaving").iziModal({
     title: 'Saving Data',
     subtitle: 'Please wait while saving data...',
     headerColor: 'linear-gradient(0deg, #505050, #bbb, #505050)',
@@ -713,6 +713,85 @@ $(document).ready( function () {
     // Open on init for testing, comment in real use
     // onOpening: function() { console.log('Loading modal opened'); }
   });
+
+
+  /* MODAL MODIFY NET REM */
+  $("#modal-report").iziModal({
+    title: 'New Business report',
+    subtitle: 'Check report base on weeks to months.',
+    headerColor: 'linear-gradient(0deg, #505050, #bbb, #505050)',
+    icon: 'fa-solid fa-money-bill-transfer',
+    iconColor: '#000',
+    zindex: 9999,
+    width: 1350,
+    padding: 30,
+    radius: 10,
+    focusInput: true,
+    loop: true,
+    arrowKeys: true,
+    navigateCaption: true,
+    navigateArrows: true, // Boolean, 'closeToModal', 'closeScreenEdge'
+    //history: true,
+    //restoreDefaultContent: true,
+    fullscreen: true,
+    // openFullscreen: true,
+    overlay: true,
+    overlayClose: false,
+    overlayColor: 'rgba(0, 0, 0, 0.4)',
+    transitionIn: 'bounceInDown',
+    transitionOut: 'bounceOutDown',
+    transitionInOverlay: 'fadeIn',
+    transitionOutOverlay: 'fadeOut',
+    onResize: function(modal){
+      // console.log(modal.modalHeight);
+    },
+    afterRender: function(modal){
+      // modal.open();
+    }
+  });
+
+  $(document).on('fullscreen', '#modal-report', function (e, modal) {
+    // console.log('Fullscreen: '+modal.isFullscreen);
+  });
+
+  $(document).on('opening', '#modal-report', function (e) {
+    //============= DRAW TABLE ============//
+    if ($.fn.DataTable.isDataTable("#table_upload") == false) {
+      $('#table_upload').DataTable({
+        "searching": false,
+        "info": false,
+        "scrollY": "500px",
+        "scrollX": true,
+        "scrollCollapse": true,
+        "paging": false,
+        "ordering": false,
+        "fixedHeader": true,
+        "fixedColumns":   {
+          "left": 1
+        },
+        "columnDefs": [{
+          "targets": [ 27 ],
+          "visible": false,
+        }]
+      }).columns.adjust().draw();
+    }
+  });
+
+  $(document).on('opened', '#modal-report', function (e) {
+    //console.dir(e);
+  });
+
+  $(document).on('closing', '#modal-report', function (e) {
+    // Fix accessibility warning: blur focused element before aria-hidden is set
+    if (document.activeElement) {
+        document.activeElement.blur();
+    }
+    
+  });
+
+
+
+
   /////////////////////// END IZIMODAL ///////////////////////
 
   //============== COMBO BOX INITIALIZED ===========//
@@ -1682,6 +1761,14 @@ function fetchView(){
 }
 ///////////////////////// END FETCH VIEW OF DEVICE SCREEN ////////////////////////////////////
 
+///////////////////////// REPORT VIEW  ////////////////////////////////////
+$('#btnreport').on('click', function(){
+    $('#modal-report').iziModal('open');
+});
+///////////////////////// END REPORT VIEW  ////////////////////////////////////
+
+
+
 /////////////////////// START LOAD DATA FUNCTION ///////////////////////
 //===== LOAD DATA TO MODIFY =====
 function LoadCustomerInfo() {
@@ -1883,8 +1970,8 @@ function LoadVehicleInfo() {
         $("#txtmodelyear, .txtmodelyear").val(value.Model_Year);
         $("#txtcolor, .txtcolor").val(value.Color);
         $("#txtengineno, .txtengineno").val(value.Engine_No);
-        $("#txtcsno").val(value.CS_No);
-        $("#txtplateno").val(value.Plate_No);
+        $("#txtcsno, .txtcsno").val(value.CS_No);
+        $("#txtplateno, .txtcsno").val(value.Plate_No);
         // $("#txtorderno").val(value.Order_No);
         // $("#txtorderstatus").val(value.Order_Status);
         $("#txtsrp, #txtVehiclePrice, .txtVehiclePrice").val( "Php " + NumberFormat(value.SRP));   
@@ -5261,6 +5348,13 @@ $(document).on("click", "#btnsubmit", function () {
                 [customerFields, vehicleFields, insuranceFields, insurerFields].forEach(group => {
                   Object.entries(group).forEach(([key, val]) => formdata.append(key, val));
                 });
+
+
+                console.log(renewal_flag);
+
+                return;
+
+
 
                 // ======================================================
                 // AJAX SUBMISSION

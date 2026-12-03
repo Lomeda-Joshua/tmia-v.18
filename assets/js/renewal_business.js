@@ -2026,7 +2026,7 @@ function LoadInsurerInfo(insuranceno) {
     data:{insuranceno:insuranceno},
     success: function(data){
 
-      console.log(data);
+      console.log('load insurer info',data);
 
       var data = jQuery.parseJSON(data);
 
@@ -2373,12 +2373,12 @@ function initExpiringTable() {
 
         // 2) SINGLE CLICK: select the row and load its data
         $('#table_before_expiration_list tbody').off('click', 'tr').on('click', 'tr', function () {
-
             const row = tableExpiring.row(this).data();
             if (!row) return;    // ignores responsive child rows
 
             tableExpiring.$('tr.selected').removeClass('selected');
             $(this).addClass('selected');
+            LoadInsurerInfo(insuranceno, true);
 
             $('.policyAction').show();
             $('#cboprevinsco').val(row.Insurance_Company || '');
@@ -2395,7 +2395,7 @@ function initExpiringTable() {
             before_expiration_flag = 1;
 
             console.log('second count',insuranceno);
-            LoadInsurerInfo(insuranceno, true);
+            
         });
 
         // 3) DOUBLE CLICK: confirm selection and close the modal
@@ -2562,11 +2562,16 @@ function initExpiringTable() {
           // 2) SINGLE CLICK: select the row and load its data
           $('#table_expired_list tbody').off('click', 'tr').on('click', 'tr', function () {
               const row = tableExpired.row(this).data();
-              if (!row) return;                       // ignores responsive child rows
+              if (!row) return;  // ignores responsive child rows
 
               tableExpired.$('tr.selected').removeClass('selected');
               $(this).addClass('selected');
               LoadInsurerInfo(insuranceno, true);
+
+              $('.policyAction').show();
+              $('#cboprevinsco').val(row.Insurance_Company || '');
+
+              $('#modal-show-expiring-policies').iziModal('close');
 
               renewal_flag = 1;
               expired_flag = 1;
@@ -2584,7 +2589,9 @@ function initExpiringTable() {
           // 3) DOUBLE CLICK: confirm selection and close the modal
           $('#table_expired_list tbody').off('dblclick', 'tr').on('dblclick', 'tr', function () {
               expired_flag = 1;
+
               // $('#btncustselect').trigger('click');
+              $('#modal-show-expiring-policies').iziModal('close');
               $('#btnnbselect').trigger('click');
 
               LoadInsurerInfo(insuranceno, true);
