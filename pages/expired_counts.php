@@ -27,7 +27,7 @@
       $userRole = isset($_SESSION['role']) ? strtoupper(trim($_SESSION['role'])) : '';   // TODO: confirm session key
       $restrict = ($userRole === 'INSURANCE STAFF');
 
-      $rbWhere = "Policy_Expiration <= CURDATE()
+      $rbWhere = "Policy_Expiration < CURDATE()
             AND (Trans_Status IS NULL OR Trans_Status NOT IN ('RENEWED','COMPLETED'))";
       $nbWhere = $rbWhere;
 

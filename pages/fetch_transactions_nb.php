@@ -13,7 +13,7 @@
   $data = [];
 
   if(isset($_POST['insuranceno'])) {
-    $query ="SELECT * FROM transactions_rb WHERE Insurance_No = :insuranceno";
+    $query ="SELECT * FROM transactions_nb WHERE Insurance_No = :insuranceno";
 
     // Prepare the statement
   	$stmt = $conn->prepare($query);

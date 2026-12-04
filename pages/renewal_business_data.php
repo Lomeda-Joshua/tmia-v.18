@@ -30,53 +30,76 @@
 		return $d && $d->format('Y-m-d') === $date;
 	}
 
-	// Base query
-	$query = "
-		SELECT 
-			t.Insurance_No, 
-			t.Trans_Date,
-			t.Trans_Status,
-			v.Order_No,
-			t.Customer_No,
-			c.Full_Name,
-			c.Contact_No,
-			t.VIN,
-			v.CS_No,
-			v.Plate_No,
-			v.Model,
-			v.Variant,
-			t.Insurance_Company,
-			i.ISE_Name,
-			v.MP_Name,
-			COALESCE(a.Call_Attempts, 0) AS Call_Attempts,
-			t.Option_Type
-		FROM transactions_rb t
-		LEFT JOIN customer_information c ON t.Customer_No = c.Customer_No
-		LEFT JOIN vehicle_information v ON t.VIN = v.VIN
-		LEFT JOIN vw_insurance_staff i ON t.ISE_No = i.ISE_No
-		LEFT JOIN vw_call_attempts_rb a ON t.Insurance_No = a.Insurance_No
-	";
+	// Base query: renewal + new business records, excluding RENEWED
+    $columns = "
+            t.Insurance_No,
+            t.Trans_Date,
+            t.Trans_Status,
+            t.Policy_Expiration,
+            v.Order_No,
+            t.Customer_No,
+			DATEDIFF(t.Policy_Expiration, CURDATE()) AS Days_To_Expiry,
+            v.Customer_No AS Vehicle_Customer_No,
+            c.Full_Name,
+            c.Contact_No,
+            t.VIN,
+            v.CS_No,
+            v.Plate_No,
+            v.Model,
+            v.Variant,
+            t.Insurance_Company,
+            i.ISE_Name,
+            v.MP_Name,
+            t.Option_Type";
 
-	$conditions = [];
+    $joins = "
+        LEFT JOIN customer_information c ON t.Customer_No = c.Customer_No
+        LEFT JOIN vehicle_information v ON t.VIN = v.VIN
+        LEFT JOIN vw_insurance_staff i ON t.ISE_No = i.ISE_No";
 
-	// Build dynamic WHERE conditions
-	if ($viewpending == true) {
-		$conditions[] = "t.Trans_Status = :status";
-	} elseif ($viewexpiring == true) {
-		$conditions[] = "t.Policy_Expiration BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 90 DAY)";
-	} elseif (!empty($searchval)) {
-		$conditions[] = "(
-			t.Insurance_No LIKE :isuranceno OR
-			t.VIN LIKE :vin OR 
-			v.Order_No LIKE :orderno OR 
-			v.CS_No LIKE :csno OR 
-			v.Plate_No LIKE :plateno OR 
-			v.Customer_No LIKE :custno OR 
-			c.Full_Name LIKE :fullname
-		)";
-	} elseif ($chkall == 0 && isValidDate($datefrom) && isValidDate($dateto)) {
-		$conditions[] = "(DATE(t.Trans_Date) BETWEEN :datefrom AND :dateto)";
-	}
+    $query = "
+        SELECT t.*
+        FROM (
+            SELECT 'RB' AS Source, {$columns},
+                COALESCE(a.Call_Attempts, 0) AS Call_Attempts
+            FROM transactions_rb t
+            {$joins}
+            LEFT JOIN vw_call_attempts_rb a ON t.Insurance_No = a.Insurance_No
+            WHERE COALESCE(t.Trans_Status, '') <> 'RENEWED'
+
+            UNION ALL
+
+            SELECT 'NB' AS Source, {$columns},
+                0 AS Call_Attempts
+            FROM transactions_nb t
+            {$joins}
+            WHERE COALESCE(t.Trans_Status, '') <> 'RENEWED'
+        ) t
+    ";
+
+    $conditions = [];
+
+    // Build dynamic WHERE conditions
+    if ($viewpending == true) {
+        $conditions[] = "t.Trans_Status = :status";
+    } elseif ($viewexpiring == true) {
+        $conditions[] = "t.Policy_Expiration BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 90 DAY)";
+    } elseif (!empty($searchval)) {
+        $conditions[] = "(
+            t.Insurance_No LIKE :isuranceno OR
+            t.VIN LIKE :vin OR 
+            t.Order_No LIKE :orderno OR 
+            t.CS_No LIKE :csno OR 
+            t.Plate_No LIKE :plateno OR 
+            t.Vehicle_Customer_No LIKE :custno OR 
+            t.Full_Name LIKE :fullname
+        )";
+    } elseif ($chkall == 0 && isValidDate($datefrom) && isValidDate($dateto)) {
+        $conditions[] = "(
+            DATE(t.Trans_Date) BETWEEN :datefrom AND :dateto
+            OR t.Policy_Expiration BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 90 DAY)
+        )";
+    }
 
 	// Apply WHERE if needed
 	if (!empty($conditions)) {
@@ -158,7 +181,8 @@
 			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btndelete" data-toggle="tooltip" title="Delete"><i class="fa-regular fa-trash-can"></i></label>';
 
 			$data[$i]['urutan'] = $i + 1;
-			$data[$i]['button'] = $buttons;
+			// Renewal actions are for RB records only
+			$data[$i]['button'] = $row['Source'] === 'NB' ? '' : $buttons;
 		}
 	} else {
 		$data = [];

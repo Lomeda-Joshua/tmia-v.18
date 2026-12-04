@@ -287,7 +287,7 @@ $(document).ready( function () {
 
     // showData1();
     // showData2();
-    // showChart1();
+    showChart1();
     // showChart2();
 
     // Birthday event tables
@@ -687,45 +687,6 @@ function showChart1() {
                     }
                 ]
             };
-
-            //++++++++++++++ BAR CHART ++++++++++++++//
-            // const options = {
-            //     plugins: {
-            //         legend: {
-            //             display: true,
-            //             labels: {
-            //                 font: { size: 11, weight: 'bold' },
-            //                 boxWidth: 10
-            //             }
-            //         },
-            //         datalabels: {
-            //             display: ctx => ctx.dataset.data[ctx.dataIndex] > 0,
-            //             color: '#000',
-            //             font: { size: 9, weight: 'bold' },
-            //             anchor: 'end'
-            //         }
-            //     },
-            //     responsive: true,
-            //     maintainAspectRatio: false,
-            //     elements: {
-            //         bar: { borderWidth: 2 }
-            //     },
-            //     scales: {
-            //         y: {
-            //             beginAtZero: true,
-            //             title: {
-            //                 display: true,
-            //                 text: 'Number of Calls'
-            //             }
-            //         },
-            //         x: {
-            //             title: {
-            //                 display: true,
-            //                 text: filterby === 'MONTH' ? 'Day' : 'Month'
-            //             }
-            //         }
-            //     }
-            // };
 
             //++++++++++++++ STACKED BAR CHART ++++++++++++++//
             const options = {

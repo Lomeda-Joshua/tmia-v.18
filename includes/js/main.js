@@ -368,6 +368,31 @@ function getPolicyExpiryConfig(sub) {
     return { type, title, message, icon };
 }
 
+
+// NEW ADDED POLICY NOTIFICATION
+// function renderPolicyExpiryAlert(sub) {
+//     const { type, title, message, icon } = getPolicyExpiryConfig(sub);
+//     if (!title) return; // more than 90 days left, nothing to show
+
+//     const $alert = $(`
+//         <div class="alert alert-${type} alert-dismissible" role="alert">
+//             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+//                 <span aria-hidden="true">&times;</span>
+//             </button>
+//             <h4><i class="${icon}"></i> <span class="alert-title"></span></h4>
+//             <span class="alert-message"></span>
+//         </div>
+//     `);
+
+//     // .text() keeps names from the database from being read as HTML
+//     $alert.find(".alert-title").text(title);
+//     $alert.find(".alert-message").text(message);
+
+//     $("#policyAlerts").append($alert);
+// }
+
+
+
 function getPaymentConfig(item) {
     const displayName = `${item.Full_Name} (${item.Insurance_No})`;
     let type = "info", title = "", message = "", icon = "fa-regular fa-calendar-days";
@@ -402,7 +427,7 @@ let allNotificationsQueue = [];
 fetchNotifications("fetch_promised_pay_date.php", "notify_payment_", getPaymentConfig, function(paymentQueue) {
     allNotificationsQueue = paymentQueue;
 
-    fetchNotifications("fetch_insurance_expiry.php", "notify_policy_expiry_", getPolicyExpiryConfig, function(expirationQueue) {
+    fetchNotifications("fetch_insurance_expiry.php", "notify_policy_expiry_", getPolicyExpiryConfig,   function(expirationQueue) {
         allNotificationsQueue = allNotificationsQueue.concat(expirationQueue);
 
         // Sort by urgency (most critical first)

@@ -14,7 +14,7 @@
 		$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 	} catch (PDOException $e) {
 		error_log("Connection failed: " . $e->getMessage());
-		http_response_code(500);
+		http_response_code(500); 
 		echo json_encode(['error' => 'Database connection failed.']);
 		exit;
 	}

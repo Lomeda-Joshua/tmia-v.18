@@ -1,4 +1,5 @@
       <footer class="main-footer">
+        <div id="policyAlerts"></div>
         <div class="pull-right hidden-xs">
           <b>Version</b> 1.18.0
         </div>

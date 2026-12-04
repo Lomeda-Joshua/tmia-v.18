@@ -62,7 +62,7 @@ try {
             LEFT JOIN vehicle_information v ON v.VIN = t.VIN
             LEFT JOIN vw_insurance_staff i ON i.ISE_No = t.ISE_No
             WHERE (t.Trans_Status IS NULL OR t.Trans_Status NOT IN ('RENEWED', 'COMPLETED'))
-              AND t.Policy_Expiration <= CURDATE()";
+              AND t.Policy_Expiration < CURDATE()";
         if ($restrictToOwn) {
             $sql .= " AND t.ISE_No = {$iseParam}";
         }

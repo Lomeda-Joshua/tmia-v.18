@@ -1511,10 +1511,31 @@ function LoadTransactionData() {
       { data: "Trans_Date" },
       { data: "Trans_Status" },
       { data: "Customer_No" },
+      {
+          data: "Days_To_Expiry",
+          defaultContent: "- - -",
+          render: function (data, type) {
+              if (data === null || data === "") return "- - -";
+
+              const days = Number(data);
+              if (type !== "display") return days;
+
+              const style = "font-size: 16px; padding: 7px 12px; font-weight: 600;";
+
+              if (days < 0)
+                  return `<span class="label label-danger" style="${style}">Expired ${Math.abs(days)} day(s) ago</span>`;
+
+              if (days === 0)
+                  return `<span class="label label-danger" style="${style}">Expires today</span>`;
+
+              return `<span class="label label-warning" style="${style}">${days} day(s)</span>`;
+          }
+      },
       { data: "Full_Name" },
       { data: "Contact_No" },
       { data: "VIN" },
       { data: "CS_No" },
+      { data: "Plate_No" },
       { data: "Model" },
       { data: "Variant" },
       { data: "Insurance_Company" },
@@ -1525,16 +1546,24 @@ function LoadTransactionData() {
     ],
     columnDefs: [
       {
-        targets: [5, 11, 12, 13, 14],
-        render: function(data, type, row, meta) {
+        // Full_Name, Insurance_Company, ISE_Name, MP_Name
+        targets: [6, 12, 13, 14],
+        render: function (data, type) {
+          if (type !== 'display' || typeof data !== 'string') return data;
+
+          const esc = (v) => $('<div>').text(v).html().replace(/"/g, '&quot;');
           const maxLength = 30;
-          if (typeof data === 'string' && data.length > maxLength) {
-            const truncated = data.substring(0, maxLength) + '...';
-            return `<span class="popup-data" title="${data}" data-full="${data}">${truncated}</span>`;
+
+          if (data.length > maxLength) {
+            return `<span class="popup-data" title="${esc(data)}" data-full="${esc(data)}">${esc(data.substring(0, maxLength))}...</span>`;
           }
-          return data;
-        }, 
-        targets: [1, 4, 5, 6, 7, 8], className: 'copy-cell'
+          return esc(data);
+        }
+      },
+      {
+        // Insurance_No, Customer_No, Full_Name, Contact_No, VIN, CS_No
+        targets: [1, 4, 6, 7, 8, 9, 10],
+        className: 'copy-cell'
       }
     ]
   });
@@ -2631,9 +2660,20 @@ function initExpiringTable() {
             },                                   // <-- closes ajax
             columns: [
               { data: "Insurance_No", name: "Insurance_No", defaultContent: "- - -" },
+
+              //   {
+              //   data: "Trans_Date",
+              //   name: "Trans_Date",
+              //   defaultContent: "- - -",
+              //   render: function (data, type) {
+              //     if (!data) return "- - -";
+              //     return type === 'display' ? moment(data).format('MMM D, YYYY | h:mm A') : data;
+              //   }
+              // },
+              
               {
-                data: "Trans_Date",
-                name: "Trans_Date",
+                data: "Issue_Date",
+                name: "Issue_Date",
                 defaultContent: "- - -",
                 render: function (data, type) {
                   if (!data) return "- - -";
@@ -2641,7 +2681,8 @@ function initExpiringTable() {
                 }
               },
 
-              {
+
+                {
                 data: "Start_Date",
                 name: "Start_Date",
                 defaultContent: "- - -",
@@ -2682,7 +2723,7 @@ function initExpiringTable() {
                       const safeText = escapeHtml(statusRaw);
 
                       if (normalized === 'RENEWED') {
-                          return `<span insuranceno="${insuranceNo}" class="badge bg-warning text-light" style="background-color:#ffc107;color:#FFFFFF;">${safeText}</span>`;
+                          return `<span insuranceno="${insuranceNo}" class="badge bg-success text-light" style="background-color:#198754;color:#FFFFFF;">${safeText}</span>`;
                       }
 
                       return `<span insuranceno="${insuranceNo}" class="badge">${safeText}</span>`;

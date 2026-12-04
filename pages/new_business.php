@@ -171,6 +171,21 @@
   td.copied { 
       background: #d4edda !important; 
   }
+
+  
+</style>
+
+<style>
+      #modal-report .iziModal-header-title,
+      #modal-report .iziModal-header-subtitle,
+      #modal-report .iziModal-header-icon {
+          color: #fff !important;
+      }
+</style>
+
+<style>
+    #table_report_chart tbody td { cursor: pointer; }
+    #table_report_chart tbody td.copied { background-color: #b7e4b0 !important; }
 </style>
 
 <!-- Content Wrapper. Contains page content -->
@@ -275,7 +290,7 @@
                   <button type="button" id="btnadd" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa fa-plus"></i> Add New</button>
             </div>
             <div class="btnactionud pull-right" style="margin-left: 10px;" hidden>
-                <button type="button" id="btnreport" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa fa-plus"></i> Report</button>
+                <button type="button" id="btnreport" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa fa-line-chart "></i> Stats</button>
             </div>
         </div>
       </div>
@@ -285,7 +300,8 @@
             <tr class="tableheader">
               <th>No.</th>
               <th>Insurance No.</th>
-              <th>Trans. Date & Time</th>
+              <th>Inception date</th>
+              <th>Policy expiration</th>
               <th>Status</th>
               <th>Customer No.</th>
               <th>Customer Name</th>
@@ -1203,8 +1219,7 @@
                                   <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
                                 </div>
                                  <small class="text-muted d-block">
-                                        <i class="fas fa-info-circle"></i>Inception date may base on vehicle release date. 
-                                        <strong>Issue date</strong>,
+                                        <i class="fas fa-info-circle"></i>Inception date may based on vehicle release date or Issue date.
                                   </small>
                                 <div class="help-block with-errors"></div>
                               </div>
@@ -1229,7 +1244,7 @@
                           <div class="row">
                             <div class="col-md-6">
                               <div class="form-group">
-                                <label for="cbomortgage">Mortgage *</label>
+                                <label for="cbomortgage">Mortgagee *</label>
                                 <select id="cbomortgage" class="form-control input-sm" required="required" data-error="Mortgage is required.">
                                   <option Value="">PLEASE SELECT</option>
                                 </select>
@@ -1489,7 +1504,7 @@
 
                               <!-- Row 4 (Mortgage spans across the remaining columns) -->
                               <tr>
-                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Mortgage:</th>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Mortgagee:</th>
                                 <td colspan="3">
                                   <input id="cbomortgage_summary" class="form-control input-sm cbomortgage_summary"
                                     style="width: 100%;" data-error="Mortgage is required." disabled>
@@ -2170,25 +2185,45 @@
         
         <div class="box-body">
           <div class="col-md-12">
-            <table id="table_logs" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
-              <thead>
-                <tr class="tableheader">
-                  <th>No.</th>
-                  <th>Call Log ID</th>
-                  <th>Call Log Date</th>
-                  <th>Insurance No.</th>
-                  <th>Customer Name</th>
-                  <th>Contact No.</th>
-                  <th>VIN</th>
-                  <th>Mode of Comm.</th>
-                  <th>Call Status</th>
-                  <th>Reason Desc</th>
-                  <th>Promised Pay Date</th>
-                  <th>Call Remarks</th>
-                  <th>User Name</th>
-                </tr>
-              </thead>
-            </table>
+              <h4 id="charttitle2"></h4>
+
+              <select id="cbofiltersc2" class="form-control" style="width: 150px;">
+                  <option value="WEEK">PER WEEK</option>
+                  <option value="MONTH">PER MONTH</option>
+              </select>
+
+              <!-- the wrapper's height controls the chart's height -->
+              <div style="position: relative; height: 350px;">
+                  <canvas id="Chart2"></canvas>
+              </div>
+
+              <div style="position: relative; height: 350px;">
+                  <br>
+                    <select id="cboweek" class="form-control" style="width: 150px;">
+                        <option value="">ALL WEEKS</option>
+                        <option value="1">WEEK 1</option>
+                        <option value="2">WEEK 2</option>
+                        <option value="3">WEEK 3</option>
+                        <option value="4">WEEK 4</option>
+                    </select>
+                  <br>
+                  
+                  <table id="table_report_chart" class="table table-striped table-bordered table-hover">
+                      <thead>
+                        <tr class="tableheader">
+                            <th>Insurance No</th>
+                            <th>Trans Date</th>
+                            <th>Status</th>
+                            <th>Customer No</th>
+                            <th>VIN</th>
+                            <th>Insurance Company</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      </tbody>
+                  </table>
+              </div>
+                
           </div>
         </div>
 

@@ -23,6 +23,7 @@
 	$datefrom     = $_POST['datefrom'] ?? '';
 	$dateto       = $_POST['dateto'] ?? '';
 	$chkall       = (int)($_POST['chkall'] ?? 0);
+	$page         = $_POST['page'] ?? '';
 
 	// Validate date
 	function isValidDate($date) {
@@ -33,9 +34,13 @@
 	// Base query
 	$query = "
 		SELECT 
-			t.Insurance_No, 
+			t.Insurance_No,
 			t.Trans_Date,
 			t.Trans_Status,
+			t.Start_Date,
+			t.Policy_Expiration,
+			t.Policy_No,
+			t.Issue_Date,
 			t.Customer_No,
 			c.Full_Name,
 			c.Contact_No,
@@ -73,6 +78,15 @@
 		)";
 	} elseif ($chkall == 0 && isValidDate($datefrom) && isValidDate($dateto)) {
 		$conditions[] = "(DATE(t.Trans_Date) BETWEEN :datefrom AND :dateto)";
+	}
+
+	// Exclude policies within 90 days of expiration (and already expired),
+	// except on the new_business page and when viewing the expiring list
+	if ($viewexpiring != true && $page !== 'new_business') {
+		$conditions[] = "(
+			t.Policy_Expiration IS NULL OR
+			t.Policy_Expiration > DATE_ADD(CURDATE(), INTERVAL 90 DAY)
+		)";
 	}
 
 	// Apply WHERE if needed
@@ -116,13 +130,8 @@
 		// --------------------------------------------
 		$statusColors = [
 			'PENDING'             => 'label label-default',     // gray
-			// 'IN PROCESS'          => 'label label-primary',     // blue
 			'COMPLETED'           => 'label label-success',     // green
-			// 'PAYMENT PROCESSING'  => 'label label-warning',     // yellow
-			// 'PAYMENT CONFIRMED'   => 'label label-success',     // green
 			'CANCELLED'           => 'label label-danger',      // red
-			// 'PARTIALLY PAID'      => 'label bg-purple',         // purple
-			// 'FAILED TO ASSIGN'    => 'label bg-navy'            // navy
 		];
 
 		foreach ($data as $i => $row) {

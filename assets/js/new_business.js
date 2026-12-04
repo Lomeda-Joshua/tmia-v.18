@@ -719,8 +719,8 @@ $(document).ready( function () {
   $("#modal-report").iziModal({
     title: 'New Business report',
     subtitle: 'Check report base on weeks to months.',
-    headerColor: 'linear-gradient(0deg, #505050, #bbb, #505050)',
-    icon: 'fa-solid fa-money-bill-transfer',
+    headerColor: '#222222',
+    icon: 'fa-solid fa-line-chart',
     iconColor: '#000',
     zindex: 9999,
     width: 1350,
@@ -1339,6 +1339,9 @@ function LoadTransactionData() {
     $('#table_trans').DataTable().clear().destroy();               
   }
 
+  const escapeHtml = (v) => $('<div>').text(v ?? '').html().replace(/"/g, '&quot;');
+
+
   table = $('#table_trans').DataTable({
     language: {
       processing: "Loading Transaction List..."
@@ -1351,17 +1354,46 @@ function LoadTransactionData() {
     ajax: {
       url: "new_business_data.php",
       type: "POST",
-      data: value
+      data: Object.assign({}, value, {
+        page: window.location.pathname.split('/').pop().replace(/\.php$/, '')
+      })
     },
     columns: [
       { data: "urutan" },
       { data: "Insurance_No" },
-      { data: "Trans_Date" },
+      {
+          data: "Start_Date",
+          render: function (data, type) {
+              if (!data || data === "0000-00-00") return "";
+              if (type !== "display" && type !== "filter") return data;
+
+              const [y, m, d] = data.substring(0, 10).split("-");
+              return new Date(y, m - 1, d).toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "2-digit",
+                  year: "numeric"
+              });
+          }
+      },
+        { data: "Policy_Expiration",
+        render: function (data, type) {
+              if (!data || data === "0000-00-00") return "";
+              if (type !== "display" && type !== "filter") return data;
+
+              const [y, m, d] = data.substring(0, 10).split("-");
+              return new Date(y, m - 1, d).toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "2-digit",
+                  year: "numeric"
+              });
+          }
+       },
       { data: "Trans_Status" },
       { data: "Customer_No" },
       { data: "Full_Name" },
       { data: "Contact_No" },
       { data: "VIN" },
+    
       { data: "CS_No" },
       { data: "Model" },
       { data: "Variant" },
@@ -1372,14 +1404,23 @@ function LoadTransactionData() {
     ],
     columnDefs: [
       {
-        targets: [5, 11, 12, 13],
+        // plain text columns: escape
+        targets: [1, 5, 7, 8, 9, 10, 11],
+        render: $.fn.dataTable.render.text()
+      },
+      {
+        // long text columns: truncate and escape
+        targets: [6, 12, 13, 14],
         render: function(data, type, row, meta) {
+          if (type !== 'display' || typeof data !== 'string') return data;
+
           const maxLength = 30;
-          if (typeof data === 'string' && data.length > maxLength) {
-            const truncated = data.substring(0, maxLength) + '...';
-            return `<span class="popup-data" title="${data}" data-full="${data}">${truncated}</span>`;
+          if (data.length > maxLength) {
+            const full = escapeHtml(data);
+            const truncated = escapeHtml(data.substring(0, maxLength)) + '...';
+            return `<span class="popup-data" title="${full}" data-full="${full}">${truncated}</span>`;
           }
-          return data;
+          return escapeHtml(data);
         }
       }
     ]
@@ -2451,7 +2492,151 @@ function LoadCallLogsData() {
     $('#modal-logs').iziModal('open');
   }
 }
+
+
+/////////////////////// LOAD CHART JS ///////////////////////
+let Chart2 = null;
+
+function makeLine(label, key, color, rows) {
+    return {
+        label,
+        data: rows.map(item => item[key]),
+        borderColor: color,
+        backgroundColor: color,
+        borderWidth: 2,
+        pointRadius: 4,
+        tension: 0.3   // 0 = straight lines
+    };
+}
+
+$(function () {
+    $("#cbofiltersc2").on("change", function () {
+        const isWeek = $(this).val() === "WEEK";
+        $("#cboweek").val("").toggle(isWeek);  // reset, and hide in monthly view
+
+        showChart2();
+        LoadReportChartData();
+    });
+
+    $("#cboweek").on("change", LoadReportChartData);
+
+    // first load: runs the change handler above
+    $("#cbofiltersc2").trigger("change");
+
+
+    $("#table_report_chart").on("click", "tbody td", function () {
+        const $cell = $(this);
+        if ($cell.hasClass("dataTables_empty")) return;
+
+        copyText($cell.text().trim(), this);
+
+        // brief highlight to confirm
+        $cell.addClass("copied");
+        setTimeout(() => $cell.removeClass("copied"), 700);
+    });
+    
+});
+
+
+function showChart2() {
+    const filterby = $("#cbofiltersc2").val(); // 'WEEK' or 'MONTH'
+    const isWeek = filterby === "WEEK";
+
+    $.post("newbusiness_chart.php", { filterby }, function (rows) {
+        $("#charttitle2").text(isWeek ? "Weekly Policy Summary" : "Monthly Policy Summary");
+
+        if (Chart2) {
+            Chart2.destroy();
+        }
+
+        Chart2 = new Chart(document.getElementById("Chart2"), {
+            type: "line",
+            data: {
+                labels: rows.map(item => item.DAILY),
+                datasets: [
+                    makeLine("START DATE", "START", "rgb(0,115,183)", rows),
+                    makeLine("ISSUE DATE", "ISSUE", "rgb(15,135,0)", rows),
+                    makeLine("EXPIRATION", "EXPIRATION", "rgb(255,0,0)", rows)
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: "index", intersect: false },
+                plugins: {
+                    legend: { labels: { boxWidth: 10, font: { size: 11, weight: "bold" } } },
+                    datalabels: { align: "top", font: { size: 9, weight: "bold" } }
+                },
+                scales: {
+                    x: { title: { display: true, text: isWeek ? "Week" : "Month" } },
+                    y: { beginAtZero: true, title: { display: true, text: "Count" } }
+                }
+            },
+            plugins: [ChartDataLabels]
+        });
+    }, "json").fail(function (xhr) {
+        console.error(xhr.responseText);
+        alert("Unable to load the chart.");
+    });
+}
+
+
+function LoadReportChartData() {
+    const names = [
+        "Insurance_No", "Trans_Date", "Trans_Status", "Customer_No",
+        "VIN", "Insurance_Company"
+    ];
+
+    $("#table_report_chart").DataTable({
+    language: { processing: "Loading Transaction List..." },
+    processing: true,
+    serverSide: false,
+    pageLength: 10,
+    responsive: true,
+    autoWidth: false,
+    destroy: true,   // allows calling this function again
+    order: [[1, "desc"]],
+    ajax: {
+        url: "newbusiness_table_chart_list.php",
+        type: "POST",
+        data: {
+            filterby: $("#cbofiltersc2").val(),
+            week: $("#cboweek").val()
+        }
+    },
+        columns: names.map(name => ({
+            data: name,
+            defaultContent: "",
+            render: $.fn.dataTable.render.text()
+        }))
+    });
+}
+
+
+
+
+
+function copyText(text, cell) {
+    // modern method, only available on https or localhost
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text);
+        return;
+    }
+
+    // fallback for http sites like tmiasystem.test
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    temp.style.position = "absolute";
+    temp.style.opacity = "0";
+    cell.appendChild(temp);   // inside the cell, so it also works in a modal
+    temp.select();
+    document.execCommand("copy");
+    temp.remove();
+}
+
+
 /////////////////////// END LOAD DATA FUNCTION ///////////////////////
+
 
 //============= TAB CUSTOMER ============//
 $(document).ready( function () {
@@ -5200,11 +5385,11 @@ $(document).on("click", "#btnsubmit", function () {
   // Custom Validation: CS No / Plate No (either one required)
   // ======================================================
   if (isEmpty(vehicleFields.csno) && isEmpty(vehicleFields.plateno)) {
-    $("#txtcsno, #txtplateno").focus();
-    showWarning("#txtcsno", "Please fill out either CS No or Plate No.");
-    return;
+      console.log('cs no missing on 1');
+      $("#txtcsno, #txtplateno").focus();
+      showWarning("#txtcsno", "Please fill out either CS No or Plate No.");
+      return;
   }
-
 
   // ======================================================
   // Validation: Check if customers vehicles has been insured
@@ -5215,24 +5400,23 @@ $(document).on("click", "#btnsubmit", function () {
     data: { 'vehicle_vin':vehicleFields.vin},
     success: function (response) {
       if(response.exists){
-            swal({
-              title: "Already Exists!",
-              text: "This vehicle (VIN: " + (response.vin || "") + ") already exists in Renewal Business. Please select or change the vehicle.",
-              type: "warning",
-              confirmButtonColor: "#dd4b39",
-              confirmButtonText: "OK"
-            }, function () {
+              swal({
+                title: "Already Exists!",
+                text: "This vehicle (VIN: " + (response.vin || "") + ") already exists in Renewal Business. Please select or change the vehicle.",
+                type: "warning",
+                confirmButtonColor: "#dd4b39",
+                confirmButtonText: "OK"
+              }, function () {
 
-              if ($.fn.dataTable.isDataTable("#table_trans")) {
-                $('#table_trans').DataTable().ajax.reload(null, false);
-              }
-            });
-
-        return;
-      } else{
-                if(vehicleFields.vin){
-                    showWarning("#txtcsno", "Please fill out either CS No or Plate No.");
+                if ($.fn.dataTable.isDataTable("#table_trans")) {
+                    $('#table_trans').DataTable().ajax.reload(null, false);
                 }
+
+              });
+
+              return;
+
+            } else{
 
                 ////////////////////////////////////////////////
 
@@ -5264,12 +5448,15 @@ $(document).on("click", "#btnsubmit", function () {
                 ];
 
                 if (!runValidation(vehicleValidation.map(v => ({
-                  value: vehicleFields[v.key],
-                  selector: v.selector,
-                  message: v.message
-                })))) return;
-
-
+                        value: vehicleFields[v.key],
+                        selector: v.selector,
+                        message: v.message
+                      })
+                    )
+                  )
+                )
+                
+                return;
 
                 // ======================================================
                 // INSURANCE CALC
@@ -5348,12 +5535,6 @@ $(document).on("click", "#btnsubmit", function () {
                 [customerFields, vehicleFields, insuranceFields, insurerFields].forEach(group => {
                   Object.entries(group).forEach(([key, val]) => formdata.append(key, val));
                 });
-
-
-                console.log(renewal_flag);
-
-                return;
-
 
 
                 // ======================================================

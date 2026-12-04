@@ -344,8 +344,8 @@
         </div>
         <div class="row">
           <div class="btnactionud pull-right" hidden>
-            <button type="button" id="btnPolicyStatusList" class="btn btn-box-tool" data-toggle="tooltip" title="Expiring and policy status" style="font-size: 15px !important; background-color:red !important; color:white !important;" ><i class="fa fa-list"></i> Expiring Soon</button>
-            <button type="button" id="btnnblist" class="btn btn-box-tool" style="font-size: 15px !important;" data-toggle="tooltip" title="New Business Expired & Expiring Soon (90Days)"><i class="fa fa-list"></i> NB Expired & 90D</button>
+            <button type="button" id="btnPolicyStatusList" class="btn btn-box-tool" data-toggle="tooltip" title="Expiring and policy status" style="font-size: 15px !important; background-color:red !important; color:white !important;" ><i class="fa fa-list"></i> Renewal status</button>
+            <!-- <button type="button" id="btnnblist" class="btn btn-box-tool" style="font-size: 15px !important;" data-toggle="tooltip" title="New Business Expired & Expiring Soon (90Days)"><i class="fa fa-list"></i> NB Expired & 90D</button> -->
             <button type="button" id="btnadd" class="btn btn-box-tool" style="font-size: 15px !important;"><i class="fa fa-plus"></i> Add New</button>
           </div>
         </div>
@@ -359,10 +359,12 @@
               <th style="background-color: #87CEEB; color:black;">Trans. Date & Time</th>
               <th style="background-color:red; color:white;">Status</th>
               <th style="background-color:#E5E500; color:black;">Customer No.</th>
+              <th>Days before expiration</th>
               <th>Customer Name</th>
               <th>Contact No.</th>
               <th>VIN</th>
-              <th>CS No./Plate No.</th>
+              <th>CS No.</th>
+              <th>Plate No.</th>
               <th>Model</th>
               <th>Variant</th>
               <th>Insurance Partner</th>
@@ -1332,7 +1334,7 @@
                           <div class="row">
                             <div class="col-md-6">
                               <div class="form-group">
-                                <label for="cbomortgage">Mortgage *</label>
+                                <label for="cbomortgage">Mortgagee *</label>
                                 <select id="cbomortgage" class="form-control input-sm" required="required" data-error="Mortgage is required.">
                                   <option Value="">PLEASE SELECT</option>
                                 </select>
@@ -1593,7 +1595,7 @@
 
                               <!-- Row 4 (Mortgage spans across the remaining columns) -->
                               <tr>
-                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Mortgage:</th>
+                                <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Mortgagee: </th>
                                 <td colspan="3">
                                   <input id="cbomortgage_summary" class="form-control input-sm cbomortgage_summary"
                                     style="width: 100%;" data-error="Mortgage is required." disabled>
@@ -2319,10 +2321,10 @@
         <div class="box-body">
 
           <ul class="nav nav-tabs approvaltab">
-            <li class="active"><a href="#before_expiration" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase;">90 days before expiration <span id="before_expiration_no">0</span></a></li>
+            <li class="active"><a href="#before_expiration" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase;">Expiring within 90 days <span id="before_expiration_no">0</span></a></li>
             <li class=""><a href="#expired" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase !important;">Expired <span id="expired_tab">0</span></a></li>
             <li class=""><a href="#renewedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Renewed</a></li>
-            <li class=""><a href="#completedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Completed</a></li>
+            <!-- <li class="" style="block:none;"><a href="#completedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Completed</a></li> -->
           </ul>
 
           <div class="tab-content" style="mt-1">
@@ -2420,8 +2422,9 @@
                                       <thead>
                                         <tr class="tableheader">
                                           <th>Insurance No.</th>
-                                          <th>Trans. Date & Time</th>
+                                          <!-- <th>Trans. Date & Time</th> -->
                                           <th>Issue Date</th>
+                                          <th>Inception date</th>
                                           <th>Policy Expiration</th>
                                           <th>Status</th>
                                           <th>Customer No.</th>
@@ -2448,7 +2451,7 @@
                   </div>
               </div>
 
-              <div class="tab-pane" id="completedTab">
+              <!-- <div class="tab-pane" id="completedTab" style="block:none;">
                   <div class="box">
                         <div class="box-body">
                           <div class="box-header with-border">
@@ -2485,7 +2488,7 @@
                           </div>
                       </div>
                   </div>
-              </div>
+              </div> -->
           </div>
 
         </div>
