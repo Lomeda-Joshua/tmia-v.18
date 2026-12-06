@@ -182,7 +182,9 @@
 
 			$data[$i]['urutan'] = $i + 1;
 			// Renewal actions are for RB records only
-			$data[$i]['button'] = $row['Source'] === 'NB' ? '' : $buttons;
+			$data[$i]['button'] = $row['Source'] === 'NB'
+                ? '<span class="label label-info" style="display: inline-block; font-size: 13px; font-weight: 600; padding: 6px 12px;">New Business</span>'
+                : $buttons;
 		}
 	} else {
 		$data = [];

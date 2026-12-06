@@ -287,7 +287,7 @@
       </div>
     </div>
     <!-- END MODAL MODIFY -->
-     <!-- MODAL Vehicle List -->
+    <!-- MODAL Vehicle List -->
     <div id="modal-vehlist" aria-hidden="false" aria-labelledby="modal-upload" role="dialog" class="iziModal isAttached hasScroll">
       <div class="box">
         <div class="box-header with-border">
@@ -768,6 +768,32 @@
         <!-- /modal-dialog -->
     </div>
     <!-- END MODAL TIME OUT -->
+
+    
+    <!-- MODAL Vehicle List -->
+    <div id="modal-customerAccountHistory" aria-hidden="false" aria-labelledby="modal-upload" role="dialog" class="iziModal isAttached hasScroll">
+      <div class="box">
+        <div class="box-body">
+          <table id="table_customerAccountHistory" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
+            <thead>
+              <tr class="tableheader">
+                  <th>Transaction id</th>
+                  <th>Issue date</th>
+                  <th>Inception date</th>
+                  <th>Policy expiration</th>
+                  <th>VIN</th>
+                  <th>Insurance Company</th>
+                  <th>Option Type</th>
+                  <th>Mortgagee</th>
+                  <th>Gross Premium</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- END MODAL Vehicle List -->
+
   </section>
 </div>
 <!-- /.content-wrapper -->

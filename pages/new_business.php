@@ -171,8 +171,6 @@
   td.copied { 
       background: #d4edda !important; 
   }
-
-  
 </style>
 
 <style>
@@ -186,6 +184,13 @@
 <style>
     #table_report_chart tbody td { cursor: pointer; }
     #table_report_chart tbody td.copied { background-color: #b7e4b0 !important; }
+</style>
+
+<style>
+    #table_trans.table-hover > tbody > tr:hover > td,
+    #table_trans.table-hover > tbody > tr:hover > th {
+      background-color: #e9ecef;
+    }
 </style>
 
 <!-- Content Wrapper. Contains page content -->

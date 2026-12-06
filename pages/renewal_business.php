@@ -221,6 +221,14 @@
   }
 </style>
 
+<style>
+  #table_trans.table-hover > tbody > tr:hover > td,
+  #table_trans.table-hover > tbody > tr:hover > th {
+    background-color: #e9ecef;
+  }
+</style>
+
+
 <!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
   <!-- Content Header (Page header) -->

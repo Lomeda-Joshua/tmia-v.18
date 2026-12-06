@@ -176,6 +176,71 @@ $(document).ready( function () {
     //console.dir(e);
   });
 
+
+  
+  /* MODAL ACCOUNT HISTORY */
+  $("#modal-customerAccountHistory").iziModal({
+    title: 'Customer account history',
+    subtitle: 'View account history list of transactions',
+    headerColor: '007bff',
+    icon: 'fa fa-list-alt',
+    iconColor: '#ffffff',
+    zindex: 9999,
+    width: 1400,
+    padding: 20,
+    radius: 10,
+    focusInput: true,
+    loop: true,
+    arrowKeys: true,
+    navigateCaption: true,
+    navigateArrows: true, // Boolean, 'closeToModal', 'closeScreenEdge'
+    //history: true,
+    //restoreDefaultContent: true,
+    fullscreen: true,
+    // openFullscreen: true,
+    overlay: true,
+    overlayClose: false,
+    overlayColor: 'rgba(0, 0, 0, 0.4)',
+    transitionIn: 'bounceInDown',
+    transitionOut: 'bounceOutDown',
+    transitionInOverlay: 'fadeIn',
+    transitionOutOverlay: 'fadeOut',
+    onResize: function(modal){
+      // console.log(modal.modalHeight);
+    },
+    afterRender: function(modal){
+      // modal.open();
+    }
+  });
+
+  $(document).on('fullscreen', '#modal-customerAccountHistory', function (e, modal) {
+    // console.log('Fullscreen: '+modal.isFullscreen);
+  });
+
+  $(document).on('opening', '#modal-customerAccountHistory', function (e) {
+    //console.dir(e);
+  });
+
+  $(document).on('opened', '#modal-customerAccountHistory', function (e) {
+    //console.dir(e);
+  });
+
+  $(document).on('closing', '#modal-customerAccountHistory', function (e) {
+    // Fix accessibility warning: blur focused element before aria-hidden is set
+    if (document.activeElement) {
+        document.activeElement.blur();
+    }
+  });
+
+  $(document).on('closed', '#modal-customerAccountHistory', function (e) {
+    //console.dir(e);
+  });
+
+
+
+
+
+
   /* MODAL MODIFY */
   $("#modal-modifyveh").iziModal({
     title: 'Vehicle Information Details',
@@ -801,6 +866,68 @@ function LoadVehicleData(custno) {
     ]
   });
 }
+//======================================//
+
+//============== Account history List ============//
+function LoadAccountHistory(custno) {
+  if ($.fn.dataTable.isDataTable('#table_customerAccountHistory')) {
+    $('#table_customerAccountHistory').DataTable().clear().destroy();               
+  }
+
+  table = $('#table_customerAccountHistory').DataTable({
+    language: {
+      processing: "Loading Vehicle List..."
+    },
+    processing: true,
+    serverSide: false,
+    pageLength: 10,
+    responsive: true,
+    autoWidth: false,
+    ajax: {
+      url: "customer_account_history_data.php",
+      type: "POST",
+      data: {custno:custno}
+    },
+    columns: [
+      { data: "Insurance_No" },
+      { data: "Issue_Date",
+        render: function (data) {
+          return getDateFormatted(data).toUpperCase();
+        }
+      },
+      { data: "Start_Date",
+        render: function (data) {
+          return getDateFormatted(data).toUpperCase();
+        }
+       },
+      { data: "Policy_Expiration" },
+      { data: "VIN" },
+      { data: "Insurance_Company" },
+      { data: "Option_Type" },
+      { data: "Mortgage" },
+      {
+        data: "Gross_Premium",
+        render: function (data) {
+          return NumberFormat(data);
+        }
+      }
+    ],
+    columnDefs: [
+      {
+        targets: [4],
+        render: function(data, type, row, meta) {
+          const maxLength = 30;
+          if (typeof data === 'string' && data.length > maxLength) {
+            const truncated = data.substring(0, maxLength) + '...';
+            return `<span class="popup-data" title="${data}" data-full="${data}">${truncated}</span>`;
+          }
+          return data;
+        }
+      }
+    ]
+  });
+}
+//======================================//
 
 //======= Function History Data ============//
 function LoadHistoryData(custno) {
@@ -1041,6 +1168,7 @@ function LoadVehicleInfo(vin) {
   if ($('#modal-modifyveh').is(':visible') == false) {
     $('#modal-modifyveh').iziModal('open');
   }
+
 }
 /////////////////////// END LOAD DATA FUNCTION ///////////////////////
 
@@ -1781,6 +1909,16 @@ $(document).on( "click", ".btnedit", function () {
   FormDisable(true);
   LoadCustomerInfo(custno);
 });
+
+// View account history
+$(document).on( "click", ".btnAccountHistory", function () {
+  var custno = $(this).attr('custno');
+  xcustno = custno;
+  
+  LoadAccountHistory(custno);
+  $('#modal-customerAccountHistory').iziModal('open');
+});
+
 
 $(document).on( "click", ".btndelete", function () {
   var custno = $(this).attr('custno');

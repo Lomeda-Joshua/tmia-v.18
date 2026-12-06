@@ -1520,7 +1520,7 @@ function LoadTransactionData() {
               const days = Number(data);
               if (type !== "display") return days;
 
-              const style = "font-size: 16px; padding: 7px 12px; font-weight: 600;";
+              const style = "font-size: 13px; padding: 5px 9px; font-weight: 600;";
 
               if (days < 0)
                   return `<span class="label label-danger" style="${style}">Expired ${Math.abs(days)} day(s) ago</span>`;
