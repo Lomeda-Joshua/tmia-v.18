@@ -891,6 +891,16 @@ function LoadAccountHistory(custno) {
     columns: [
       { data: "Insurance_No" },
 
+      {
+        data: "Gross_Premium",
+        render: function (data) {
+          return NumberFormat(data);
+        }
+      },
+
+      { data: "Mortgage" },
+      { data: "Insurance_Company" },
+
       { data: "Issue_Date",
         render: function (data) {
           return getDateFormatted(data).toUpperCase();
@@ -901,18 +911,14 @@ function LoadAccountHistory(custno) {
         render: function (data) {
           return getDateFormatted(data).toUpperCase();
         }
-       },
-      { data: "Policy_Expiration" },
-      { data: "VIN" },
-      { data: "Insurance_Company" },
-      { data: "Option_Type" },
-      { data: "Mortgage" },
-      {
-        data: "Gross_Premium",
+      },
+      { data: "Policy_Expiration",
         render: function (data) {
-          return NumberFormat(data);
+          return getDateFormatted(data).toUpperCase();
         }
-      }
+      },
+      { data: "VIN" },
+      { data: "Option_Type" }      
     ],
     columnDefs: [
       {

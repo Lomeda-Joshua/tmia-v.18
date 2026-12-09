@@ -1393,7 +1393,6 @@ function LoadTransactionData() {
       { data: "Full_Name" },
       { data: "Contact_No" },
       { data: "VIN" },
-    
       { data: "CS_No" },
       { data: "Model" },
       { data: "Variant" },
@@ -1405,7 +1404,7 @@ function LoadTransactionData() {
     columnDefs: [
       {
         // plain text columns: escape
-        targets: [1, 5, 7, 8, 9, 10, 11],
+        targets: [1, 6, 7, 8, 10],
         render: $.fn.dataTable.render.text()
       },
       {
@@ -4322,8 +4321,7 @@ $(document).on("changeDate", "#dpreldate", function () {
   
   if (reldate) {
     $("#dpstartdate").datepicker("setDate", reldate);
-  }
-
+  } 
 });
 
 $(document).on("changeDate", "#dpstartdate", function () {
@@ -4335,6 +4333,7 @@ $(document).on("changeDate", "#dpstartdate", function () {
 
     $("#dppexpiredate").datepicker("setDate", expireDate);
   }
+   
 });
 
 /////////// CHECKED BOX EVENT //////////////

@@ -115,10 +115,11 @@ function loadNotifications() {
   isLoading = true;
 
   $.ajax({
-    url: '../fetch_notifications.php',
+    url: '/pages/fetch_notifications.php',
     method: 'GET',
     dataType: 'json',
     success: function(data) {
+      console.error('check');
       const menu = $('#notification-menu');
       menu.empty();
 

@@ -777,15 +777,17 @@
           <table id="table_customerAccountHistory" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
             <thead>
               <tr class="tableheader">
-                  <th>Transaction id</th>
+                  <th>Insurance no</th>
+                  <th>Gross Premium</th>
+                  <th>Mortgagee</th>
+                  <th>Insurance Company</th>
                   <th>Issue date</th>
                   <th>Inception date</th>
                   <th>Policy expiration</th>
                   <th>VIN</th>
-                  <th>Insurance Company</th>
                   <th>Option Type</th>
-                  <th>Mortgagee</th>
-                  <th>Gross Premium</th>
+                  
+                  
               </tr>
             </thead>
           </table>
