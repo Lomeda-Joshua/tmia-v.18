@@ -358,7 +358,7 @@
               </div>
               <div class="col-md-6">
                 <div class="form-group">
-                  <label for="txtmodelyear">Mode Year *</label>
+                  <label for="txtmodelyear">Model Year *</label>
                   <input type="text" id="txtmodelyear" class="form-control input-sm" required="required" data-error="Model Year is required.">
                   <div class="help-block with-errors"></div>
                 </div>

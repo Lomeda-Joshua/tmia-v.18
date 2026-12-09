@@ -33,13 +33,12 @@
 	// Base query: renewal + new business records, excluding RENEWED
     $columns = "
             t.Insurance_No,
-            t.Trans_Date,
-            t.Trans_Status,
+            t.Issue_Date,
+            t.Start_Date,
             t.Policy_Expiration,
-            v.Order_No,
-            t.Customer_No,
 			DATEDIFF(t.Policy_Expiration, CURDATE()) AS Days_To_Expiry,
-            v.Customer_No AS Vehicle_Customer_No,
+            t.Customer_No,
+            v.Order_No,
             c.Full_Name,
             c.Contact_No,
             t.VIN,
@@ -50,6 +49,7 @@
             t.Insurance_Company,
             i.ISE_Name,
             v.MP_Name,
+            t.Trans_Date,
             t.Option_Type";
 
     $joins = "
@@ -65,7 +65,7 @@
             FROM transactions_rb t
             {$joins}
             LEFT JOIN vw_call_attempts_rb a ON t.Insurance_No = a.Insurance_No
-            WHERE COALESCE(t.Trans_Status, '') <> 'RENEWED'
+            WHERE COALESCE(t.Trans_Status, '') NOT IN ('RENEWED', 'COMPLETED')
 
             UNION ALL
 
@@ -73,7 +73,7 @@
                 0 AS Call_Attempts
             FROM transactions_nb t
             {$joins}
-            WHERE COALESCE(t.Trans_Status, '') <> 'RENEWED'
+            WHERE COALESCE(t.Trans_Status, '') NOT IN ('RENEWED', 'COMPLETED')
         ) t
     ";
 
@@ -135,60 +135,63 @@
 	$stmt->execute();
 	$data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-	// Process rows
-	if (!empty($data)) {
-		// --------------------------------------------
-		// STATUS LABELS (AdminLTE v2 / Bootstrap 3)
-		// --------------------------------------------
-		$statusColors = [
-			'PENDING'             => 'label label-default',     // gray
-			// 'IN PROCESS'          => 'label label-primary',     // blue
-			'RENEWED'             => 'label label-primary',     // green
-			// 'COMPLETED'           => 'label label-success',     // green
-			// 'PAYMENT PROCESSING'  => 'label label-warning',     // yellow
-			// 'PAYMENT CONFIRMED'   => 'label label-success',     // green
-			'CANCELLED'           => 'label label-danger',      // red
-			// 'PARTIALLY PAID'      => 'label bg-purple',         // purple
-			// 'FAILED TO ASSIGN'    => 'label bg-navy'            // navy
-		];
+    // Process rows
+    if (!empty($data)) {
+        // --------------------------------------------
+        // STATUS LABELS (AdminLTE v2 / Bootstrap 3)
+        // --------------------------------------------
+        $statusColors = [
+            'PENDING'             => 'label label-default',     // gray
+            // 'IN PROCESS'          => 'label label-primary',     // blue
+            'RENEWED'             => 'label label-primary',     // green
+            // 'COMPLETED'           => 'label label-success',     // green
+            // 'PAYMENT PROCESSING'  => 'label label-warning',     // yellow
+            // 'PAYMENT CONFIRMED'   => 'label label-success',     // green
+            'CANCELLED'           => 'label label-danger',      // red
+            // 'PARTIALLY PAID'      => 'label bg-purple',         // purple
+            // 'FAILED TO ASSIGN'    => 'label bg-navy'            // navy
+        ];
 
-		foreach ($data as $i => $row) {
-			$insuranceno = htmlspecialchars($row['Insurance_No'], ENT_QUOTES, 'UTF-8');
+        foreach ($data as $i => $row) {
+            $insuranceno = htmlspecialchars($row['Insurance_No'], ENT_QUOTES, 'UTF-8');
 
-			// --- Normalize status ---
-			$statusRaw   = $row['Trans_Status'] ?? '';
-			$status      = strtoupper(trim($statusRaw));
-			$status      = preg_replace('/\s+/u', ' ', $status); // collapse multiple spaces
-			$status      = str_replace("\xC2\xA0", " ", $status); // remove non-breaking spaces
+            // --- Normalize status ---
+            $statusRaw   = $row['Trans_Status'] ?? '';
+            $status      = strtoupper(trim($statusRaw));
+            $status      = preg_replace('/\s+/u', ' ', $status); // collapse multiple spaces
+            $status      = str_replace("\xC2\xA0", " ", $status); // remove non-breaking spaces
 
-			// --- Assign label class ---
-			$labelClass  = $statusColors[$status] ?? 'label label-default';
+            // --- Assign label class ---
+            $labelClass  = $statusColors[$status] ?? 'label label-default';
 
-			// --- Output status label ---
-			$data[$i]['Trans_Status'] = '<span insuranceno="' . $insuranceno . '" class="badge ' . $labelClass . '">' . htmlspecialchars($statusRaw) . '</span>';
+            // --- Output status label ---
+            $data[$i]['Trans_Status'] = '<span insuranceno="' . $insuranceno . '" class="badge ' . $labelClass . '">' . htmlspecialchars($statusRaw) . '</span>';
 
-			// --- Action buttons ---
-			$buttons  = '';
-			if ($row['Option_Type'] == 'PAID') {
-				$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnpay" data-toggle="tooltip" title="Payment"><i class="fa-solid fa-peso-sign"></i></label>';
-			}
-			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnnetrem" data-toggle="tooltip" title="Gross Premium / Net Rem"><i class="fa-solid fa-money-bill-transfer"></i></label>';
-			// $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnsoa" data-toggle="tooltip" title="View SOA"><i class="fa-solid fa-file-invoice"></i></label>';
-			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnstatus" data-toggle="tooltip" title="Change Status"><i class="fa-solid fa-chart-bar"></i></label>';
-			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncall" data-toggle="tooltip" title="View & Call"><i class="fa-solid fa-phone"></i></label>';
-			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncalllog" data-toggle="tooltip" title="View Call Logs"><i class="fa-solid fa-volume-control-phone"></i></label>';
-			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnedit" data-toggle="tooltip" title="View & Modify"><i class="fa fa-edit"></i></label>';
-			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btndelete" data-toggle="tooltip" title="Delete"><i class="fa-regular fa-trash-can"></i></label>';
+            // --- Action buttons ---
+            $buttons  = '';
+            if ($row['Option_Type'] == 'PAID') {
+                $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnpay" data-toggle="tooltip" title="Payment"><i class="fa-solid fa-peso-sign"></i></label>';
+            }
+            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnnetrem" data-toggle="tooltip" title="Gross Premium / Net Rem"><i class="fa-solid fa-money-bill-transfer"></i></label>';
+            // $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnsoa" data-toggle="tooltip" title="View SOA"><i class="fa-solid fa-file-invoice"></i></label>';
+            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnstatus" data-toggle="tooltip" title="Change Status"><i class="fa-solid fa-chart-bar"></i></label>';
+            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncall" data-toggle="tooltip" title="View & Call"><i class="fa-solid fa-phone"></i></label>';
+            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncalllog" data-toggle="tooltip" title="View Call Logs"><i class="fa-solid fa-volume-control-phone"></i></label>';
+            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnedit" data-toggle="tooltip" title="View & Modify"><i class="fa fa-edit"></i></label>';
+            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btndelete" data-toggle="tooltip" title="Delete"><i class="fa-regular fa-trash-can"></i></label>';
 
-			$data[$i]['urutan'] = $i + 1;
-			// Renewal actions are for RB records only
-			$data[$i]['button'] = $row['Source'] === 'NB'
-                ? '<span class="label label-info" style="display: inline-block; font-size: 13px; font-weight: 600; padding: 6px 12px;">New Business</span>'
-                : $buttons;
-		}
-	} else {
-		$data = [];
-	}
+            $data[$i]['urutan'] = $i + 1;
+
+            // Tag every button with its source table (RB or NB)
+            $data[$i]['button'] = str_replace(
+                '<label ',
+                '<label source="' . htmlspecialchars($row['Source'], ENT_QUOTES, 'UTF-8') . '" ',
+                $buttons
+            );
+        }
+    } else {
+        $data = [];
+    }
 
 	// Return JSON
 	header('Content-Type: application/json');

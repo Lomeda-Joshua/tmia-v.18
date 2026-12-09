@@ -659,9 +659,9 @@ $(document).ready( function () {
 
   /* MODAL SHOWING EXPIRING POLICIES */
   $("#modal-show-expiring-policies").iziModal({
-    title: 'Expiring policies',
-    subtitle: 'List of expiring policies.',
-    headerColor: '#dc3545',
+    title: 'Renewal statuses',
+    subtitle: 'List of renewal policies.',
+    headerColor: '#008000',
     icon: 'fa-solid fa-chart-bar',
     iconColor: '#fcfbfb',
     zindex: 9999,
@@ -1508,11 +1508,28 @@ function LoadTransactionData() {
     columns: [
       { data: "urutan" },
       { data: "Insurance_No" },
-      { data: "Trans_Date" },
-      { data: "Trans_Status" },
-      { data: "Customer_No" },
-      {
-          data: "Days_To_Expiry",
+      { data: "Issue_Date",
+        defaultContent: "- - -",
+        render: function (data, type) {
+          if (!data) return "- - -";
+          return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
+        }
+      },
+      { data: "Start_Date",
+        defaultContent: "- - -",
+        render: function (data, type) {
+          if (!data) return "- - -";
+          return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
+        }
+      },
+      { data: "Policy_Expiration",
+        defaultContent: "- - -",
+        render: function (data, type) {
+          if (!data) return "- - -";
+          return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
+        }
+      },
+      { data: "Days_To_Expiry",
           defaultContent: "- - -",
           render: function (data, type) {
               if (data === null || data === "") return "- - -";
@@ -1526,11 +1543,12 @@ function LoadTransactionData() {
                   return `<span class="label label-danger" style="${style}">Expired ${Math.abs(days)} day(s) ago</span>`;
 
               if (days === 0)
-                  return `<span class="label label-danger" style="${style}">Expires today</span>`;
+                  return `<span class="label label-success" style="${style}">Expires today</span>`;
 
               return `<span class="label label-warning" style="${style}">${days} day(s)</span>`;
           }
       },
+      { data: "Customer_No" },
       { data: "Full_Name" },
       { data: "Contact_No" },
       { data: "VIN" },
@@ -2130,6 +2148,38 @@ function LoadInsurerInfo(insuranceno) {
 }
 
 
+function loadMortgagee(insuranceno) {
+  $.ajax({
+    type:"POST",
+    url:"fetch_transactions_nb.php",
+    data:{insuranceno:insuranceno},
+    success: function(data){
+
+      var data = jQuery.parseJSON(data);
+
+      $.each(data, function(i, value) {
+        // Helper: set select option safely
+        function setSelectOption(selector, text, val) {
+          const select = $(selector);
+          if (select.find(`option[value="${val}"]`).length) {
+            select.val(val).trigger("change.select2");
+          } else {
+            const newOpt = new Option(text, val, true, true);
+            select.append(newOpt).trigger("change.select2");
+          }
+        }
+
+        $("#cbomortgage_summary, .cbomortgage_summary").val(value.Mortgage);
+        setSelectOption("#cbomortgage", value.Mortgage, value.Mortgage);
+
+        // --- TO DISABLE THE 4 INPUTS ---
+        $("#cbomortgage").prop("disabled", true).trigger("change.select2");
+      });
+    }
+  });
+}
+
+
 
 $(document).ready(function () {
 
@@ -2238,6 +2288,7 @@ $(document).ready(function () {
 
 $('#modal-show-expiring-policies').on('opened', initExpiringTable);
 
+
 /**
  *  
  *  Initialize Expiring table  
@@ -2289,17 +2340,50 @@ function initExpiringTable() {
           },                                   // <-- closes ajax
           columns: [
             { data: "Insurance_No", name: "Insurance_No", defaultContent: "- - -" },
-            {
-              data: "Trans_Date",
-              name: "Trans_Date",
-              defaultContent: "- - -",
+
+            { 
+              data: "Issue_Date", name: "Issue_Date", defaultContent: "- - -",
               render: function (data, type) {
                 if (!data) return "- - -";
-                return type === 'display' ? moment(data).format('MMM D, YYYY | h:mm A') : data;
+                return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
               }
             },
 
-            { data: 'Days_To_Expiry', 
+
+            {
+              data: "Start_Date",
+              name: "Start_Date",
+              defaultContent: "- - -",
+              render: function (data, type) {
+                if (!data) return "- - -";
+                return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
+              }
+            },
+            // {
+            //   data: "Trans_Date",
+            //   name: "Trans_Date",
+            //   defaultContent: "- - -",
+            //   render: function (data, type) {
+            //     if (!data) return "- - -";
+            //     return type === 'display' ? moment(data).format('MMM D, YYYY | h:mm A') : data;
+            //   }
+            // },
+
+          
+            {
+              data: "Policy_Expiration",
+              name: "Policy_Expiration",
+              defaultContent: "- - -",
+              render: function (data, type) {
+                if (!data) return "- - -";
+                return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
+              }
+            },
+
+        
+
+            { 
+              data: 'Days_To_Expiry', 
               name: 'Days_To_Expiry', 
               defaultContent: "- - -",
               render: function (data, type) {
@@ -2324,32 +2408,8 @@ function initExpiringTable() {
                 }
 
                 return `<span class="${labelClass}" style="font-size:15px">${text}</span>`;
-              } },
-
-            {
-              data: "Start_Date",
-              name: "Start_Date",
-              defaultContent: "- - -",
-              render: function (data, type) {
-                if (!data) return "- - -";
-                return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
-              }
+              } 
             },
-
-
-            {
-              data: "Policy_Expiration",
-              name: "Policy_Expiration",
-              defaultContent: "- - -",
-              render: function (data, type) {
-                if (!data) return "- - -";
-                return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
-              }
-            },
-
-            { data: "Issue_Date", name: "Issue_Date", defaultContent: "- - -", },
-
-            { data: "Trans_Status", name: "Trans_Status", defaultContent: "- - -" },
 
             { data: "Customer_No", name: "Customer_No", defaultContent: "- - -" },
 
@@ -2373,7 +2433,7 @@ function initExpiringTable() {
           ],
           columnDefs: [
             {
-              targets: [5, 11, 12, 13],
+              targets: [5, 11, 12],
               render: function (data, type, row, meta) {
                 // Use plain text for sorting, searching, and export
                 if (type !== 'display') {
@@ -2473,13 +2533,48 @@ function initExpiringTable() {
             },                                   // <-- closes ajax
             columns: [
               { data: "Insurance_No", name: "Insurance_No", defaultContent: "- - -" },
+
               {
-                data: "Trans_Date",
-                name: "Trans_Date",
+                data: "Issue_Date",
+                name: "Issue_Date",
                 defaultContent: "- - -",
                 render: function (data, type) {
                   if (!data) return "- - -";
-                  return type === 'display' ? moment(data).format('MMM D, YYYY | h:mm A') : data;
+                  return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
+                }
+              },
+
+              {
+                data: "Start_Date",
+                name: "Start_Date",
+                defaultContent: "- - -",
+                render: function (data, type) {
+                  if (!data) return "- - -";
+                  return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
+                }
+              },
+
+            
+
+            
+
+              // {
+              //   data: "Trans_Date",
+              //   name: "Trans_Date",
+              //   defaultContent: "- - -",
+              //   render: function (data, type) {
+              //     if (!data) return "- - -";
+              //     return type === 'display' ? moment(data).format('MMM D, YYYY | h:mm A') : data;
+              //   }
+              // },
+
+              {
+                data: "Policy_Expiration",
+                name: "Policy_Expiration",
+                defaultContent: "- - -",
+                render: function (data, type) {
+                  if (!data) return "- - -";
+                  return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
                 }
               },
 
@@ -2501,7 +2596,7 @@ function initExpiringTable() {
 
                     if (days < 0) {
                       labelClass = 'label label-danger';
-                      text = `Expired ${Math.abs(days)} day(s) ago`;
+                      text = `${Math.abs(days)} day(s)`;
                     } else if (days === 0) {
                       labelClass = 'label label-danger';
                       text = 'Expires today';
@@ -2510,26 +2605,6 @@ function initExpiringTable() {
                     return `<span class="${labelClass}" style="font-size:15px">${text}</span>`;
                   } 
               },
-              {
-                data: "Start_Date",
-                name: "Start_Date",
-                defaultContent: "- - -",
-                render: function (data, type) {
-                  if (!data) return "- - -";
-                  return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
-                }
-              },
-
-
-              {
-                data: "Policy_Expiration",
-                name: "Policy_Expiration",
-                defaultContent: "- - -",
-                render: function (data, type) {
-                  if (!data) return "- - -";
-                  return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
-                }
-              },
 
               // { 
               //     data: "Start_Date", 
@@ -2537,7 +2612,7 @@ function initExpiringTable() {
               //     defaultContent: "- - -", 
               // },
 
-              { data: "Trans_Status", name: "Trans_Status", defaultContent: "- - -" },
+              // { data: "Trans_Status", name: "Trans_Status", defaultContent: "- - -" },
 
               { data: "Customer_No", name: "Customer_No", defaultContent: "- - -" },
 
@@ -2545,7 +2620,7 @@ function initExpiringTable() {
               { data: "Full_Name", name: "Full_Name", defaultContent: "- - -" },
               { data: "Contact_No", name: "Contact_No", defaultContent: "- - -" },
 
-              { data: "VIN", name: "VIN", defaultContent: "- - -" },
+              // { data: "VIN", name: "VIN", defaultContent: "- - -" },
               { data: "CS_No", name: "CS_No", defaultContent: "- - -" },
               { data: "Plate_No", name: "Plate_No", defaultContent: "- - -" },
               { data: "Model", name: "Model", defaultContent: "- - -" },
@@ -2557,10 +2632,11 @@ function initExpiringTable() {
                 name: "Insurance_Company",
                 defaultContent: "- - -"
               },
+              { data: 'button', orderable: false, searchable: false }
             ],
             columnDefs: [
               {
-                targets: [5, 11, 12, 13],
+                targets: [5, 11],
                 render: function (data, type, row, meta) {
                   // Use plain text for sorting, searching, and export
                   if (type !== 'display') {
@@ -2677,7 +2753,7 @@ function initExpiringTable() {
                 defaultContent: "- - -",
                 render: function (data, type) {
                   if (!data) return "- - -";
-                  return type === 'display' ? moment(data).format('MMM D, YYYY | h:mm A') : data;
+                  return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
                 }
               },
 
@@ -2723,7 +2799,7 @@ function initExpiringTable() {
                       const safeText = escapeHtml(statusRaw);
 
                       if (normalized === 'RENEWED') {
-                          return `<span insuranceno="${insuranceNo}" class="badge bg-success text-light" style="background-color:#198754;color:#FFFFFF;">${safeText}</span>`;
+                          return `<span insuranceno="${insuranceNo}" class="badge bg-info text-light" style="background-color:#8080FF; color:#FFFFFF; ">${safeText}</span>`;
                       }
 
                       return `<span insuranceno="${insuranceNo}" class="badge">${safeText}</span>`;
@@ -2736,7 +2812,7 @@ function initExpiringTable() {
               { data: "Full_Name", name: "Full_Name", defaultContent: "- - -" },
               { data: "Contact_No", name: "Contact_No", defaultContent: "- - -" },
 
-              { data: "VIN", name: "VIN", defaultContent: "- - -" },
+              // { data: "VIN", name: "VIN", defaultContent: "- - -" },
               { data: "CS_No", name: "CS_No", defaultContent: "- - -" },
               { data: "Plate_No", name: "Plate_No", defaultContent: "- - -" },
               { data: "Model", name: "Model", defaultContent: "- - -" },
@@ -2751,7 +2827,7 @@ function initExpiringTable() {
             ],
             columnDefs: [
               {
-                targets: [5, 11, 12, 13],
+                targets: [5, 11, 12],
                 render: function (data, type, row, meta) {
                   // Use plain text for sorting, searching, and export
                   if (type !== 'display') {
@@ -2919,8 +2995,6 @@ function initExpiringTable() {
           ]
         });
     }
-
-
 
 }
 
@@ -5686,7 +5760,7 @@ $(document).on("change", "input[name='rdpolicyaction']", function () {
     // --- TO DISABLE THE 4 INPUTS ---
     $("#cboinstype").prop("disabled", true).trigger("change.select2");
     $("#cboinsco").prop("disabled", true).trigger("change.select2");
-    $("#cbomortgage").prop("disabled", true).trigger("change.select2");
+    
     $("#dppexpiredate").prop("disabled", true);
     
   } else if(actionVal === 'TRANSFER'){
@@ -5698,14 +5772,13 @@ $(document).on("change", "input[name='rdpolicyaction']", function () {
       $("#dpissuedate").prop("disabled", false).val('').trigger("change.select2");
       $("#txtpolicyno").prop("disabled", false).val('').trigger("change.select2");
       $("#dppexpiredate").prop("disabled", false).val('').trigger("change.select2");
-      $("#cbomortgage").prop("disabled", false).val('').trigger("change.select2");
+      
 
       $("#cboinstype_summary").val('');
       $("#cboinsco_summary").val('');
       $("#dpstartdate_summary").val('');
       $("#txtpolicyno_summary").val('');
       $("#dpissuedate_summary").val('');
-      $("#cbomortgage_summary").val('');
       $("#dppexpiredate_summary").val('');
 
       setTimeout(function () {
@@ -5716,6 +5789,29 @@ $(document).on("change", "input[name='rdpolicyaction']", function () {
 
 });
 
+$("input[name='rdpolicyaction']:checked").trigger("change");
+
+
+// Listen for changes on the radio action group
+// window.hideLoading("Loading data...")
+$(document).on("change", "input[name='rdmortgageAction']", function () {
+  let actionVal = $("input[name='rdmortgageAction']:checked").val();
+  if (actionVal === "RETAIN") {
+    loadMortgagee(insuranceno, true);
+
+    // --- TO DISABLE THE INPUT ---
+    $("#cbomortgage").prop("disabled", true).trigger("change.select2");
+
+  } else if(actionVal === 'TRANSFER'){
+      // --- TO ENABLE THE 4 INPUTS ---
+      $("#cbomortgage").prop("disabled", false).val('').trigger("change.select2");
+      $("#cbomortgage_summary").val('');
+
+      setTimeout(function () {
+      }, 320);
+  }
+
+});
 $("input[name='rdpolicyaction']:checked").trigger("change");
 
 
@@ -6182,7 +6278,7 @@ $(document).on( "click", ".btncalllog", function () {
 
 $(document).on( "click", ".btnedit", function () {
   insuranceno = $(this).attr('insuranceno');
-  $.post("send_variable.php", { insuranceno:insuranceno }) .done(function(data) {
+  $.post("send_variable.php", { insuranceno:insuranceno }).done(function(data) {
     window.open('renewal_business_modify.php', '_self');
   });
 });

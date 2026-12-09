@@ -890,11 +890,13 @@ function LoadAccountHistory(custno) {
     },
     columns: [
       { data: "Insurance_No" },
+
       { data: "Issue_Date",
         render: function (data) {
           return getDateFormatted(data).toUpperCase();
         }
       },
+      
       { data: "Start_Date",
         render: function (data) {
           return getDateFormatted(data).toUpperCase();
@@ -1568,12 +1570,37 @@ $(document).on( "blur", "#txtmpname", function () {
 ////////////////////////////// BUTTONS CLICKED /////////////////////////////////
 //============= BUTTONS OUTSIDE TABLE ============//
 $(document).on( "click", "#btnadd", function () {
+  event.preventDefault();
   newdata = true;
   transid = '';
   editinfo = true;
   FormClear();
   FormDisable(false);
+
+  $.ajax({
+    url: "fetch_recent_customer_no.php",
+    type: "POST",
+    dataType: "json"
+  })
+    .done(function (response) {
+      console.log(response);
+      if (!response.success) {
+        swal("Error!", response.message || "Could not get a customer number.", "error");
+        return;
+      }
+
+      $("#txtcustno").val(response.customer_no);
+      $("#modal-modify").iziModal("open");
+      
+    })
+    .fail(function (xhr) {
+      const message = xhr.responseJSON?.message || "Could not get a customer number.";
+      console.log(xhr);
+      swal("Error!", message, "error");
+    });
+
   $('#modal-modify').iziModal('open');
+
 });
 
 $(document).on( "click", "#btnaddveh", function () {
@@ -2831,10 +2858,10 @@ function getDateFormatted(dateString) {
     if (isNaN(d)) return "";
 
     const day = String(d.getDate()).padStart(2, '0');
-    const month = d.toLocaleString('en-GB', { month: 'short' });
+    const month = d.toLocaleString('en-GB', { month: 'long' });
     const year = d.getFullYear();
 
-    return `${day}-${month}-${year}`;
+    return `${month} ${day}, ${year}`;
     // → "DD-MMM-YYYY"
 }
 

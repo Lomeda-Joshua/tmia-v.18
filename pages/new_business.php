@@ -1223,9 +1223,6 @@
                                   </div>
                                   <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
                                 </div>
-                                 <small class="text-muted d-block">
-                                        <i class="fas fa-info-circle"></i>Inception date may based on vehicle release date or Issue date.
-                                  </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
@@ -1238,10 +1235,6 @@
                                   </div>
                                   <input id="dppexpiredate" type="text" class="form-control input-sm pull-right" required="required" data-error="Expiration Date is required.">
                                 </div>
-                                    <small class="text-muted d-block">
-                                        <i class="fas fa-info-circle"></i>Policy expiration is based on 
-                                        <strong>Inception date</strong>,
-                                    </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>

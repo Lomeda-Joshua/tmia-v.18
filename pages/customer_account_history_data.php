@@ -45,9 +45,9 @@ $query = "
     SELECT
         'NB' AS Source,
         Insurance_No,
-        Issue_Date,
         Trans_Date,
         Trans_Status,
+        Issue_Date,
         Start_Date,
         Policy_Expiration,
         Customer_No,

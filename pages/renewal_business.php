@@ -352,7 +352,7 @@
         </div>
         <div class="row">
           <div class="btnactionud pull-right" hidden>
-            <button type="button" id="btnPolicyStatusList" class="btn btn-box-tool" data-toggle="tooltip" title="Expiring and policy status" style="font-size: 15px !important; background-color:red !important; color:white !important;" ><i class="fa fa-list"></i> Renewal status</button>
+            <button type="button" id="btnPolicyStatusList" class="btn btn-box-tool" data-toggle="tooltip" title="Expiring and policy status" style="font-size: 15px !important; background-color:#008000 !important; color:white !important;" ><i class="fa fa-list"></i> Renewal status</button>
             <!-- <button type="button" id="btnnblist" class="btn btn-box-tool" style="font-size: 15px !important;" data-toggle="tooltip" title="New Business Expired & Expiring Soon (90Days)"><i class="fa fa-list"></i> NB Expired & 90D</button> -->
             <button type="button" id="btnadd" class="btn btn-box-tool" style="font-size: 15px !important;"><i class="fa fa-plus"></i> Add New</button>
           </div>
@@ -364,10 +364,11 @@
             <tr class="tableheader">
               <th>No.</th>
               <th>Insurance No.</th>
-              <th style="background-color: #87CEEB; color:black;">Trans. Date & Time</th>
-              <th style="background-color:red; color:white;">Status</th>
-              <th style="background-color:#E5E500; color:black;">Customer No.</th>
+              <th>Issue date</th>
+              <th>Inception date</th>
+              <th>Policy expiration</th>
               <th>Days before expiration</th>
+              <th>Customer No.</th>
               <th>Customer Name</th>
               <th>Contact No.</th>
               <th>VIN</th>
@@ -1238,6 +1239,7 @@
                         <div class="row">
                             <!-- Policy action group -->
                             <div class="row policyAction">
+
                               <div class="col-md-6">
                                 <label>Policy Action</label>
                                 <div class="radio-group">
@@ -1315,10 +1317,6 @@
                                   </div>
                                   <input id="dpstartdate" type="text" class="form-control input-sm pull-right" required="required" data-error="Start / Inception Date is required.">
                                 </div>
-                                <small class="text-muted d-block">
-                                        <i class="fas fa-info-circle"></i>Inception date may base on vehicle release date. 
-                                        <strong>Issue date</strong>,
-                                  </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
@@ -1331,10 +1329,6 @@
                                   </div>
                                   <input id="dppexpiredate" type="text" class="form-control input-sm pull-right dppexpiredate" required="required" data-error="Expiration Date is required.">
                                 </div>
-                                  <small class="text-muted d-block">
-                                          <i class="fas fa-info-circle"></i>Policy expiration is based on 
-                                          <strong>Inception date</strong>,
-                                  </small>
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
@@ -1349,6 +1343,21 @@
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
+
+                            <div class="col-md-4">
+                                <label>Mortgagee Action</label>
+                                <div class="radio-group">
+                                  <label class="custom-radio">
+                                    <input type="radio" name="rdmortgageAction" value="RETAIN" checked>
+                                    <span class="checkmark"></span>RETAIN
+                                  </label>
+                                  <label class="custom-radio">
+                                    <input type="radio" name="rdmortgageAction" value="TRANSFER">
+                                    <span class="checkmark"></span>
+                                    TRANSFER
+                                  </label>
+                                </div>
+                              </div>
 
                           </div>
                         </div>
@@ -2329,6 +2338,7 @@
         <div class="box-body">
 
           <ul class="nav nav-tabs approvaltab">
+            <!-- <li class=""><a href="#early_renewal" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase !important;">Early renewal <span id="early_renewal">0</span></a></li> -->
             <li class="active"><a href="#before_expiration" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase;">Expiring within 90 days <span id="before_expiration_no">0</span></a></li>
             <li class=""><a href="#expired" data-toggle="tab" aria-expanded="false" style="text-transform:uppercase !important;">Expired <span id="expired_tab">0</span></a></li>
             <li class=""><a href="#renewedTab" data-toggle="tab" aria-expanded="true" style="text-transform:uppercase;">Renewed</a></li>
@@ -2347,13 +2357,11 @@
                                 <table id="table_before_expiration_list" class="table table-striped table-bordered table-hover">
                                   <thead>
                                     <tr class="tableheader">
-                                      <th>Insurance No.</th>
-                                      <th>Trans. Date & Time</th>  
-                                      <th>Days before expiration</th>
+                                      <th>Insurance No.</th>                                      
+                                      <th>Issue Date</th>
                                       <th>Start Date</th>
                                       <th>Policy Expiration</th>
-                                      <th>Issue Date</th>
-                                      <th>Status</th>
+                                      <th>Days before expiration</th>
                                       <th>Customer No.</th>
                                       <th>Customer Name</th>
                                       <th>Contact No.</th>
@@ -2389,20 +2397,22 @@
                                   <thead>
                                     <tr class="tableheader">
                                       <th>Insurance No.</th>
-                                      <th>Trans. Date & Time</th>
-                                      <th>Days before expiration</th>
-                                      <th>Start Date</th>
+                                    
+                                      <th>Issue date</th>
+                                      <th>Inception Date</th>
                                       <th>Policy Expiration</th>
-                                      <th>Status</th>
+                                      <th>Days expired</th>
+                                     
                                       <th>Customer No.</th>
                                       <th>Customer Name</th>
                                       <th>Contact No.</th>
-                                      <th>VIN</th>
+                                    
                                       <th>CS No.</th>
                                       <th>Plate No.</th>
                                       <th>Model</th>
                                       <th>Variant</th>
                                       <th>Insurance Partner</th>
+                                      <th>Actions</th>
                                     </tr>
                                   </thead>
                                   <tbody>
@@ -2438,7 +2448,6 @@
                                           <th>Customer No.</th>
                                           <th>Customer Name</th>
                                           <th>Contact No.</th>
-                                          <th>VIN</th>
                                           <th>CS No.</th>
                                           <th>Plate No.</th>
                                           <th>Model</th>
@@ -2460,6 +2469,7 @@
               </div>
 
               <!-- <div class="tab-pane" id="completedTab" style="block:none;">
+                
                   <div class="box">
                         <div class="box-body">
                           <div class="box-header with-border">

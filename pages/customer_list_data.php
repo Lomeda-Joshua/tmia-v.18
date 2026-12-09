@@ -19,25 +19,55 @@
 	$requestPath = $_SERVER['REQUEST_URI'] ?? '';
 
 	// Base WHERE clause
-	$whereClause = "WHERE Full_Name IS NOT NULL ";
+	$whereClause = "WHERE vw_customer_information.Full_Name IS NOT NULL ";
 	$params = [];
 
 	// Dynamic search conditions
 	if (!empty($searchval)) {
-		$whereClause .= " AND (Customer_No LIKE :s1 OR Full_Name LIKE :s2)";
+
+		$whereClause .= " AND (
+			vw_customer_information.Customer_No LIKE :s1
+			OR vw_customer_information.Full_Name LIKE :s2
+			OR vehicle_information.VIN LIKE :s3
+			OR vehicle_information.CS_No LIKE :s4
+			OR vehicle_information.Plate_No LIKE :s5
+		)";
+
 		$like = "%$searchval%";
-		$params = [':s1' => $like, ':s2' => $like];
+
+		$params = [
+			':s1' => $like,
+			':s2' => $like,
+			':s3' => $like,
+			':s4' => $like,
+			':s5' => $like
+		];
+
 	} elseif (strlen($btnselect) === 1 && ctype_alpha($btnselect)) {
-		$whereClause .= " AND TRIM(Full_Name) LIKE :alpha";
+
+		$whereClause .= " AND TRIM(vw_customer_information.Full_Name) LIKE :alpha";
 		$params[':alpha'] = $btnselect . '%';
+
 	} elseif ($btnselect === '[0-9]') {
-		$whereClause .= " AND TRIM(Full_Name) REGEXP '^[0-9]'";
+
+		$whereClause .= " AND TRIM(vw_customer_information.Full_Name) REGEXP '^[0-9]'";
+
 	} elseif ($btnselect === '[SPECIAL CHAR]') {
-		$whereClause .= " AND TRIM(Full_Name) REGEXP '^[^a-zA-Z0-9]'";
+
+		$whereClause .= " AND TRIM(vw_customer_information.Full_Name) REGEXP '^[^a-zA-Z0-9]'";
 	}
 
+
 	// Prepare SQL query
-	$query = "SELECT * FROM vw_customer_information $whereClause";
+	// Prepare SQL query
+	$query = "
+		SELECT *
+		FROM vw_customer_information
+		LEFT JOIN vehicle_information
+			ON vw_customer_information.Customer_No = vehicle_information.Customer_No
+		$whereClause
+	";
+
 	$stmt = $conn->prepare($query);
 
 	// Bind parameters

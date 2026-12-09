@@ -36,7 +36,7 @@ try {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     // Same SELECT for both tables (RB = renewal, NB = new business)
-    $branch = function ($table, $src, $statusParam, $iseParam) use ($restrictByStaff) {
+    $branch = function ($table, $src, $iseParam) use ($restrictByStaff) {
         $sql = "SELECT
                 '{$src}' AS Source,
                 t.Insurance_No,
@@ -61,23 +61,21 @@ try {
             LEFT JOIN customer_information c ON c.Customer_No = t.Customer_No
             LEFT JOIN vehicle_information v ON v.VIN = t.VIN
             LEFT JOIN vw_insurance_staff i ON i.ISE_No = t.ISE_No
-            WHERE t.Trans_Status = {$statusParam}";
+            WHERE COALESCE(t.Trans_Status, '') NOT IN ('COMPLETED', 'PENDING')";
 
         if ($restrictByStaff) {
-            $sql .= " AND t.ISE_No = {$iseParam}";
+            $sql .= " WHERE t.ISE_No = {$iseParam}";
         }
 
         return $sql;
     };
 
-    $sql = $branch('transactions_rb', 'RB', ':status_rb', ':ise_rb')
+    $sql = $branch('transactions_rb', 'RB', ':ise_rb')
          . "\nUNION ALL\n"
-         . $branch('transactions_nb', 'NB', ':status_nb', ':ise_nb')
+         . $branch('transactions_nb', 'NB', ':ise_nb')
          . "\nORDER BY Trans_Date DESC";
 
     $stmt = $pdo->prepare($sql);
-    $stmt->bindValue(':status_rb', 'RENEWED', PDO::PARAM_STR);
-    $stmt->bindValue(':status_nb', 'RENEWED', PDO::PARAM_STR);
 
     if ($restrictByStaff) {
         $stmt->bindValue(':ise_rb', $userId);

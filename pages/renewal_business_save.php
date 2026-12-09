@@ -297,7 +297,7 @@
             if ($policyType === 'NB') {
                 $updateSource = $conn->prepare("
                     UPDATE transactions_nb
-                    SET Trans_Status = 'COMPLETED'
+                    SET Trans_Status = 'RENEWED'
                     WHERE Insurance_No = :insurance_no
                 ");
             } elseif ($policyType === 'RB') {
