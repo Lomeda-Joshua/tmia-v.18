@@ -380,7 +380,7 @@
               <th>I.S.E</th>
               <th>MP Name</th>
               <th>Call Attempts</th>
-              <th>Action</th>
+              <!-- <th>Action</th> -->
             </tr>
           </thead>
           <tbody>
@@ -1239,19 +1239,16 @@
                         <div class="row">
                             <!-- Policy action group -->
                             <div class="row policyAction">
-
                               <div class="col-md-6">
                                 <label>Policy Action</label>
                                 <div class="radio-group">
                                   <label class="custom-radio">
                                     <input type="radio" name="rdpolicyaction" value="RETAIN" checked>
-                                    <span class="checkmark"></span>RETAIN
-                                  </label>
+                                    <span class="checkmark"></span>RETAIN</label>
+
                                   <label class="custom-radio">
                                     <input type="radio" name="rdpolicyaction" value="TRANSFER">
-                                    <span class="checkmark"></span>
-                                    TRANSFER
-                                  </label>
+                                    <span class="checkmark"></span>TRANSFER</label>
                                 </div>
                               </div>
 
@@ -1264,6 +1261,7 @@
                                   </div>
                               </div>
                             </div>
+
                         </div>
                           
                           <div class="row">
@@ -1343,8 +1341,7 @@
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
-
-                            <div class="col-md-4">
+                              <div class="col-md-4" mortgageeac>
                                 <label>Mortgagee Action</label>
                                 <div class="radio-group">
                                   <label class="custom-radio">
@@ -1358,7 +1355,6 @@
                                   </label>
                                 </div>
                               </div>
-
                           </div>
                         </div>
                       </div>
@@ -2370,6 +2366,7 @@
                                       <th>Model</th>
                                       <th>Variant</th>
                                       <th>Insurance Partner</th>
+                                      <th>Actions</th>
                                     </tr>
                                   </thead>
                                   <tbody>

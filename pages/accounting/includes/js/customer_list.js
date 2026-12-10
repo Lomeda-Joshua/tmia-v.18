@@ -714,6 +714,15 @@ $(document).ready( function () {
 ///////////////////////// END FIRST LOAD SCRIPT ////////////////////////////////////
 
 //======= Function Load Master Data ============//
+//======= Placeholder data ============//
+function showBlankAsPlaceholder(data, type) {
+  if (type !== "display") return data;
+
+  return data == null || String(data).trim() === ""
+    ? "- - -"
+    : data;
+}
+
 //============== Customer List ============//
 function LoadCustomerData() {
   const searchval = $("#txtsearch").val().trim();
@@ -743,28 +752,52 @@ function LoadCustomerData() {
       data: value
     },
     columns: [
-      { data: "urutan" },
-      { data: "Customer_No" },
-      { data: "Group" },
-      { data: "Full_Name" },
+      { data: "urutan",
+        defaultContent: "- - -",
+        render: showBlankAsPlaceholder
+      },
+      { data: "Customer_No",
+        defaultContent: "- - -",
+       },
+      { data: "Group",
+        defaultContent: "- - -",
+       },
+      { data: "Full_Name",
+        defaultContent: "- - -",
+       },
       {
         data: "Birth_Date",
+        defaultContent: "- - -",
         render: function (data) {
           return getDateFormatted(data).toUpperCase();
         }
       },
-      { data: "Contact_No" },
-      { data: "Email_Address" },
-      { data: "Full_Address" },
-      { data: "Remarks" },
+      { data: "Contact_No",
+        defaultContent: "- - -"
+      },
+      { data: "Email_Address",
+        defaultContent: "- - -"
+      },
+      { data: "Full_Address",
+        defaultContent: "- - -",
+      },
+      { data: "Remarks",
+        defaultContent: "- - -",
+        render: showBlankAsPlaceholder,
+      },
       {
         data: "Active_Status",
+        defaultContent: "- - -",
         render: function (data) {
           return data == "1" ? "ACTIVE" : "INACTIVE";
         }
       },
-      { data: "Inactive_Date" },
-      { data: "button" }
+      { data: "Inactive_Date",
+        defaultContent: "- - -"
+       },
+      { data: "button",
+        defaultContent: "- - -"
+       }
     ],
     columnDefs: [
       {
@@ -861,25 +894,49 @@ function LoadVehicleData(custno) {
       data: {custno:custno}
     },
     columns: [
-      { data: "urutan" },
-      { data: "VIN" },
-      { data: "Model" },
-      { data: "Model_Year" },
-      { data: "Variant" },
-      { data: "Color" },
-      { data: "Engine_No" },
-      { data: "CS_No" },
-      { data: "Plate_No" },
+      { data: "urutan",
+        defaultContent: "- - -",
+       },
+      { data: "VIN",
+        defaultContent: "- - -",
+       },
+      { data: "Model",
+        defaultContent: "- - -",
+       },
+      { data: "Model_Year",
+        defaultContent: "- - -",
+       },
+      { data: "Variant",
+        defaultContent: "- - -",
+       },
+      { data: "Color",
+        defaultContent: "- - -",
+       },
+      { data: "Engine_No",
+        defaultContent: "- - -",
+       },
+      { data: "CS_No",
+        defaultContent: "- - -",
+       },
+      { data: "Plate_No",
+        defaultContent: "- - -",
+       },
       {
         data: "VSI_Date",
-        render: function (data) {
-          return getDateFormatted(data).toUpperCase();
+        defaultContent: "- - -",
+        render: function (data, type) {
+          if (data == null || data === "") return "- - -";
+          if (type !== "display") return data;
+          return getDateFormatted(data).toUpperCase() || "- - -";
         }
       },
       {
         data: "SRP",
-        render: function (data) {
-          return NumberFormat(data);
+        defaultContent: "- - -",
+        render: function (data, type) {
+          if (data == null || data === "") return "- - -";
+          if (type !== "display") return data;
+          return NumberFormat(data) || "- - -";
         }
       },
       { data: "button" }

@@ -54,6 +54,8 @@ try {
         v.Model,
         v.Variant,
         t.Insurance_Company,
+        t.Option_Type,
+        t.ISE_No,
         i.ISE_Name";
 
     $branch = function ($table, $src, $iseParam) use ($cols, $isInsuranceStaff) {
@@ -82,7 +84,32 @@ try {
     }
     $stmt->execute();
 
-    json_out(['data' => $stmt->fetchAll(PDO::FETCH_ASSOC)]);
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $data = [];
+
+    foreach ($rows as $i => $row) {
+        $insuranceno = htmlspecialchars($row['Insurance_No'], ENT_QUOTES, 'UTF-8');
+        $source      = htmlspecialchars($row['Source'], ENT_QUOTES, 'UTF-8');
+        $attrs       = 'source="' . $source . '" insuranceno="' . $insuranceno . '"';
+
+        $buttons = '';
+        if (($row['Option_Type'] ?? '') === 'PAID') {
+            $buttons .= '<label ' . $attrs . ' class="btn btn-success btn-action btnpay" data-toggle="tooltip" title="Payment"><i class="fa-solid fa-peso-sign"></i></label>';
+        }
+        $buttons .= '<label ' . $attrs . ' class="btn btn-success btn-action btnnetrem" data-toggle="tooltip" title="Gross Premium / Net Rem"><i class="fa-solid fa-money-bill-transfer"></i></label>';
+        $buttons .= '<label ' . $attrs . ' class="btn btn-success btn-action btnstatus" data-toggle="tooltip" title="Change Status"><i class="fa-solid fa-chart-bar"></i></label>';
+        $buttons .= '<label ' . $attrs . ' class="btn btn-success btn-action btncall" data-toggle="tooltip" title="View & Call"><i class="fa-solid fa-phone"></i></label>';
+        $buttons .= '<label ' . $attrs . ' class="btn btn-success btn-action btncalllog" data-toggle="tooltip" title="View Call Logs"><i class="fa-solid fa-volume-control-phone"></i></label>';
+        $buttons .= '<label ' . $attrs . ' class="btn btn-success btn-action btnedit" data-toggle="tooltip" title="View & Modify"><i class="fa fa-edit"></i></label>';
+        $buttons .= '<label ' . $attrs . ' class="btn btn-success btn-action btndelete" data-toggle="tooltip" title="Delete"><i class="fa-regular fa-trash-can"></i></label>';
+
+        $row['urutan'] = $i + 1;
+        $row['button'] = $buttons;
+        $data[] = $row;
+    }
+
+    json_out(['data' => $data]);
+
 } catch (Throwable $e) {
     error_log('[renewal_expiring_data] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
     json_out(['error' => 'Unable to load expiring policies.'], 500);

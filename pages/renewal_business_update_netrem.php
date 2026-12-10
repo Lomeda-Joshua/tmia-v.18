@@ -16,11 +16,11 @@
         $userid = $_SESSION['userid'];
 
         $netreminfo = [
-            'insuranceno'  => $_POST['insuranceno'] ?? "",
-            'insgpremium'  => $_POST['insgpremium'] ?? "",
-            'netrem'       => $_POST['netrem'] ?? "",
-            'inscommission'    => $_POST['inscommission'] ?? "",
-            'userid'       => $userid
+            'insuranceno'       => $_POST['insuranceno'] ?? "",
+            'insgpremium'       => $_POST['insgpremium'] ?? "",
+            'netrem'            => $_POST['netrem'] ?? "",
+            'inscommission'     => $_POST['inscommission'] ?? "",
+            'userid'            => $userid
         ];
 
         /* ============================================================
@@ -31,7 +31,7 @@
                 Gross_Premium  = :insgpremium,
                 Net_Rem        = :netrem,
                 Net_Rem_Date   = NOW(),
-                Commission         = :inscommission,
+                Commission     = :inscommission,
                 User_ID        = :userid
             WHERE Insurance_No = :insuranceno
         ");

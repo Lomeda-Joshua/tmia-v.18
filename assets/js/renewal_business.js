@@ -444,7 +444,7 @@ $(document).ready( function () {
     headerColor: 'linear-gradient(0deg, #505050, #bbb, #505050)',
     icon: 'fa-solid fa-money-bill-transfer',
     iconColor: '#000',
-    zindex: 9999,
+    zindex: 11000,
     width: 350,
     padding: 20,
     radius: 10,
@@ -1560,7 +1560,7 @@ function LoadTransactionData() {
       { data: "ISE_Name" },
       { data: "MP_Name" },
       { data: "Call_Attempts" },
-      { data: "button" }
+      // { data: "button" }
     ],
     columnDefs: [
       {
@@ -2429,6 +2429,7 @@ function initExpiringTable() {
               name: "Insurance_Company",
               defaultContent: "- - -"
             },
+            { data: 'button', orderable: false, searchable: false }
 
           ],
           columnDefs: [
@@ -2467,10 +2468,6 @@ function initExpiringTable() {
 
             tableExpiring.$('tr.selected').removeClass('selected');
             $(this).addClass('selected');
-            LoadInsurerInfo(insuranceno, true);
-
-            $('.policyAction').show();
-            $('#cboprevinsco').val(row.Insurance_Company || '');
 
             policy_source = row.Source;
             xcustno = row.Customer_No;
@@ -2490,6 +2487,9 @@ function initExpiringTable() {
         // 3) DOUBLE CLICK: confirm selection and close the modal
         $('#table_before_expiration_list tbody').off('dblclick', 'tr').on('dblclick', 'tr', function () {
             before_expiration_flag = 1;
+
+            $('.policyAction').show();
+            $('#cboprevinsco').val(row.Insurance_Company || '');
 
             $('#modal-show-expiring-policies').iziModal('close');
             $('#btnnbselect').trigger('click');
@@ -2553,10 +2553,6 @@ function initExpiringTable() {
                   return type === 'display' ? moment(data).format('MMM D, YYYY') : data;
                 }
               },
-
-            
-
-            
 
               // {
               //   data: "Trans_Date",
@@ -2671,12 +2667,6 @@ function initExpiringTable() {
 
               tableExpired.$('tr.selected').removeClass('selected');
               $(this).addClass('selected');
-              LoadInsurerInfo(insuranceno, true);
-
-              $('.policyAction').show();
-              $('#cboprevinsco').val(row.Insurance_Company || '');
-
-              $('#modal-show-expiring-policies').iziModal('close');
 
               renewal_flag = 1;
               expired_flag = 1;
@@ -2695,12 +2685,13 @@ function initExpiringTable() {
           $('#table_expired_list tbody').off('dblclick', 'tr').on('dblclick', 'tr', function () {
               expired_flag = 1;
 
-              // $('#btncustselect').trigger('click');
+              LoadInsurerInfo(insuranceno, true);
+
+              $('.policyAction').show();
+              $('#cboprevinsco').val(row.Insurance_Company || '');
+
               $('#modal-show-expiring-policies').iziModal('close');
               $('#btnnbselect').trigger('click');
-
-              LoadInsurerInfo(insuranceno, true);
-              // $('#policyAction').attr();
           });
     }
 
@@ -3570,10 +3561,28 @@ function updatePaymentTotals() {
   }
 }
 
+
+function getPrefix(value) {
+  if (!value) return "";
+  const match = String(value).trim().match(/^[A-Za-z]{2}/);
+  return match ? match[0].toUpperCase() : "";
+}
+
 function LoadNetRemData() {
+  
+  let prefix = getPrefix(insuranceno);
+
+  if (prefix === "NB") {
+    targetUrl = "fetch_transactions_nb.php";
+  } else if (prefix === "RB") {
+    targetUrl = "fetch_transactions_rb.php";
+  } else {
+    console.warn("Unexpected insurance number prefix:", insuranceno);
+  }
+  
   $.ajax({
     type:"POST",
-    url:"fetch_transactions_rb.php",
+    url: targetUrl,
     data:{insuranceno:insuranceno},
     success: function(data){
       var data = jQuery.parseJSON(data);
@@ -3585,10 +3594,13 @@ function LoadNetRemData() {
     }
   });
 
+
   if ($('#modal-modify-netrem').is(':visible') == false) {
     $('#modal-modify-netrem').iziModal('open');
   }
+
   $(".box-body").validator('reset');
+
 }
 
 function LoadStatusData() {
@@ -4719,8 +4731,8 @@ $(document).on("click", "#btnupdatenetrem", function () {
     processData: false,
     contentType: false,
     success: function (response) {
-      $("#modalsaving").iziModal('close');
 
+      $("#modalsaving").iziModal('close');
       let result = jQuery.parseJSON(response);
 
       if (result.result == 1) {
@@ -6237,6 +6249,7 @@ $(document).on( "click", ".btnpay", function () {
 
 $(document).on( "click", ".btnnetrem", function () {
   insuranceno = $(this).attr('insuranceno');
+
   FormClearNetRem();
   LoadNetRemData();
   FormDisableNetRem(true);
