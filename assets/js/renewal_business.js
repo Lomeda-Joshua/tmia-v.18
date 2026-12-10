@@ -328,7 +328,7 @@ $(document).ready( function () {
     headerColor: 'linear-gradient(0deg, #505050, #bbb, #505050)',
     icon: 'fa-solid fa-peso-sign',
     iconColor: '#000',
-    zindex: 9999,
+    zindex: 11000,
     width: 1400,
     padding: 20,
     radius: 10,
@@ -386,7 +386,7 @@ $(document).ready( function () {
     headerColor: 'linear-gradient(0deg, #505050, #bbb, #505050)',
     icon: 'fa-solid fa-chart-bar',
     iconColor: '#000',
-    zindex: 9999,
+    zindex: 11000,
     width: 500,
     padding: 20,
     radius: 10,
@@ -502,7 +502,7 @@ $(document).ready( function () {
     headerColor: 'linear-gradient(0deg, #505050, #bbb, #505050)',
     icon: 'fa fa-list-alt',
     iconColor: '#000',
-    zindex: 9999, 
+    zindex: 11000, 
     // width: 900,
     padding: 20,
     radius: 10,
@@ -563,7 +563,7 @@ $(document).ready( function () {
     headerColor: 'linear-gradient(0deg, #505050, #bbb, #505050)',
     icon: 'fa fa-list-alt',
     iconColor: '#000',
-    zindex: 9999, 
+    zindex: 11000, 
     width: 1400,
     padding: 20,
     radius: 10,
@@ -2480,13 +2480,13 @@ function initExpiringTable() {
             renewal_flag = 1;
             before_expiration_flag = 1;
 
-            console.log('second count',insuranceno);
-            
         });
 
         // 3) DOUBLE CLICK: confirm selection and close the modal
         $('#table_before_expiration_list tbody').off('dblclick', 'tr').on('dblclick', 'tr', function () {
             before_expiration_flag = 1;
+
+            LoadInsurerInfo(insuranceno, true);
 
             $('.policyAction').show();
             $('#cboprevinsco').val(row.Insurance_Company || '');
@@ -2494,7 +2494,6 @@ function initExpiringTable() {
             $('#modal-show-expiring-policies').iziModal('close');
             $('#btnnbselect').trigger('click');
 
-            LoadInsurerInfo(insuranceno, true);
             // $('#btncustselect').trigger('click');
         });
 
@@ -3609,6 +3608,9 @@ function LoadStatusData() {
     url:"fetch_transactions_rb.php",
     data:{insuranceno:insuranceno},
     success: function(data){
+
+      console.log("check load status data");
+
       var data = jQuery.parseJSON(data);
       $.each(data, function(i, value) {
 
@@ -3816,7 +3818,6 @@ $('#table_trans tbody').on('click', '.btncall', function () {
   const rowData = row.data();
 
   if (!rowData) {
-    console.error('Row data not found');
     return;
   }
 
@@ -4214,7 +4215,6 @@ $(document).on("click", "#btnupdatepay", function() {
       });
     },
     error: function(xhr, status, error) {
-      console.error(error);
       swal({
         title: "Error",
         text: "Failed to save payments.",
@@ -4701,6 +4701,7 @@ $(document).on("click", "#btnupdatenetrem", function () {
   // ======================================================
   const NetRem = {
     insuranceno,
+    policy_source,
     insgpremium: getNum("#txtinsgpremium"),
     netrem: getNum("#txtnetrem"),
     inscommission: getNum("#txtinscommission")
@@ -5761,10 +5762,6 @@ $(document).on( "click", "#btnadd", function () {
 // Listen for changes on the radio action group
 $(document).on("change", "input[name='rdpolicyaction']", function () {
   let actionVal = $("input[name='rdpolicyaction']:checked").val();
-
-  console.log(actionVal);
-  console.log(insuranceno);
-
   if (actionVal === "RETAIN") {
     // window.showLoading("loading data...");
     LoadInsurerInfo(insuranceno, true);
@@ -6249,7 +6246,6 @@ $(document).on( "click", ".btnpay", function () {
 
 $(document).on( "click", ".btnnetrem", function () {
   insuranceno = $(this).attr('insuranceno');
-
   FormClearNetRem();
   LoadNetRemData();
   FormDisableNetRem(true);

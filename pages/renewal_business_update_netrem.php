@@ -23,11 +23,25 @@
             'userid'            => $userid
         ];
 
+
+        // Set policy source table (whitelist; never trust raw POST for identifiers)
+        $sourceMap = [
+            'RB' => 'transactions_rb',
+            'NB' => 'transactions_nb',
+        ];
+
+        $source = $_POST['policy_source'] ?? '';
+        if (!isset($sourceMap[$source])) {
+            throw new Exception('Invalid policy source.');
+        }
+
+        $policySource = $sourceMap[$source];
+        
         /* ============================================================
         UPDATE EXISTING TRANSACTION STATUS
         ============================================================ */
         $updatenetrem = $conn->prepare("
-            UPDATE transactions_rb SET
+            UPDATE {$policySource} SET
                 Gross_Premium  = :insgpremium,
                 Net_Rem        = :netrem,
                 Net_Rem_Date   = NOW(),

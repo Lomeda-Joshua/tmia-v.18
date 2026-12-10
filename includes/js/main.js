@@ -119,7 +119,6 @@ function loadNotifications() {
     method: 'GET',
     dataType: 'json',
     success: function(data) {
-      console.error('check');
       const menu = $('#notification-menu');
       menu.empty();
 
