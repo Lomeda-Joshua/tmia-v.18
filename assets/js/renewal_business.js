@@ -3648,7 +3648,7 @@ function LoadStatusData() {
 
 function LoadCallData() {
 
-  let prefix = getPrefix(insuranceno);
+  let prefix = getPrefix(insuranceno);  
 
   if (prefix === "NB") {
     targetUrl = "fetch_transaction_nb_call.php";
@@ -3664,6 +3664,9 @@ function LoadCallData() {
     data:{insuranceno:insuranceno},
     success: function(data){
       var data = jQuery.parseJSON(data);
+
+      console.log("data check on call", data);
+
       $.each(data, function(i, value) {
         $("#txtinsuranceno").val(value.Insurance_No);
         if(value.Communication_ID !== null){
@@ -6297,7 +6300,6 @@ $(document).on( "click", ".btnstatus", function () {
 $(document).on( "click", ".btncall", function () {
   insuranceno = $(this).attr('insuranceno');
   FormClearCall();
-  LoadCustomerData;
   LoadCallData();
   FormDisableCall(true);
 });

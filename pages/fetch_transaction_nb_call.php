@@ -1,4 +1,4 @@
-<?php
+  <?php
   session_start();
 	// If the user is not logged in redirect to the error 401 page...
 	if (!isset($_SESSION['signin'])) {
@@ -10,7 +10,8 @@
   $db_handle = new DBController();
   $conn = $db_handle->openConnection();
 
-  $data = "";
+  $data = [];
+
   if (isset($_POST['insuranceno'])) {
     $insuranceno = $_POST['insuranceno']; 
     $query = "SELECT cl.Insurance_No, cl.Communication_ID, cm.Communication_Type, cl.Call_SID, cs.Call_Status, cl.Reason_ID, cr.Reason_Desc, cl.Promised_Pay_Date, cl.Call_Remarks 
