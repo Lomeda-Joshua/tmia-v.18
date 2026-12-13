@@ -22,11 +22,24 @@
             'userid'       => $userid
         ];
 
+        // Set policy source table (whitelist; never trust raw POST for identifiers)
+        $sourceMap = [
+            'RB' => 'transactions_rb',
+            'NB' => 'transactions_nb',
+        ];
+
+        $source = $_POST['policy_source'] ?? '';
+        if (!isset($sourceMap[$source])) {
+            throw new Exception('Invalid policy source.');
+        }
+
+        $policySource = $sourceMap[$source];
+
         /* ============================================================
         UPDATE EXISTING TRANSACTION STATUS
         ============================================================ */
         $updateStatus = $conn->prepare("
-            UPDATE transactions_rb SET
+            UPDATE {$policySource} SET
                 Trans_Status = :transstatus,
                 Trans_Status_Remarks = :transsremarks,
                 Trans_Status_Date = NOW(),
@@ -36,16 +49,25 @@
 
         $updateStatus->execute($statusinfo);
 
+        // SET approval status url link
+        $sourceApprovalMap = [
+            'RB' => 'approval_rb_status',
+            'NB' => 'approval_nb_status',
+        ];
+
+        $approvalStatusUrl = $sourceApprovalMap[$source];
+
         /* ============================================================
         INSERT INTO APPROVAL STATUS LOG
         ============================================================ */
         $insertStatus = $conn->prepare("
-            INSERT INTO approval_rb_status (
+            INSERT INTO $approvalStatusUrl (
                 Insurance_No, User_ID, Trans_Status, Trans_Status_Remarks, Trans_Status_Date
             ) VALUES (
                 :Insurance_No, :User_ID, :Trans_Status, :Trans_Status_Remarks, NOW()
             )
         ");
+
 
         $insertStatus->execute([
             'Insurance_No'        => $statusinfo['insuranceno'],

@@ -1509,18 +1509,46 @@ function LoadCustomerData() {
       { data: "Contact_No" },
       { data: "Email_Address" },
       { data: "Address" },
-      { data: "Upload_Cust_No" },
-      { data: "VIN" },
-      { data: "CS_No" },
-      { data: "Plate_No" },
-      { data: "Variant" },
-      // {
-      //   data: "Active_Status",
-      //   render: function (data) {
-      //     return data == "1" ? "ACTIVE" : "INACTIVE";
-      //   }
-      // },
-      // { data: "Inactive_Date" }
+      { data: "Upload_Cust_No",
+        render: function (data, type) {
+          if (data === null || data === undefined || data === "") {
+            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
+          }
+          return data;
+        }
+      },
+      { data: "VIN",
+        render: function (data, type) {
+          if (data === null || data === undefined || data === "") {
+            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
+          }
+          return data;
+        }
+      },
+      { data: "CS_No",
+        render: function (data, type) {
+          if (data === null || data === undefined || data === "") {
+            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
+          }
+          return data;
+        }
+      },
+      { data: "Plate_No",
+        render: function (data, type) {
+          if (data === null || data === undefined || data === "") {
+            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
+          }
+          return data;
+        }
+      },
+      { data: "Variant",
+        render: function (data, type) {
+          if (data === null || data === undefined || data === "") {
+            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
+          }
+          return data;
+        }
+      }
     ],
     columnDefs: [
       {
@@ -4333,7 +4361,17 @@ $(document).on("changeDate", "#dpstartdate", function () {
 
     $("#dppexpiredate").datepicker("setDate", expireDate);
   }
-   
+});
+
+$(document).on("blur", "#dpstartdate", function () {
+  const startdate = parseSafeDate($(this).val());
+
+  if (startdate) {
+    const expireDate = new Date(startdate);
+    expireDate.setFullYear(expireDate.getFullYear() + 1);
+
+    $("#dppexpiredate").datepicker("setDate", expireDate);
+  }
 });
 
 /////////// CHECKED BOX EVENT //////////////

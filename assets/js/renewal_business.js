@@ -3603,14 +3603,21 @@ function LoadNetRemData() {
 }
 
 function LoadStatusData() {
+
+  let prefix = getPrefix(insuranceno);
+  if (prefix === "NB") {
+    targetUrl = "fetch_transactions_nb.php";
+  } else if (prefix === "RB") {
+    targetUrl = "fetch_transactions_rb.php";
+  } else {
+    console.warn("Unexpected insurance number prefix:", insuranceno);
+  }
+
   $.ajax({
     type:"POST",
-    url:"fetch_transactions_rb.php",
+    url:targetUrl,
     data:{insuranceno:insuranceno},
     success: function(data){
-
-      console.log("check load status data");
-
       var data = jQuery.parseJSON(data);
       $.each(data, function(i, value) {
 
@@ -3625,6 +3632,8 @@ function LoadStatusData() {
           }
         }
 
+        console.log(value.Trans_Status);
+
         setSelectOption("#cbotransstatus", value.Trans_Status, value.Trans_Status); 
         $("#txttranssremarks").val(value.Trans_Status_Remarks);
       });
@@ -3638,9 +3647,20 @@ function LoadStatusData() {
 }
 
 function LoadCallData() {
+
+  let prefix = getPrefix(insuranceno);
+
+  if (prefix === "NB") {
+    targetUrl = "fetch_transaction_nb_call.php";
+  } else if (prefix === "RB") {
+    targetUrl = "fetch_transaction_rb_call.php";
+  } else {
+    console.warn("Unexpected insurance number prefix:", insuranceno);
+  }
+
   $.ajax({
     type:"POST",
-    url:"fetch_transaction_rb_call.php",
+    url:targetUrl,
     data:{insuranceno:insuranceno},
     success: function(data){
       var data = jQuery.parseJSON(data);
@@ -4574,6 +4594,7 @@ $(document).on("click", "#btnupdatestatus", function () {
   // CHANGE TRANSACTION STATUS
   // ======================================================
   const TransStatus = {
+    policy_source,
     insuranceno,
     transstatus: getVal("#cbotransstatus"),
     transsremarks: getUpper("#txttranssremarks")
@@ -6276,6 +6297,7 @@ $(document).on( "click", ".btnstatus", function () {
 $(document).on( "click", ".btncall", function () {
   insuranceno = $(this).attr('insuranceno');
   FormClearCall();
+  LoadCustomerData;
   LoadCallData();
   FormDisableCall(true);
 });

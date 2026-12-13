@@ -1407,7 +1407,7 @@
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Color:</th>
                                 <td>
                                   <input type="text" id="txtcolor" class="form-control input-sm txtcolor"
-                                    style="width: 100%;" data-error="Color is required." disabled>
+                                    style="width: 100%;" placeholder="vehicle color" data-error="Color is required." disabled>
                                   <div class="help-block with-errors"></div>
                                 </td>
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Engine Type:
@@ -1579,7 +1579,8 @@
                             <th>Address</th>
                             <th>Upload Cust. No</th>
                             <th>VIN</th>
-                            <th>Variant</th>
+                            <th>Plate No</th>
+                            <th>CS No</th>
                             <th>Variant</th>
                           </tr>
                         </thead>
