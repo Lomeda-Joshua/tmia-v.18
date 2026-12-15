@@ -37,9 +37,10 @@
 
     // result key => column name
     $columns = [
-        'START'      => 'Start_Date',
-        'ISSUE'      => 'Issue_Date',
-        'EXPIRATION' => 'Policy_Expiration'
+        // 'START'      => 'Start_Date',
+        // 'ISSUE'      => 'Issue_Date',
+        // 'EXPIRATION' => 'Policy_Expiration',
+        'TRANS_DATE' => 'Trans_Date'
     ];
 
     $selects = [];
@@ -74,8 +75,10 @@
     $datax = [];
     for ($i = 1; $i <= $periods; $i++) {
         $label = $filterby === 'WEEK' ? "Week $i" : date('M', mktime(0, 0, 0, $i, 1));
-        $datax[$i] = ['DAILY' => $label, 'START' => 0, 'ISSUE' => 0, 'EXPIRATION' => 0];
+        // $datax[$i] = ['DAILY' => $label, 'START' => 0, 'ISSUE' => 0, 'EXPIRATION' => 0];
+        $datax[$i] = ['DAILY' => $label, 'TRANS_DATE' => 0];
     }
+    // }
 
     foreach ($results as $row) {
         $datax[(int)$row['period']][$row['date_type']] = (int)$row['total'];

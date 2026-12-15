@@ -2653,9 +2653,10 @@ function showChart2() {
             data: {
                 labels: rows.map(item => item.DAILY),
                 datasets: [
-                    makeLine("START DATE", "START", "rgb(0,115,183)", rows),
-                    makeLine("ISSUE DATE", "ISSUE", "rgb(15,135,0)", rows),
-                    makeLine("EXPIRATION", "EXPIRATION", "rgb(255,0,0)", rows)
+                    // makeLine("START DATE", "START", "rgb(0,115,183)", rows),
+                    // makeLine("ISSUE DATE", "ISSUE", "rgb(15,135,0)", rows),
+                    // makeLine("EXPIRATION", "EXPIRATION", "rgb(255,0,0)", rows),
+                    makeLine("TRANSACTION DATE", "TRANS_DATE", "rgb(0,115,183)", rows)
                 ]
             },
             options: {
@@ -2704,10 +2705,26 @@ function LoadReportChartData() {
         }
     },
         columns: names.map(name => ({
-            data: name,
-            defaultContent: "",
-            render: $.fn.dataTable.render.text()
-        }))
+        data: name,
+        defaultContent: "",
+        render: name === "Trans_Date"
+            ? function (data, type) {
+                if (!data || data === "0000-00-00") return "";
+                if (type !== "display" && type !== "filter") return data;
+
+                const [year, month, day] = String(data).substring(0, 10).split("-").map(Number);
+                const date = new Date(year, month - 1, day);
+
+                if (Number.isNaN(date.getTime())) return data;
+
+                return date.toLocaleDateString("en-US", {
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                });
+            }
+            : $.fn.dataTable.render.text()
+      }))
     });
 }
 
