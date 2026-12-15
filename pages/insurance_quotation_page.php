@@ -449,7 +449,7 @@ $html = '
                     <td>420.00</td>
                 </tr>
                 <tr>
-                    <td>Auto Personal/td>
+                    <td>Auto Personal</td>
                     <td>As per policy</td>
                     <td>1,245.00</td>
                 </tr>
@@ -481,11 +481,11 @@ $html = '
             </tr>
             <tr class="grand-total-row">
                 <td>Total Premium (inclusive of taxes)</td>
-                <td></td>
+                <td>14,500</td>
             </tr>
         </table>
 
-        <div class="meta-text" style="font-size:14px;">Prepared by <span>' . $data['ISE_Name'] . '</span></div>
+        <div class="meta-text" style="font-size:14px;">Prepared by <span>' . $data['ISE_Name'] . '</span></div><br>
 
         <!-- Footer Options & Reminders -->
         <table class="footer-grid">

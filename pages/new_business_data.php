@@ -157,6 +157,7 @@
 			}
 			$buttons .= '<a href="insurance_quotation_page.php?insuranceno=' . urlencode($insuranceno) . '" class="btn btn-success btn-action btnprint" data-toggle="tooltip" title="Print PDF" target="_blank"><i class="fa-solid fa-print"></i></a>';
 			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnnetrem" data-toggle="tooltip" title="Gross Premium / Net Rem"><i class="fa-solid fa-money-bill-transfer"></i></label>';
+			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnCoverage" data-toggle="tooltip" title="Insurance coverage"><i class="fa-regular fa-list"></i></label>';
 			// $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnsoa" data-toggle="tooltip" title="View SOA"><i class="fa-solid fa-file-invoice"></i></label>';
 			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnstatus" data-toggle="tooltip" title="Change Status"><i class="fa-solid fa-chart-bar"></i></label>';
 			// $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncall" data-toggle="tooltip" title="View & Call"><i class="fa-solid fa-phone"></i></label>';

@@ -86,6 +86,7 @@ try {
     $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     json_out(['data' => $rows]);
+
 } catch (Throwable $e) {
     error_log('[renewal_expiring_data] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
     json_out(['error' => 'Unable to load data.'], 500);

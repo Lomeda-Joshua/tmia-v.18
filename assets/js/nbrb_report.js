@@ -39,6 +39,33 @@ var table;
       $(this).trigger("change");
     });
 
+    $("#cbobustype").on("change", function () {
+        var businesstypeVal = $(this).val() || "";
+        var bustypeText = $(this).find("option:selected").text();
+
+        // put your action here, for example reload the table
+        $.ajax({
+          type: "POST",
+          url: "fetch_transaction_status.php",
+          data: { businesstype: businesstypeVal },
+          success: function (data) {
+            const $status = $("#cbotranstatus").html(data);
+
+            if (businesstypeVal === "ALL") {
+              $status.prepend(new Option("ALL", "ALL", true, true));
+            }
+
+            $status.trigger("change.select2");
+          },
+          error: function (xhr, status, error) {
+            console.error("Could not load transaction statuses:", error);
+          }
+        });
+
+
+    });
+
+
     //======= Transaction Status =====//
     $.ajax({
       type:"POST",
@@ -56,6 +83,7 @@ var table;
     }).on('select2:close', function() {
       $(this).trigger("change.select2");
     });
+
 
     //======= Month Name =====//
     $.ajax({

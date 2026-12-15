@@ -31,5 +31,6 @@
         echo '<option value="' . htmlspecialchars($status["Trans_Status"]) . '">' . htmlspecialchars($status["Trans_Status"]) . '</option>';
       }
     }
+    
   }
 ?>

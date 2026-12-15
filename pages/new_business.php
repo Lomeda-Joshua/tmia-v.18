@@ -2231,6 +2231,62 @@
      <!-- END MODAL REPORT LOGS -->
 
 
+    <!-- MODAL REPORT LOGS -->
+    <div id="modal-insurance-coverage" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
+      <div class="box">
+        <!-- <div class="box-header with-border">
+          <h3 class="box-title">Call Logs History</h3>
+        </div> -->
+        
+        <div class="box-body">
+          <div class="col-md-12">
+              <h4 id="charttitle2"></h4>
+
+              <select id="cbofiltersc2" class="form-control" style="width: 150px;">
+                  <option value="WEEK">PER WEEK</option>
+                  <option value="MONTH">PER MONTH</option>
+              </select>
+
+              <!-- the wrapper's height controls the chart's height -->
+              <div style="position: relative; height: 350px;">
+                  <canvas id="Chart2"></canvas>
+              </div>
+
+              <div style="position: relative; height: 350px;">
+                  <br>
+                    <select id="cboweek" class="form-control" style="width: 150px;">
+                        <option value="">ALL WEEKS</option>
+                        <option value="1">WEEK 1</option>
+                        <option value="2">WEEK 2</option>
+                        <option value="3">WEEK 3</option>
+                        <option value="4">WEEK 4</option>
+                    </select>
+                  <br>
+                  
+                  <table id="table_report_chart" class="table table-striped table-bordered table-hover">
+                      <thead>
+                        <tr class="tableheader">
+                            <th>Insurance No</th>
+                            <th>Trans Date</th>
+                            <th>Status</th>
+                            <th>Customer No</th>
+                            <th>VIN</th>
+                            <th>Insurance Company</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      </tbody>
+                  </table>
+              </div>
+                
+          </div>
+        </div>
+
+      </div>
+    </div>
+     <!-- END MODAL REPORT LOGS -->
+
+
   </section>
 </div>
 <!-- /.content-wrapper -->

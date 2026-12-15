@@ -64,19 +64,27 @@
                 COALESCE(a.Call_Attempts, 0) AS Call_Attempts
             FROM transactions_rb t
             {$joins}
-            LEFT JOIN vw_call_attempts_rb a ON t.Insurance_No = a.Insurance_No
+            LEFT JOIN (
+                SELECT Insurance_No, COUNT(*) AS Call_Attempts
+                FROM vw_call_logs_rb
+                GROUP BY Insurance_No
+            ) a ON t.Insurance_No = a.Insurance_No
             WHERE COALESCE(t.Trans_Status, '') NOT IN ('RENEWED', 'COMPLETED')
 
             UNION ALL
 
             SELECT 'NB' AS Source, {$columns},
-                0 AS Call_Attempts
+                COALESCE(a.Call_Attempts, 0) AS Call_Attempts
             FROM transactions_nb t
             {$joins}
+            LEFT JOIN (
+                SELECT Insurance_No, COUNT(*) AS Call_Attempts
+                FROM vw_call_logs_nb
+                GROUP BY Insurance_No
+            ) a ON t.Insurance_No = a.Insurance_No
             WHERE COALESCE(t.Trans_Status, '') NOT IN ('RENEWED', 'COMPLETED')
         ) t
     ";
-
     $conditions = [];
 
     // Build dynamic WHERE conditions
@@ -142,14 +150,8 @@
         // --------------------------------------------
         $statusColors = [
             'PENDING'             => 'label label-default',     // gray
-            // 'IN PROCESS'          => 'label label-primary',     // blue
             'RENEWED'             => 'label label-primary',     // green
-            // 'COMPLETED'           => 'label label-success',     // green
-            // 'PAYMENT PROCESSING'  => 'label label-warning',     // yellow
-            // 'PAYMENT CONFIRMED'   => 'label label-success',     // green
             'CANCELLED'           => 'label label-danger',      // red
-            // 'PARTIALLY PAID'      => 'label bg-purple',         // purple
-            // 'FAILED TO ASSIGN'    => 'label bg-navy'            // navy
         ];
 
         foreach ($data as $i => $row) {
@@ -172,8 +174,7 @@
             if ($row['Option_Type'] == 'PAID') {
                 $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnpay" data-toggle="tooltip" title="Payment"><i class="fa-solid fa-peso-sign"></i></label>';
             }
-            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnnetrem" data-toggle="tooltip" title="Gross Premium / Net Rem"><i class="fa-solid fa-money-bill-transfer"></i></label>';
-            // $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnsoa" data-toggle="tooltip" title="View SOA"><i class="fa-solid fa-file-invoice"></i></label>';
+            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnnetrem" data-toggle="tooltip" title="Gross Premium / Net Rem"><i class="fa-solid fa-money-bill-transfer"></i></label>';        
             $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnstatus" data-toggle="tooltip" title="Change Status"><i class="fa-solid fa-chart-bar"></i></label>';
             $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncall" data-toggle="tooltip" title="View & Call"><i class="fa-solid fa-phone"></i></label>';
             $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncalllog" data-toggle="tooltip" title="View Call Logs"><i class="fa-solid fa-volume-control-phone"></i></label>';

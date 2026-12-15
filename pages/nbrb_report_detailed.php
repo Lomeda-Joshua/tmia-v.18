@@ -19,23 +19,24 @@
 
   /* ---------------------- COLUMNS ---------------------- */
   $columns = "
-  Insurance_No,
-  Trans_Date,
-  Trans_Status,
-  Customer_No,
-  Full_Name,
-  Contact_No,
-  VIN,
-  CS_No,
-  Plate_No,
-  Model,
-  Variant,
-  Insurance_Company,
-  ISE_Name,
-  User_Full_Name
-  ";
+            Insurance_No,
+            Trans_Date,
+            Trans_Status,
+            Customer_No,
+            Full_Name,
+            Contact_No,
+            VIN,
+            CS_No,
+            Plate_No,
+            Model,
+            Variant,
+            Insurance_Company,
+            ISE_Name,
+            User_Full_Name
+            ";
 
   /* ---------------------- DATE HANDLING ---------------------- */
+
   $params = [];
   $dateFilter = '';
   if(!empty($datefrom) && !empty($dateto)){
@@ -62,7 +63,7 @@
               $params[':transtatus'] = $transtatus;
           }
           if(!empty($datefrom) && !empty($dateto)){
-              $filters[] = "Trans_Date >= :datefrom AND Trans_Date < :dateto";
+              $filters[] = "Issue_Date >= :datefrom AND Trans_Date < :dateto";
               $params[':datefrom'] = $datefrom;
               $params[':dateto']   = $dateto;
           }
@@ -77,7 +78,7 @@
               $params[':transtatus'] = $transtatus;
           }
           if(!empty($datefrom) && !empty($dateto)){
-              $filters[] = "Trans_Date >= :datefrom AND Trans_Date < :dateto";
+              $filters[] = "Issue_Date >= :datefrom AND Trans_Date < :dateto";
               $params[':datefrom'] = $datefrom;
               $params[':dateto']   = $dateto;
           }
@@ -98,8 +99,8 @@
           }
 
           if(!empty($datefrom) && !empty($dateto)){
-              $filters_nb[] = "Trans_Date >= :datefrom_nb AND Trans_Date < :dateto_nb";
-              $filters_rb[] = "Trans_Date >= :datefrom_rb AND Trans_Date < :dateto_rb";
+              $filters_nb[] = "Issue_Date >= :datefrom_nb AND Issue_Date < :dateto_nb";
+              $filters_rb[] = "Issue_Date >= :datefrom_rb AND Issue_Date < :dateto_rb";
               $params[':datefrom_nb'] = $datefrom;
               $params[':dateto_nb']   = $dateto;
               $params[':datefrom_rb'] = $datefrom;
@@ -121,7 +122,7 @@
               $params[':transtatus'] = $transtatus;
           }
           if(!empty($datefrom) && !empty($dateto)){
-              $filters[] = "Trans_Date >= :datefrom AND Trans_Date < :dateto";
+              $filters[] = "Issue_Date >= :datefrom AND Issue_Date < :dateto";
               $params[':datefrom'] = $datefrom;
               $params[':dateto']   = $dateto;
           }

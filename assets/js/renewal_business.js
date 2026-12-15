@@ -1628,7 +1628,14 @@ function LoadCustomerData() {
       { data: "Contact_No" },
       { data: "Email_Address" },
       { data: "Address" },
-      { data: "Upload_Cust_No" },
+      { data: "Upload_Cust_No",
+        defaultContent: "No data",
+        render: function (data) {
+          return data == null || String(data).trim() === ""
+            ? "<span style='color:red'>No data</span>"
+            : data;
+        },
+      },
       { data: "VIN" },
       { data: "CS_No" },
       { data: "Plate_No" },
@@ -1800,9 +1807,7 @@ window.loadExpiredCount = function () {
     method: "GET",
     dataType: "json"
   }).done(function (response) {
-      console.log('load expire count',response);
       const count = Number(response?.Expired_Counts);
-
       if (!Number.isSafeInteger(count) || count < 0) {
           console.error("Invalid expiration-count response:", response);
           $count.text("—");
@@ -2072,9 +2077,6 @@ function LoadInsurerInfo(insuranceno) {
     url:"fetch_transactions_nb.php",
     data:{insuranceno:insuranceno},
     success: function(data){
-
-      console.log('load insurer info',data);
-
       var data = jQuery.parseJSON(data);
 
       $.each(data, function(i, value) {
@@ -3024,6 +3026,7 @@ function LoadCustomerInfo() {
           }
         }
 
+
         $("#txtcustno").val(value.Customer_No);
         xcustnoupload = value.Upload_Cust_No;
         $("#txtcustnoupload, .txtcustnoupload").val(value.Upload_Cust_No);
@@ -3632,8 +3635,6 @@ function LoadStatusData() {
           }
         }
 
-        console.log(value.Trans_Status);
-
         setSelectOption("#cbotransstatus", value.Trans_Status, value.Trans_Status); 
         $("#txttranssremarks").val(value.Trans_Status_Remarks);
       });
@@ -3664,8 +3665,6 @@ function LoadCallData() {
     data:{insuranceno:insuranceno},
     success: function(data){
       var data = jQuery.parseJSON(data);
-
-      console.log("data check on call", data);
 
       $.each(data, function(i, value) {
         $("#txtinsuranceno").val(value.Insurance_No);
@@ -3702,6 +3701,25 @@ function LoadCallData() {
   $(".box-body").validator('reset');
 }
 
+function LoadCustomerInfoDisplay() {
+  $.ajax({
+    type:"POST",
+    url:"fetch_customer_info.php",
+    data:{custno:xcustno},
+    success: function(data){
+      var data = jQuery.parseJSON(data);
+
+        $("#txtinsuranceno").val(insuranceno);
+      $.each(data, function(i, value) {
+        xcustno = value.Customer_No;
+        $("#txtsfcustname").val(value.Full_Name);
+        $("#txtsfcontactno").val(value.Contact_No);
+        $("#txtsfvin").val(value.Contact_No);
+      });
+    }
+  });
+}
+
 function LoadCallLogsData() {
   // If DataTable exists, destroy it and reinitialize
   if ($.fn.dataTable.isDataTable('#table_logs')) {
@@ -3730,7 +3748,7 @@ function LoadCallLogsData() {
     "autoWidth": false,
     "pageLength": 10,
     "ajax": {
-      "url": "fetch_call_logs_rb.php",
+      "url": "fetch_call_logs_all.php",
       "type": "POST",
       "data": {insuranceno:insuranceno}
     },
@@ -6299,8 +6317,10 @@ $(document).on( "click", ".btnstatus", function () {
 
 $(document).on( "click", ".btncall", function () {
   insuranceno = $(this).attr('insuranceno');
+
   FormClearCall();
-  LoadCallData();
+  LoadCustomerInfoDisplay(xcustno);
+  LoadCallData(insuranceno);
   FormDisableCall(true);
 });
 
@@ -6311,9 +6331,19 @@ $(document).on( "click", ".btncalllog", function () {
 
 $(document).on( "click", ".btnedit", function () {
   insuranceno = $(this).attr('insuranceno');
+  
+  if (policy_source === "NB") {
+    targetUrl = "new_business_modify.php";
+  } else if (policy_source === "RB") {
+    targetUrl = "renewal_business_modify.php";
+  } else {
+    console.warn("Unexpected insurance number prefix:", insuranceno);
+  }
+  
   $.post("send_variable.php", { insuranceno:insuranceno }).done(function(data) {
-    window.open('renewal_business_modify.php', '_self');
+    window.open(targetUrl, '_self');
   });
+
 });
 
 $(document).on( "click", ".btndelete", function () {
@@ -6473,9 +6503,17 @@ $(document).on("click", "#btnupdatecall", function () {
   formdata.append('promisedpaydate', promisedpaydate);
   formdata.append('callremarks', callremarks);
 
+  if (policy_source === "NB") {
+    targetUrl = "new_business_call_status_save.php";
+  } else if (policy_source === "RB") {
+    targetUrl = "renewal_business_call_status_save.php";
+  } else {
+    console.warn("Unexpected insurance number prefix:", insuranceno);
+  }
+
   // AJAX request
   $.ajax({
-    url: "renewal_business_call_status_save.php",
+    url: targetUrl,
     method: "POST",
     data: formdata,
     processData: false,
@@ -6525,6 +6563,11 @@ $(document).on("click", "#btnupdatecall", function () {
           error: function (xhr, status, errorThrown) {
             $("#modalsaving").modal("hide");
 
+            var res = xhr.responseJSON || {};
+            console.log('http code:', xhr.status);
+            console.log('server error:', res.error || xhr.responseText);
+
+
             // Message from the backend, if it sent JSON like {"message": "..."}
             let msg = "An unexpected error occurred.";
 
@@ -6542,13 +6585,13 @@ $(document).on("click", "#btnupdatecall", function () {
 
             console.log(xhr.status, xhr.responseText);   // full details for debugging
 
-            swal({
-              title: "Error",
-              text: msg,
-              type: "error",
-              confirmButtonColor: "#dd4b39",
-              confirmButtonText: "OK"
-            });
+              swal({
+                title: "Error",
+                text: res.message || "Failed to save the record. Please try again.",
+                type: "error",
+                confirmButtonColor: "#dd4b39",
+                confirmButtonText: "OK"
+              });
           }
 
   });

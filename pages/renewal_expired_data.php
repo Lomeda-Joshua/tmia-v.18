@@ -104,8 +104,8 @@ try {
         $row['button'] = $buttons;
         $data[] = $row;
     }
-
     json_out(['data' => $data]);
+
 } catch (Throwable $e) {
     error_log('[renewal_expired_data] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
     json_out(['error' => 'Unable to load expired policies.'], 500);

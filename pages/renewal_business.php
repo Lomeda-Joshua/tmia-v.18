@@ -1341,7 +1341,7 @@
                                 <div class="help-block with-errors"></div>
                               </div>
                             </div>
-                              <div class="col-md-4" mortgageeac>
+                              <div class="col-md-4" mortgagee>
                                 <label>Mortgagee Action</label>
                                 <div class="radio-group">
                                   <label class="custom-radio">

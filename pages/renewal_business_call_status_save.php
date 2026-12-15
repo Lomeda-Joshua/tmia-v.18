@@ -24,9 +24,6 @@
         LIMIT 1
     ");
 
-
-
-
     $insertCall = $conn->prepare(
         "INSERT INTO transactions_rb_call_logs
         (Insurance_No, Communication_ID, Call_SID, Reason_ID, Promised_Pay_Date, Call_Remarks, Call_Log_Date, User_ID)
@@ -102,9 +99,6 @@
             }
 
         } else {
-            // First record
-            var_dump($call);
-            exit;
             $insertCall->execute($call);
         }
 
@@ -132,15 +126,23 @@
                 $conn->rollBack();
             }
 
+            $log = date('Y-m-d H:i:s')
+                . ' | Save failed: ' . $e->getMessage()
+                . ' | ' . $e->getFile() . ' line ' . $e->getLine()
+                . ' | POST: ' . json_encode($_POST)
+                . PHP_EOL;
+
+                error_log($log, 3, __DIR__ . '/call_save_errors.log');
+
             // Log the real error on the server (never send it to the browser)
-            error_log('Save failed: ' . $e->getMessage());
+            // error_log('Save failed: ' . $e->getMessage());
 
             // Send a 500 status so the AJAX error callback runs
             http_response_code(500);
             echo json_encode([
                 'result'  => 0,
                 'message' => 'Something went wrong. Please try again.',
-                'error'   => 'Something went wrong. Please try again.'   // kept so existing code that reads "error" still works
+                 'error'   => $e->getMessage() . ' (line ' . $e->getLine() . ')'
             ]);
             exit;
     }

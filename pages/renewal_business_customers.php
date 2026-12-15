@@ -36,11 +36,17 @@
 	}
 
 	// Prepare SQL query
-	$query = "SELECT c.*, v.VIN, v.CS_No, v.Plate_No, v.Variant FROM vw_customer_information c 
+	/* $query = "SELECT c.*, v.VIN, v.CS_No, v.Plate_No, v.Variant FROM vw_customer_information c 
 			  LEFT JOIN vehicle_information v ON c.Customer_No = v.Customer_No 
-			  $whereClause";
+			  $whereClause"; */
+
+	$query = "SELECT c.*, v.VIN, v.CS_No, v.Plate_No, v.Variant FROM vw_customer_information c 
+	LEFT JOIN vehicle_information v ON c.Customer_No = v.Customer_No 
+	$whereClause";
+
 	$stmt = $conn->prepare($query);
 
+	
 	// Bind parameters
 	foreach ($params as $placeholder => $value) {
 		$stmt->bindValue($placeholder, $value, PDO::PARAM_STR);

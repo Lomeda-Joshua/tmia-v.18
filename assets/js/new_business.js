@@ -790,6 +790,58 @@ $(document).ready( function () {
   });
 
 
+    /* MODAL INSURANCE COVERAGE */
+  $("#modal-insurance-coverage").iziModal({
+    title: 'New business coverage',
+    subtitle: 'Set insurance coverage.',
+    headerColor: '#222222',
+    icon: 'fa-solid fa-line-chart',
+    iconColor: '#000',
+    zindex: 9999,
+    width: 1350,
+    padding: 30,
+    radius: 10,
+    focusInput: true,
+    loop: true,
+    arrowKeys: true,
+    navigateCaption: true,
+    navigateArrows: true, // Boolean, 'closeToModal', 'closeScreenEdge'
+    fullscreen: true,
+    overlay: true,
+    overlayClose: false,
+    overlayColor: 'rgba(0, 0, 0, 0.4)',
+    transitionIn: 'bounceInDown',
+    transitionOut: 'bounceOutDown',
+    transitionInOverlay: 'fadeIn',
+    transitionOutOverlay: 'fadeOut',
+    onResize: function(modal){
+      // console.log(modal.modalHeight);
+    },
+    afterRender: function(modal){
+      // modal.open();
+    }
+  });
+
+  $(document).on('fullscreen', '#modal-insurance-coverage', function (e, modal) {
+    // console.log('Fullscreen: '+modal.isFullscreen);
+  });
+
+
+  $(document).on('opened', '#modal-insurance-coverage', function (e) {
+    //console.dir(e);
+  });
+
+
+  $(document).on('closing', '#modal-insurance-coverage', function (e) {
+    // Fix accessibility warning: blur focused element before aria-hidden is set
+    if (document.activeElement) {
+        document.activeElement.blur();
+    }
+  });
+
+
+
+
 
 
   /////////////////////// END IZIMODAL ///////////////////////
@@ -1361,8 +1413,7 @@ function LoadTransactionData() {
     columns: [
       { data: "urutan" },
       { data: "Insurance_No" },
-      {
-          data: "Start_Date",
+      { data: "Start_Date",
           render: function (data, type) {
               if (!data || data === "0000-00-00") return "";
               if (type !== "display" && type !== "filter") return data;
@@ -1388,7 +1439,21 @@ function LoadTransactionData() {
               });
           }
        },
-      { data: "Trans_Status" },
+      {
+          data: "Trans_Status",
+          render: function (data) {
+            var $span = $(data);   // the span sent by the server
+            var colors = { PENDING: "#f39c12", RENEWED: "#00a65a", COMPLETED: "#0073b7", CANCELLED: "#dd4b39" };
+
+            $span.css({
+              "background-color": colors[$.trim($span.text())] || "#777",
+              "color": "#fff",
+              "padding" : "7px"
+            });
+
+            return $span.prop("outerHTML") || data;
+          }
+      },
       { data: "Customer_No" },
       { data: "Full_Name" },
       { data: "Contact_No" },
@@ -1835,6 +1900,13 @@ $('#btnreport').on('click', function(){
 });
 ///////////////////////// END REPORT VIEW  ////////////////////////////////////
 
+
+///////////////////////// REPORT VIEW  ////////////////////////////////////
+$('.btnCoverage').on('click', function(){
+    console.log("opening");
+    $('#modal-insurance-coverage').iziModal('open');
+});
+///////////////////////// END REPORT VIEW  ////////////////////////////////////
 
 
 /////////////////////// START LOAD DATA FUNCTION ///////////////////////
