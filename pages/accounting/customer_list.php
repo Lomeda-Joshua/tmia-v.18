@@ -117,7 +117,7 @@
                 <th>Address</th>
                 <th>Remarks</th>
                 <th>Status</th>
-                <th>Inactive Date</th>
+                <!-- <th>Inactive Date</th> -->
                 <th>Action</th>
               </tr>
             </thead>

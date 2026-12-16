@@ -54,82 +54,150 @@
 
   /* ---------------------- QUERY BUILDING ---------------------- */
   $sqlParts = [];
+$allStatuses = empty($transtatus)
+    || strtoupper(trim($transtatus)) === 'ALL';
 
-  switch(strtoupper($bustype)){
-      case "NEW BUSINESS":
-          $filters = [];
-          if(!empty($transtatus) && strtoupper($transtatus) != 'ALL'){
-              $filters[] = "Trans_Status = :transtatus";
-              $params[':transtatus'] = $transtatus;
-          }
-          if(!empty($datefrom) && !empty($dateto)){
-              $filters[] = "Issue_Date >= :datefrom AND Trans_Date < :dateto";
-              $params[':datefrom'] = $datefrom;
-              $params[':dateto']   = $dateto;
-          }
-          $filterSql = count($filters) ? "WHERE " . implode(" AND ", $filters) : "";
-          $sqlParts[] = "SELECT $columns FROM vw_transactions_nb $filterSql";
-          break;
+switch (strtoupper($bustype)) {
+    case "NEW BUSINESS":
+        $filters = [];
 
-      case "RENEWAL BUSINESS":
-          $filters = [];
-          if(!empty($transtatus) && strtoupper($transtatus) != 'ALL'){
-              $filters[] = "Trans_Status = :transtatus";
-              $params[':transtatus'] = $transtatus;
-          }
-          if(!empty($datefrom) && !empty($dateto)){
-              $filters[] = "Issue_Date >= :datefrom AND Trans_Date < :dateto";
-              $params[':datefrom'] = $datefrom;
-              $params[':dateto']   = $dateto;
-          }
-          $filterSql = count($filters) ? "WHERE " . implode(" AND ", $filters) : "";
-          $sqlParts[] = "SELECT $columns FROM vw_transactions_rb $filterSql";
-          break;
+        if (!$allStatuses) {
+            $filters[] = "Trans_Status = :transtatus";
+            $params[':transtatus'] = $transtatus;
+        }
 
-      case "ALL":
-          // For UNION ALL, create unique parameter names
-          $filters_nb = [];
-          $filters_rb = [];
+        if (!empty($datefrom) && !empty($dateto)) {
+            $filters[] = "Trans_Date >= :datefrom AND Trans_Date < :dateto";
+            $params[':datefrom'] = $datefrom;
+            $params[':dateto'] = $dateto;
+        }
 
-          if(!empty($transtatus) && strtoupper($transtatus) != 'ALL'){
-              $filters_nb[] = "Trans_Status = :transtatus_nb";
-              $filters_rb[] = "Trans_Status = :transtatus_rb";
-              $params[':transtatus_nb'] = $transtatus;
-              $params[':transtatus_rb'] = $transtatus;
-          }
+        $filterSql = count($filters)
+            ? "WHERE " . implode(" AND ", $filters)
+            : "";
 
-          if(!empty($datefrom) && !empty($dateto)){
-              $filters_nb[] = "Issue_Date >= :datefrom_nb AND Issue_Date < :dateto_nb";
-              $filters_rb[] = "Issue_Date >= :datefrom_rb AND Issue_Date < :dateto_rb";
-              $params[':datefrom_nb'] = $datefrom;
-              $params[':dateto_nb']   = $dateto;
-              $params[':datefrom_rb'] = $datefrom;
-              $params[':dateto_rb']   = $dateto;
-          }
+        $sqlParts[] = "SELECT $columns FROM vw_transactions_nb $filterSql";
+        break;
 
-          $filter_nb = count($filters_nb) ? "WHERE " . implode(" AND ", $filters_nb) : "";
-          $filter_rb = count($filters_rb) ? "WHERE " . implode(" AND ", $filters_rb) : "";
+    case "RENEWAL BUSINESS":
+    if ($allStatuses) {
+        $filters_nb = [];
+        $filters_rb = [];
 
-          $sqlParts[] = "SELECT $columns FROM vw_transactions_nb $filter_nb";
-          $sqlParts[] = "SELECT $columns FROM vw_transactions_rb $filter_rb";
-          break;
+        if (!empty($datefrom) && !empty($dateto)) {
+            $filters_nb[] = "Trans_Date >= :datefrom_nb AND Trans_Date < :dateto_nb";
+            $filters_rb[] = "Trans_Date >= :datefrom_rb AND Trans_Date < :dateto_rb";
 
-      default:
-          // Default to NEW BUSINESS
-          $filters = [];
-          if(!empty($transtatus) && strtoupper($transtatus) != 'ALL'){
-              $filters[] = "Trans_Status = :transtatus";
-              $params[':transtatus'] = $transtatus;
-          }
-          if(!empty($datefrom) && !empty($dateto)){
-              $filters[] = "Issue_Date >= :datefrom AND Issue_Date < :dateto";
-              $params[':datefrom'] = $datefrom;
-              $params[':dateto']   = $dateto;
-          }
-          $filterSql = count($filters) ? "WHERE " . implode(" AND ", $filters) : "";
-          $sqlParts[] = "SELECT $columns FROM vw_transactions_nb $filterSql";
-          break;
-  }
+            $params[':datefrom_nb'] = $datefrom;
+            $params[':dateto_nb'] = $dateto;
+            $params[':datefrom_rb'] = $datefrom;
+            $params[':dateto_rb'] = $dateto;
+        }
+
+        $filter_nb = count($filters_nb)
+            ? "WHERE " . implode(" AND ", $filters_nb)
+            : "";
+
+        $filter_rb = count($filters_rb)
+            ? "WHERE " . implode(" AND ", $filters_rb)
+            : "";
+
+        $sqlParts[] = "SELECT $columns FROM vw_transactions_nb $filter_nb";
+        $sqlParts[] = "SELECT $columns FROM vw_transactions_rb $filter_rb";
+    } elseif (strtoupper(trim($transtatus)) === 'RENEWED') {
+        $filters_nb = ["Trans_Status = :transtatus_nb"];
+        $filters_rb = ["Trans_Status = :transtatus_rb"];
+
+        $params[':transtatus_nb'] = 'RENEWED';
+        $params[':transtatus_rb'] = 'RENEWED';
+
+        if (!empty($datefrom) && !empty($dateto)) {
+            $filters_nb[] = "Trans_Date >= :datefrom_nb AND Trans_Date < :dateto_nb";
+            $filters_rb[] = "Trans_Date >= :datefrom_rb AND Trans_Date < :dateto_rb";
+
+            $params[':datefrom_nb'] = $datefrom;
+            $params[':dateto_nb'] = $dateto;
+            $params[':datefrom_rb'] = $datefrom;
+            $params[':dateto_rb'] = $dateto;
+        }
+
+        $filter_nb = "WHERE " . implode(" AND ", $filters_nb);
+        $filter_rb = "WHERE " . implode(" AND ", $filters_rb);
+
+        $sqlParts[] = "SELECT $columns FROM vw_transactions_nb $filter_nb";
+        $sqlParts[] = "SELECT $columns FROM vw_transactions_rb $filter_rb";
+    } else {
+        $filters = ["Trans_Status = :transtatus"];
+        $params[':transtatus'] = $transtatus;
+
+        if (!empty($datefrom) && !empty($dateto)) {
+            $filters[] = "Trans_Date >= :datefrom AND Trans_Date < :dateto";
+            $params[':datefrom'] = $datefrom;
+            $params[':dateto'] = $dateto;
+        }
+
+        $filterSql = "WHERE " . implode(" AND ", $filters);
+        $sqlParts[] = "SELECT $columns FROM vw_transactions_rb $filterSql";
+    }
+    break;
+
+    case "ALL":
+        $filters_nb = [];
+        $filters_rb = [];
+
+        // If transtatus is ALL or blank, leave out the status filter
+        // so every status is included in both views.
+        if (!$allStatuses) {
+            $filters_nb[] = "Trans_Status = :transtatus_nb";
+            $filters_rb[] = "Trans_Status = :transtatus_rb";
+            $params[':transtatus_nb'] = $transtatus;
+            $params[':transtatus_rb'] = $transtatus;
+        }
+
+        if (!empty($datefrom) && !empty($dateto)) {
+            $filters_nb[] = "Trans_Date >= :datefrom_nb AND Trans_Date < :dateto_nb";
+            $filters_rb[] = "Trans_Date >= :datefrom_rb AND Trans_Date < :dateto_rb";
+
+            $params[':datefrom_nb'] = $datefrom;
+            $params[':dateto_nb'] = $dateto;
+            $params[':datefrom_rb'] = $datefrom;
+            $params[':dateto_rb'] = $dateto;
+        }
+
+        $filter_nb = count($filters_nb)
+            ? "WHERE " . implode(" AND ", $filters_nb)
+            : "";
+
+        $filter_rb = count($filters_rb)
+            ? "WHERE " . implode(" AND ", $filters_rb)
+            : "";
+
+        $sqlParts[] = "SELECT $columns FROM vw_transactions_nb $filter_nb";
+        $sqlParts[] = "SELECT $columns FROM vw_transactions_rb $filter_rb";
+        break;
+
+    default:
+        // Default to new business
+        $filters = [];
+
+        if (!$allStatuses) {
+            $filters[] = "Trans_Status = :transtatus";
+            $params[':transtatus'] = $transtatus;
+        }
+
+        if (!empty($datefrom) && !empty($dateto)) {
+            $filters[] = "Trans_Date >= :datefrom AND Trans_Date < :dateto";
+            $params[':datefrom'] = $datefrom;
+            $params[':dateto'] = $dateto;
+        }
+
+        $filterSql = count($filters)
+            ? "WHERE " . implode(" AND ", $filters)
+            : "";
+
+        $sqlParts[] = "SELECT $columns FROM vw_transactions_nb $filterSql";
+        break;
+}
 
   // Combine SQL
   $source = implode(" UNION ALL ", $sqlParts);

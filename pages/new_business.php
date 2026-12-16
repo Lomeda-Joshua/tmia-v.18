@@ -294,9 +294,9 @@
             <div class="btnactionud pull-right" style="margin-left: 10px;" hidden>
                   <button type="button" id="btnadd" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa fa-plus"></i> Add New</button>
             </div>
-            <div class="btnactionud pull-right" style="margin-left: 10px;" hidden>
+            <!-- <div class="btnactionud pull-right" style="margin-left: 10px;" hidden>
                 <button type="button" id="btnreport" class="btn btn-box-tool" style="font-size: 15px !important; display: block;"><i class="fa fa-line-chart "></i> Stats</button>
-            </div>
+            </div> -->
         </div>
       </div>
       <div class="box-body" style="max-width:100%;">

@@ -28,9 +28,16 @@
 		$whereClause .= " AND (
 			vw_customer_information.Customer_No LIKE :s1
 			OR vw_customer_information.Full_Name LIKE :s2
-			OR vehicle_information.VIN LIKE :s3
-			OR vehicle_information.CS_No LIKE :s4
-			OR vehicle_information.Plate_No LIKE :s5
+			OR EXISTS (
+				SELECT 1
+				FROM vehicle_information
+				WHERE vehicle_information.Customer_No = vw_customer_information.Customer_No
+				AND (
+					vehicle_information.VIN LIKE :s3
+					OR vehicle_information.CS_No LIKE :s4
+					OR vehicle_information.Plate_No LIKE :s5
+				)
+			)
 		)";
 
 		$like = "%$searchval%";
@@ -59,12 +66,9 @@
 
 
 	// Prepare SQL query
-	// Prepare SQL query
 	$query = "
-		SELECT *
+		SELECT vw_customer_information.*
 		FROM vw_customer_information
-		LEFT JOIN vehicle_information
-			ON vw_customer_information.Customer_No = vehicle_information.Customer_No
 		$whereClause
 	";
 

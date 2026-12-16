@@ -792,9 +792,17 @@ function LoadCustomerData() {
           return data == "1" ? "ACTIVE" : "INACTIVE";
         }
       },
-      { data: "Inactive_Date",
-        defaultContent: "- - -"
-       },
+      // {
+      //   data: "Inactive_Date",
+      //   defaultContent: "- - -",
+      //   render: function (data, type) {
+      //     if (data === null || data === undefined || String(data).trim() === "") {
+      //       return type === "display" ? "- - -" : "";
+      //     }
+
+      //     return data;
+      //   }
+      // },
       { data: "button",
         defaultContent: "- - -"
        }

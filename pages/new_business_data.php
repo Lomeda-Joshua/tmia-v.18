@@ -42,6 +42,7 @@
 			t.Policy_No,
 			t.Issue_Date,
 			t.Customer_No,
+			t.Accounting_status,
 			c.Full_Name,
 			c.Contact_No,
 			t.VIN,
@@ -63,7 +64,7 @@
 
 	// Build dynamic WHERE conditions
 	if ($viewpending == true) {
-		$conditions[] = "t.Trans_Status = :status";
+		$conditions[] = "t.Accounting_status = :status";
 	} elseif ($viewexpiring == true) {
 		$conditions[] = "t.Policy_Expiration BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 90 DAY)";
 	} elseif (!empty($searchval)) {
@@ -79,6 +80,9 @@
 	} elseif ($chkall == 0 && isValidDate($datefrom) && isValidDate($dateto)) {
 		$conditions[] = "(DATE(t.Trans_Date) BETWEEN :datefrom AND :dateto)";
 	}
+
+	// Exclude renewed transactions
+	$conditions[] = "(t.Accounting_status IS NULL OR UPPER(TRIM(t.Accounting_status)) <> 'RENEWED')";
 
 	// Exclude policies within 90 days of expiration (and already expired),
 	// except on the new_business page and when viewing the expiring list
@@ -138,7 +142,7 @@
 			$insuranceno = htmlspecialchars($row['Insurance_No'], ENT_QUOTES, 'UTF-8');
 
 			// --- Normalize status ---
-			$statusRaw   = $row['Trans_Status'] ?? '';
+			$statusRaw   = $row['Accounting_status'] ?? '';
 			$status      = strtoupper(trim($statusRaw));
 			$status      = preg_replace('/\s+/u', ' ', $status); // collapse multiple spaces
 			$status      = str_replace("\xC2\xA0", " ", $status); // remove non-breaking spaces
@@ -147,7 +151,7 @@
 			$labelClass  = $statusColors[$status] ?? 'label label-default';
 
 			// --- Output status label ---
-			$data[$i]['Trans_Status'] = '<span insuranceno="' . $insuranceno . '" class="badge ' . $labelClass . '">' . htmlspecialchars($statusRaw) . '</span>';
+			$data[$i]['Accounting_status'] = '<span insuranceno="' . $insuranceno . '" class="badge ' . $labelClass . '">' . htmlspecialchars($statusRaw) . '</span>';
 
 			// --- Action buttons ---
 			$buttons  = '';
@@ -157,7 +161,7 @@
 			}
 			$buttons .= '<a href="insurance_quotation_page.php?insuranceno=' . urlencode($insuranceno) . '" class="btn btn-success btn-action btnprint" data-toggle="tooltip" title="Print PDF" target="_blank"><i class="fa-solid fa-print"></i></a>';
 			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnnetrem" data-toggle="tooltip" title="Gross Premium / Net Rem"><i class="fa-solid fa-money-bill-transfer"></i></label>';
-			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnCoverage" data-toggle="tooltip" title="Insurance coverage"><i class="fa-regular fa-list"></i></label>';
+			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnCoverage" data-toggle="tooltip" title="Insurance coverage"><i class="fa fa-list"></i></label>';
 			// $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnsoa" data-toggle="tooltip" title="View SOA"><i class="fa-solid fa-file-invoice"></i></label>';
 			$buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnstatus" data-toggle="tooltip" title="Change Status"><i class="fa-solid fa-chart-bar"></i></label>';
 			// $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncall" data-toggle="tooltip" title="View & Call"><i class="fa-solid fa-phone"></i></label>';

@@ -1439,9 +1439,28 @@ function LoadTransactionData() {
               });
           }
        },
+
+      // {
+      //     data: "Trans_Status",
+      //     render: function (data) {
+      //       var $span = $(data);   // the span sent by the server
+      //       var colors = { PENDING: "#f39c12", RENEWED: "#00a65a", COMPLETED: "#0073b7", CANCELLED: "#dd4b39" };
+
+      //       $span.css({
+      //         "background-color": colors[$.trim($span.text())] || "#777",
+      //         "color": "#fff",
+      //         "padding" : "7px"
+      //       });
+
+      //       return $span.prop("outerHTML") || data;
+      //     }
+      // },
+      
       {
-          data: "Trans_Status",
-          render: function (data) {
+          data: "Accounting_status",
+          defaultContent: "- - -",
+          render: function (data, type) {
+
             var $span = $(data);   // the span sent by the server
             var colors = { PENDING: "#f39c12", RENEWED: "#00a65a", COMPLETED: "#0073b7", CANCELLED: "#dd4b39" };
 
@@ -1454,6 +1473,7 @@ function LoadTransactionData() {
             return $span.prop("outerHTML") || data;
           }
       },
+
       { data: "Customer_No" },
       { data: "Full_Name" },
       { data: "Contact_No" },
@@ -1902,10 +1922,10 @@ $('#btnreport').on('click', function(){
 
 
 ///////////////////////// REPORT VIEW  ////////////////////////////////////
-$('.btnCoverage').on('click', function(){
-    console.log("opening");
+$(document).off('click.newBusinessCoverage', '.btnCoverage').on('click.newBusinessCoverage', '.btnCoverage', function (event) {
+    event.preventDefault();
     $('#modal-insurance-coverage').iziModal('open');
-});
+  });
 ///////////////////////// END REPORT VIEW  ////////////////////////////////////
 
 
@@ -2653,10 +2673,9 @@ function showChart2() {
             data: {
                 labels: rows.map(item => item.DAILY),
                 datasets: [
-                    // makeLine("START DATE", "START", "rgb(0,115,183)", rows),
-                    // makeLine("ISSUE DATE", "ISSUE", "rgb(15,135,0)", rows),
-                    // makeLine("EXPIRATION", "EXPIRATION", "rgb(255,0,0)", rows),
-                    makeLine("TRANSACTION DATE", "TRANS_DATE", "rgb(0,115,183)", rows)
+                    makeLine("START DATE", "START", "rgb(0,115,183)", rows),
+                    makeLine("ISSUE DATE", "ISSUE", "rgb(15,135,0)", rows),
+                    makeLine("EXPIRATION", "EXPIRATION", "rgb(255,0,0)", rows)
                 ]
             },
             options: {
@@ -2705,26 +2724,10 @@ function LoadReportChartData() {
         }
     },
         columns: names.map(name => ({
-        data: name,
-        defaultContent: "",
-        render: name === "Trans_Date"
-            ? function (data, type) {
-                if (!data || data === "0000-00-00") return "";
-                if (type !== "display" && type !== "filter") return data;
-
-                const [year, month, day] = String(data).substring(0, 10).split("-").map(Number);
-                const date = new Date(year, month - 1, day);
-
-                if (Number.isNaN(date.getTime())) return data;
-
-                return date.toLocaleDateString("en-US", {
-                    month: "long",
-                    day: "numeric",
-                    year: "numeric"
-                });
-            }
-            : $.fn.dataTable.render.text()
-      }))
+            data: name,
+            defaultContent: "",
+            render: $.fn.dataTable.render.text()
+        }))
     });
 }
 

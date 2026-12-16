@@ -2052,9 +2052,21 @@ function LoadNBData() {
 }
 
 function LoadInsuranceInfo(insuranceno) {
+
+  let prefix = getPrefix(insuranceno);
+  let targetUrl;
+
+  if (prefix === "NB") {
+    targetUrl = "fetch_transactions_nb.php";
+  } else if (prefix === "RB") {
+    targetUrl = "fetch_transactions_rb.php";
+  } else {
+    console.warn("Unexpected insurance number prefix:", insuranceno);
+  }
+
   $.ajax({
     type:"POST",
-    url:"fetch_transactions_nb.php",
+    url:targetUrl,
     data:{insuranceno:insuranceno},
     success: function(data){
       var data = jQuery.parseJSON(data);
@@ -2072,14 +2084,28 @@ function LoadInsuranceInfo(insuranceno) {
 }
 
 function LoadInsurerInfo(insuranceno) {
+
+  let prefix = getPrefix(insuranceno);
+  let targetUrl;
+
+  if (prefix === "NB") {
+    targetUrl = "fetch_transactions_nb.php";
+  } else if (prefix === "RB") {
+    targetUrl = "fetch_transactions_rb.php";
+  } else {
+    console.warn("Unexpected insurance number prefix:", insuranceno);
+  }
+
+
   $.ajax({
     type:"POST",
-    url:"fetch_transactions_nb.php",
+    url:targetUrl,
     data:{insuranceno:insuranceno},
     success: function(data){
       var data = jQuery.parseJSON(data);
 
       $.each(data, function(i, value) {
+        
         // Helper: set select option safely
         function setSelectOption(selector, text, val) {
           const select = $(selector);
@@ -2485,19 +2511,29 @@ function initExpiringTable() {
         });
 
         // 3) DOUBLE CLICK: confirm selection and close the modal
-        $('#table_before_expiration_list tbody').off('dblclick', 'tr').on('dblclick', 'tr', function () {
-            before_expiration_flag = 1;
+        $('#table_before_expiration_list tbody')
+          .off('dblclick', 'tr')
+          .on('dblclick', 'tr', function () {
+            const row = tableExpiring.row(this).data();
+            if (!row) return;
 
-            LoadInsurerInfo(insuranceno, true);
+            before_expiration_flag = 1;
+            policy_source = row.Source;
+            xcustno = row.Customer_No;
+            xcustnoupload = row.Customer_No;
+            xvin = row.VIN;
+            xcsno = row.CS_No;
+            xplateno = row.Plate_No;
+            insuranceno = row.Insurance_No;
+
+            LoadInsurerInfo(insuranceno);
 
             $('.policyAction').show();
             $('#cboprevinsco').val(row.Insurance_Company || '');
 
             $('#modal-show-expiring-policies').iziModal('close');
             $('#btnnbselect').trigger('click');
-
-            // $('#btncustselect').trigger('click');
-        });
+          });
 
     }
 
@@ -2683,17 +2719,22 @@ function initExpiringTable() {
 
 
           // 3) DOUBLE CLICK: confirm selection and close the modal
-          $('#table_expired_list tbody').off('dblclick', 'tr').on('dblclick', 'tr', function () {
+          $('#table_expired_list tbody')
+            .off('dblclick', 'tr')
+            .on('dblclick', 'tr', function () {
+              const row = tableExpired.row(this).data();
+              if (!row) return;
+
               expired_flag = 1;
+              insuranceno = row.Insurance_No;
 
-              LoadInsurerInfo(insuranceno, true);
-
+              LoadInsurerInfo(insuranceno);
               $('.policyAction').show();
               $('#cboprevinsco').val(row.Insurance_Company || '');
 
               $('#modal-show-expiring-policies').iziModal('close');
               $('#btnnbselect').trigger('click');
-          });
+            });
     }
 
     if ($.fn.dataTable.isDataTable('#renewedTable')) {

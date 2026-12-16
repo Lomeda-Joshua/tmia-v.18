@@ -36,9 +36,9 @@
 	}
 
 	// Prepare SQL query
-	$query = "SELECT c.*, v.VIN, v.CS_No, v.Plate_No, v.Variant FROM vw_customer_information c 
-			  LEFT JOIN vehicle_information v ON c.Customer_No = v.Customer_No 
+	$query = "SELECT c.*, FROM vw_customer_information c
 			  $whereClause";
+
 	$stmt = $conn->prepare($query);
 
 	// Bind parameters
