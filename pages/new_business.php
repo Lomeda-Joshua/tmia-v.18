@@ -1333,7 +1333,7 @@
                               <tr>
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">Birthdate:</th>
                                 <td>
-                                  <input id="dpbirthdate" type="text" class="form-control input-sm" style="width: 100%;"
+                                  <input id="dpbirthdate" type="text" class="form-control input-sm dpbirthdate" style="width: 100%;"
                                     required="required" data-error="Birth Date is required." disabled>
                                 </td>
                                 <th style="font-size:15px; text-transform:uppercase; font-weight:bold;">E-Mail Address:
@@ -1575,13 +1575,11 @@
                             <th>Customer Name</th>
                             <th>Birth Date</th>
                             <th>Contact No.</th>
-                            <th>Email Add</th>
+                            <th>Email Address</th>
                             <th>Address</th>
-                            <th>Upload Cust. No</th>
-                            <th>VIN</th>
-                            <th>Plate No</th>
-                            <th>CS No</th>
-                            <th>Variant</th>
+                            <th>Remarks</th>
+                            <th>Active Status</th>
+                            <th>Inactive Date</th>
                           </tr>
                         </thead>
                       </table>

@@ -144,16 +144,20 @@
     $rowIndex = 5;
     $headerWritten = false;
     $currencyCols = ['SRP','Gross_Premium','Net_Rem','Commission','Month_Pay'];
+    $headerLabels = ['Mortgage' => 'Mortgagee'];        
+    $hiddenCols = ['ISE_No', 'ISE_Name', 'User_ID', 'User_Full_Name']; // columns to leave out of the Excel
 
     while($row = $stmt->fetch(PDO::FETCH_ASSOC)){
 
         if(!$headerWritten){
             $columns = array_keys($row);
+            $headerLabels = ['Mortgage' => 'Mortgagee']; // rename headers here
             $sheet->setCellValue('A'.$rowIndex,'No');
             $colIndex = 1;
             foreach($columns as $col){
+                if(in_array($col, $hiddenCols)) continue; 
                 $colLetter = Coordinate::stringFromColumnIndex($colIndex+1);
-                $sheet->setCellValue($colLetter.$rowIndex, ucwords(str_replace("_"," ",$col)));
+                $sheet->setCellValue($colLetter.$rowIndex, $headerLabels[$col] ?? ucwords(str_replace("_"," ",$col)));
                 $colIndex++;
             }
             $sheet->getStyle('A'.$rowIndex.':'.$colLetter.$rowIndex)->getFont()->setBold(true);
@@ -166,6 +170,7 @@
         $colIndex = 1;
 
         foreach($row as $col => $val){
+            if(in_array($col, $hiddenCols)) continue; // skip hidden columns
             $colLetter = Coordinate::stringFromColumnIndex($colIndex+1);
 
             if($col=="Trans_Date" && !empty($val)){

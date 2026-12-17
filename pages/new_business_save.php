@@ -299,11 +299,13 @@
             INSERT INTO transactions_nb
             (Insurance_No, Gross_Premium, Net_Rem, Commission, Option_Type, Install_Pay,
             Month_Terms, Month_Pay, Insurance_Type, Insurance_Company, Start_Date, Policy_No,
-            Issue_Date, Policy_Expiration, Mortgage, Customer_No, VIN, Trans_Date, ISE_No, User_ID)
+            Issue_Date, Policy_Expiration, Mortgage, Customer_No, VIN, Trans_Date, ISE_No, User_ID,
+            Accounting_Status)
             VALUES
             (:insuranceno, :grosspremium, :netremittance, :commission, :optiontype,
             :chkpayment, :terms, :monthpay, :instype, :insco, :startdate, :policyno,
-            :issuedate, :pexpiredate, :mortgage, :custno, :vin, NOW(), :iseno, :userid)
+            :issuedate, :pexpiredate, :mortgage, :custno, :vin, NOW(), :iseno, :userid,
+            'PENDING')
         ");
 
         $insertInsurance->execute($insurance);

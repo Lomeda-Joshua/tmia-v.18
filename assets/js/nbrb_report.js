@@ -279,6 +279,51 @@ var table;
 ////////////////////////////// END BUTTONS CLICKED /////////////////////////////////
 
 //////////////////////// FUNCTION LOAD DATA /////////////////////////
+
+//============*** HELPER FUNCTIONS ***=========//
+const EMPTY_TEXT = "-";
+
+function isEmpty(data) {
+  return data === null || data === undefined || String(data).trim() === "";
+}
+
+// For plain text columns
+function renderText(data) {
+  return isEmpty(data) ? EMPTY_TEXT : data;
+}
+
+// For date columns: JANUARY 5, 1990
+function renderDate(data, type) {
+  const noDate = isEmpty(data) || String(data).startsWith("0000-00-00");
+
+  // keep the raw value for sorting
+  if (type === "sort" || type === "type") return noDate ? "" : data;
+
+  if (noDate) return EMPTY_TEXT;
+
+  // read YYYY-MM-DD directly to avoid time zone shifts
+  const match = String(data).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const date = match
+    ? new Date(match[1], match[2] - 1, match[3])
+    : new Date(data);
+
+  if (isNaN(date.getTime())) return data; // unrecognized format
+
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  }).toUpperCase();
+}
+
+// For the status column
+function renderStatus(data) {
+  if (isEmpty(data)) return EMPTY_TEXT;
+  return data == "1" ? "ACTIVE" : "INACTIVE";
+}
+//============*** END HELPER FUNCTIONS ***=========//
+
+
 function LoadDetailedReport(){
   if ($.fn.DataTable.isDataTable('#table_detail')) {
       $('#table_detail').DataTable().clear().destroy();
@@ -294,6 +339,9 @@ function LoadDetailedReport(){
           datefrom: $("#dpdatefrom").val(),
           dateto: $("#dpdateto").val()
       },
+      columnDefs: [
+          { targets: "_all", defaultContent: EMPTY_TEXT, render: renderText }
+      ],
       dataType: "json",
       success: function(response){
           $('#table_detail').DataTable({
@@ -309,7 +357,7 @@ function LoadDetailedReport(){
               columns:[
                   {data:"urutan", title:"#"},
                   {data:"Insurance_No", title:"Insurance No"},
-                  {data:"Trans_Date", title:"Transaction Date"},
+                  {data:"Trans_Date", title:"Transaction Date", render: renderDate},
                   {data:"Trans_Status", title:"Status"},
                   {data:"Customer_No", title:"Customer No"},
                   {data:"Full_Name", title:"Full Name"},

@@ -36,7 +36,7 @@
 	}
 
 	// Prepare SQL query
-	$query = "SELECT c.*, FROM vw_customer_information c
+	$query = "SELECT c.* FROM vw_customer_information c
 			  $whereClause";
 
 	$stmt = $conn->prepare($query);

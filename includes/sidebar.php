@@ -69,7 +69,7 @@
             </li>
 
 
-            <li class="<?php echo ($current_page == 'accounting_page_index') ? 'active' : ''; ?>"><a href="accounting/accounting_page_index"><i class="fa fa-dashboard"></i> <span>Accounting</span></a></li>
+            <li hidden class="<?php echo ($current_page == 'accounting_page_index') ? 'active' : ''; ?>"><a href="accounting/accounting_page_index"><i class="fa fa-dashboard"></i> <span>Accounting</span></a></li>
 
             <!-- <li class="treeview <?php echo ($current_page == 'accounting_page_index') ? 'active menu-open' : ''; ?>">
                 <a href="#">

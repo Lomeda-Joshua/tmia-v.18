@@ -57,6 +57,14 @@
         LEFT JOIN vehicle_information v ON t.VIN = v.VIN
         LEFT JOIN vw_insurance_staff i ON t.ISE_No = i.ISE_No";
 
+        $rbUserFilter = '';
+$nbUserFilter = '';
+
+if ((int)$userid !== 1) {
+    $rbUserFilter = " AND t.ISE_No = :userid_rb";
+    $nbUserFilter = " AND t.ISE_No = :userid_nb";
+}
+
     $query = "
         SELECT t.*
         FROM (
@@ -138,6 +146,7 @@
 		$stmt->bindValue(':datefrom', $datefrom);
 		$stmt->bindValue(':dateto', $dateto);
 	}
+
 
 	// Execute
 	$stmt->execute();

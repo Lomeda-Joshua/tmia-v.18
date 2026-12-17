@@ -1558,6 +1558,51 @@ function copyToClipboard(text, cellElement) {
 
 
 //============== Customer List ============//
+
+//============*** HELPER FUNCTIONS ***=========//
+const EMPTY_TEXT = "N/A";
+
+function isEmpty(data) {
+  return data === null || data === undefined || String(data).trim() === "";
+}
+
+// For plain text columns
+function renderText(data) {
+  return isEmpty(data) ? EMPTY_TEXT : data;
+}
+
+// For date columns: JANUARY 5, 1990
+function renderDate(data, type) {
+  const noDate = isEmpty(data) || String(data).startsWith("0000-00-00");
+
+  // keep the raw value for sorting
+  if (type === "sort" || type === "type") return noDate ? "" : data;
+
+  if (noDate) return EMPTY_TEXT;
+
+  // read YYYY-MM-DD directly to avoid time zone shifts
+  const match = String(data).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const date = match
+    ? new Date(match[1], match[2] - 1, match[3])
+    : new Date(data);
+
+  if (isNaN(date.getTime())) return data; // unrecognized format
+
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  }).toUpperCase();
+}
+
+// For the status column
+function renderStatus(data) {
+  if (isEmpty(data)) return EMPTY_TEXT;
+  return data == "1" ? "ACTIVE" : "INACTIVE";
+}
+//============*** END HELPER FUNCTIONS ***=========//
+
+
 function LoadCustomerData() {
   const searchval = $("#txtcustomersearch").val().trim();
   if (typeof btnselect === 'undefined') { btnselect = '';}
@@ -1586,58 +1631,21 @@ function LoadCustomerData() {
       data: value
     },
     columns: [
-      { data: "urutan" },
-      { data: "Customer_No" },
-      { data: "Group" },
-      { data: "Full_Name" },
-      { data: "Birth_Date" },
-      { data: "Contact_No" },
-      { data: "Email_Address" },
-      { data: "Address" },
-      { data: "Upload_Cust_No",
-        render: function (data, type) {
-          if (data === null || data === undefined || data === "") {
-            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
-          }
-          return data;
-        }
-      },
-      { data: "VIN",
-        render: function (data, type) {
-          if (data === null || data === undefined || data === "") {
-            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
-          }
-          return data;
-        }
-      },
-      { data: "CS_No",
-        render: function (data, type) {
-          if (data === null || data === undefined || data === "") {
-            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
-          }
-          return data;
-        }
-      },
-      { data: "Plate_No",
-        render: function (data, type) {
-          if (data === null || data === undefined || data === "") {
-            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
-          }
-          return data;
-        }
-      },
-      { data: "Variant",
-        render: function (data, type) {
-          if (data === null || data === undefined || data === "") {
-            return type === "display" ? '<span class="text-muted">N/A</span>' : "";
-          }
-          return data;
-        }
-      }
+      { data: "urutan", render: renderText },
+      { data: "Customer_No", render: renderText },
+      { data: "Group", render: renderText },
+      { data: "Full_Name", render: renderText },
+      { data: "Birth_Date", render: renderDate },
+      { data: "Contact_No", render: renderText },
+      { data: "Email_Address", render: renderText },
+      { data: "Full_Address", render: renderText },
+      { data: "Remarks", render: renderText },
+      { data: "Active_Status", render: renderStatus },
+      { data: "Inactive_Date", render: renderDate },
     ],
     columnDefs: [
       {
-        targets: [3, 7, 12],
+        targets: [8, 9, 10],
         render: function(data, type, row, meta) {
           const maxLength = 30;
           if (typeof data === 'string' && data.length > maxLength) {
@@ -1652,20 +1660,21 @@ function LoadCustomerData() {
 
   // ✅ Bind row click for selection AFTER table initialization
   $('#table_customerlist tbody').off('click', 'tr').on('click', 'tr', function () {
-    // Remove selection from any previously selected row
-    table.$('tr.selected').removeClass('selected');
+    const dt = $('#table_customerlist').DataTable();
 
-    // Highlight clicked row
+    // Remove selection from any previously selected row
+    dt.$('tr.selected').removeClass('selected');
     $(this).addClass('selected');
 
-    // Optional: get Customer_No
-    xcustno = table.cell(this, 1).data();
+    xcustno = dt.cell(this, 1).data();
     console.log('Selected Customer No:', xcustno);
 
-    xcustnoupload = table.cell(this, 8).data();
-    xvin = table.cell(this, 9).data();
-    xcsno = table.cell(this, 10).data();
-    xplateno = table.cell(this, 11).data();
+    // TMIA customers have no uploaded VIN / CS No / Plate No,
+    // those only exist in the EDAF/SAP list
+    xcustnoupload = '';
+    xvin = '';
+    xcsno = '';
+    xplateno = '';
   });
 
   // ✅ Bind row click for selection AFTER table initialization
@@ -2014,7 +2023,7 @@ function LoadCustomerInfo() {
     }
   });
   
-  LoadVehicleInfo();
+  // LoadVehicleInfo();
 
   $(".box-body").validator('reset');
 }
@@ -2067,7 +2076,7 @@ function LoadCustomerEDAFSAPInfo() {
         if (value.Birth_Date) {
           const safeDate = new Date(value.Birth_Date);
           if (!isNaN(safeDate)) {
-            $("#dpbirthdate").datepicker("setDate", safeDate);
+            $("#dpbirthdate, .dpbirthdate").datepicker("setDate", safeDate);
           }
         }
         $("#txttin").val(value.TIN);
@@ -2131,7 +2140,7 @@ function LoadVehicleInfo() {
         $("#txtcolor, .txtcolor").val(value.Color);
         $("#txtengineno, .txtengineno").val(value.Engine_No);
         $("#txtcsno, .txtcsno").val(value.CS_No);
-        $("#txtplateno, .txtcsno").val(value.Plate_No);
+        $("#txtplateno, .txtplateno").val(value.Plate_No);
         // $("#txtorderno").val(value.Order_No);
         // $("#txtorderstatus").val(value.Order_Status);
         $("#txtsrp, #txtVehiclePrice, .txtVehiclePrice").val( "Php " + NumberFormat(value.SRP));   
@@ -5693,6 +5702,7 @@ $(document).on("click", "#btnsubmit", function () {
                           $('#table_trans').DataTable().ajax.reload(null, false);
                         }
                       });
+                      FormClear();
                     } else {
                       swal({
                         title: "Error",
@@ -5784,7 +5794,24 @@ $(document).on( "click", "#btndelete", function () {
 /*========== STEPPER =========*/
 let currentStep = 1;
 
+function hasSelectedVehicle() {
+  return ($("#txtvin").val() || "").trim() !== "";
+}
+
 function showStep(step){
+    // block step 5 (Final Submit) until a VIN / vehicle is selected on step 2
+  if (step === 5 && !hasSelectedVehicle()) {
+    swal({
+      title: "Vehicle Required",
+      text: "Please select a vehicle (VIN) in Step 2 before proceeding to Final Submit.",
+      type: "warning",
+      showCancelButton: false,
+      confirmButtonColor: "#00a65a",
+      confirmButtonText: "OK"
+    });
+    return; // stay on the current step
+  }
+
   currentStep = step;
   document.querySelectorAll('.step').forEach(el => {
       el.classList.toggle('active', el.dataset.step == step);

@@ -15,7 +15,7 @@
 	$dealercode = $_SESSION['dealercode'];
 	$ulevel     = $_SESSION['ulevel'];
 	$userid     = $_SESSION['userid'];
-
+	
 	// Input values
 	$viewpending  = filter_var($_POST['viewpending'] ?? false, FILTER_VALIDATE_BOOLEAN);
 	$viewexpiring = filter_var($_POST['viewexpiring'] ?? false, FILTER_VALIDATE_BOOLEAN);
@@ -62,6 +62,11 @@
 
 	$conditions = [];
 
+	if ((int)$userid !== 1) {
+        $conditions[] = "t.ISE_No = :userid";
+    }
+
+    
 	// Build dynamic WHERE conditions
 	if ($viewpending == true) {
 		$conditions[] = "t.Accounting_status = :status";
@@ -103,7 +108,7 @@
 
 	// Prepare
 	$stmt = $conn->prepare($query);
-
+	
 	// Bind parameters
 	if ($viewpending == true) {
 		$stmt->bindValue(':status', 'PENDING');
@@ -122,6 +127,11 @@
 		$stmt->bindValue(':datefrom', $datefrom);
 		$stmt->bindValue(':dateto', $dateto);
 	}
+
+	// Bind the user ID only when the query includes its placeholder
+    if ((int)$userid !== 1) {
+        $stmt->bindValue(':userid', $userid);
+    }
 
 	// Execute
 	$stmt->execute();
@@ -179,4 +189,5 @@
 	// Return JSON
 	header('Content-Type: application/json');
 	echo json_encode(['data' => $data]);
+
 ?>
