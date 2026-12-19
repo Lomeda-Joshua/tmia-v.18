@@ -2081,6 +2081,7 @@
       </div>
     </div>
     <!-- END MODAL MODIFY CHANGE STATUS -->
+     
     <!-- MODAL MODIFY NET REM -->
     <div id="modal-modify-netrem" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
       <div class="box box-solid">
@@ -2214,7 +2215,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="row">
+                <div class="row" style="display:none;">
                   <div class="col-md-6">
                     <div class="form-group">
                       <label for="dpppdate">Promised Pay Date *</label>
@@ -2258,7 +2259,13 @@
         <!-- <div class="box-header with-border">
           <h3 class="box-title">Call Logs History</h3>
         </div> -->
-        <div class="box-body">
+      
+          <div class="box-body">
+
+              <div style="margin-top:15px; margin-bottom:20px; margin-left:10px;">
+                  <button type="button" id="btneditcall" class="btn btn-success"><i class="fa fa-edit"></i> Report</button>
+              </div>
+
           <div class="col-md-12">
             <table id="table_logs" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
               <thead>

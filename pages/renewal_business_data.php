@@ -38,6 +38,7 @@
             t.Policy_Expiration,
 			DATEDIFF(t.Policy_Expiration, CURDATE()) AS Days_To_Expiry,
             t.Customer_No,
+            t.Trans_Status,
             v.Order_No,
             c.Full_Name,
             c.Contact_No,
@@ -50,15 +51,15 @@
             i.ISE_Name,
             v.MP_Name,
             t.Trans_Date,
-            t.Option_Type";
+            t.Option_Type ";
 
     $joins = "
         LEFT JOIN customer_information c ON t.Customer_No = c.Customer_No
         LEFT JOIN vehicle_information v ON t.VIN = v.VIN
         LEFT JOIN vw_insurance_staff i ON t.ISE_No = i.ISE_No";
 
-        $rbUserFilter = '';
-$nbUserFilter = '';
+    $rbUserFilter = '';
+    $nbUserFilter = '';
 
 if ((int)$userid !== 1) {
     $rbUserFilter = " AND t.ISE_No = :userid_rb";
@@ -146,7 +147,6 @@ if ((int)$userid !== 1) {
 		$stmt->bindValue(':datefrom', $datefrom);
 		$stmt->bindValue(':dateto', $dateto);
 	}
-
 
 	// Execute
 	$stmt->execute();

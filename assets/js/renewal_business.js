@@ -2209,7 +2209,23 @@ function loadMortgagee(insuranceno) {
 
 
 
+
 $(document).ready(function () {
+  // HELPER FUNCTION FORMATTING
+  function renderNA(data, type) {
+    if (type !== 'display') return data;
+    return (data === null || data === undefined || String(data).trim() === '') ? 'N/A' : data;
+  }
+
+  function renderDate(data, type) {
+    if (type !== 'display') return data;
+    if (data === null || data === undefined || String(data).trim() === '' ||
+        String(data).startsWith('0000-00-00')) return 'N/A';
+    var m = String(data).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return data;
+    return new Date(m[1], m[2] - 1, m[3])
+      .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
 
   const $filter = $('#dpFilterSelect');
   let dpfiltervalue = $filter.val(); // value on page load
@@ -2243,26 +2259,26 @@ $(document).ready(function () {
         }
       },                                   // <-- closes ajax
       columns: [
-        { data: "Insurance_No", name: "Insurance_No", defaultContent: "- - -" },
-        { data: "Customer_No", name: "Customer_No", defaultContent: "- - -" },
+        { data: "Insurance_No", name: "Insurance_No", defaultContent: "N/A", render: renderNA },
+        { data: "Customer_No",  name: "Customer_No",  defaultContent: "N/A", render: renderNA },
 
         // Conditional columns: shown only when the value matches
-        { data: "Trans_Date", name: "Trans_Date", defaultContent: "- - -",
+        { data: "Trans_Date", name: "Trans_Date", defaultContent: "N/A", render: renderDate,
           visible: dpfiltervalue === "trans_date" },
-        { data: "Issue_Date", name: "Issue_Date", defaultContent: "- - -",
+        { data: "Issue_Date", name: "Issue_Date", defaultContent: "N/A", render: renderDate,
           visible: dpfiltervalue === "issue_date" },
-        { data: "Start_Date", name: "Start_Date", defaultContent: "- - -",
+        { data: "Start_Date", name: "Start_Date", defaultContent: "N/A", render: renderDate,
           visible: dpfiltervalue === "incep_date" },
-        { data: "Policy_Expiration", name: "Policy_Expiration", defaultContent: "- - -",
+        { data: "Policy_Expiration", name: "Policy_Expiration", defaultContent: "N/A", render: renderDate,
           visible: dpfiltervalue === "polexpire_date" },
- 
-        { data: "Full_Name", name: "Full_Name", defaultContent: "- - -" },
-        { data: "Contact_No", name: "Contact_No", defaultContent: "- - -" },
-        { data: "VIN", name: "VIN", defaultContent: "- - -" },
-        { data: "CS_No", name: "CS_No", defaultContent: "- - -" },
-        { data: "Insurance_Company", name: "Insurance_Company", defaultContent: "- - -" },
-        { data: "ISE_Name", name: "ISE_Name", defaultContent: "- - -" },
-        { data: "MP_Name", name: "MP_Name", defaultContent: "- - -" }
+
+        { data: "Full_Name",         name: "Full_Name",         defaultContent: "N/A", render: renderNA },
+        { data: "Contact_No",        name: "Contact_No",        defaultContent: "N/A", render: renderNA },
+        { data: "VIN",               name: "VIN",               defaultContent: "N/A", render: renderNA },
+        { data: "CS_No",             name: "CS_No",             defaultContent: "N/A", render: renderNA },
+        { data: "Insurance_Company", name: "Insurance_Company", defaultContent: "N/A", render: renderNA },
+        { data: "ISE_Name",          name: "ISE_Name",          defaultContent: "N/A", render: renderNA },
+        { data: "MP_Name",           name: "MP_Name",           defaultContent: "N/A", render: renderNA }
       ],
       columnDefs: [
         {
@@ -3761,6 +3777,28 @@ function LoadCustomerInfoDisplay() {
   });
 }
 
+// HELPER FUNCTIONS FOR RENDERING DATA ON TABLE LOGS
+// Empty -> N/A
+function renderNA(data, type) {
+  if (type !== 'display') return data;                 // keep sorting/searching on raw value
+  return (data === null || data === undefined || String(data).trim() === '') ? 'N/A' : data;
+}
+
+// Date -> "December 18, 2026" (no timestamp), empty -> N/A
+function renderDate(data, type) {
+  if (type !== 'display') return data;                 // sorts correctly on the raw value
+  if (data === null || data === undefined || String(data).trim() === '' ||
+      String(data).startsWith('0000-00-00')) return 'N/A';
+
+  // Parse "YYYY-MM-DD HH:mm:ss" manually to avoid timezone shifts
+  var m = String(data).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return data;                                 // unexpected format, show as is
+
+  var d = new Date(m[1], m[2] - 1, m[3]);
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+
 function LoadCallLogsData() {
   // If DataTable exists, destroy it and reinitialize
   if ($.fn.dataTable.isDataTable('#table_logs')) {
@@ -3794,19 +3832,19 @@ function LoadCallLogsData() {
       "data": {insuranceno:insuranceno}
     },
     "columns": [
-      { "data": "urutan" },
-      { "data": "Call_LogID" },
-      { "data": "Call_Log_Date" },
-      { "data": "Insurance_No" },
-      { "data": "Customer_Name" },
-      { "data": "Contact_No" },
-      { "data": "VIN" },
-      { "data": "Communication_Type" },
-      { "data": "Call_Status" },
-      { "data": "Reason_Desc" },
-      { "data": "Promised_Pay_Date" },
-      { "data": "Call_Remarks" },
-      { "data": "User_Name" }
+        { "data": "urutan" },
+        { "data": "Call_LogID",           "render": renderNA },
+        { "data": "Call_Log_Date",        "render": renderDate },
+        { "data": "Insurance_No",         "render": renderNA },
+        { "data": "Customer_Name",        "render": renderNA },
+        { "data": "Contact_No",           "render": renderNA },
+        { "data": "VIN",                  "render": renderNA },
+        { "data": "Communication_Type",   "render": renderNA },
+        { "data": "Call_Status",          "render": renderNA },
+        { "data": "Reason_Desc",          "render": renderNA },
+        { "data": "Promised_Pay_Date",    "render": renderDate },
+        { "data": "Call_Remarks",         "render": renderNA },
+        { "data": "User_Name",            "render": renderNA }
     ],
     "columnDefs": [
       {
@@ -4603,6 +4641,7 @@ $(document).on("click", ".btnremovepay-n", function () {
 
 $(document).on( "click", "#btneditstatus", function () {
   editstatus = true;
+  FormClearStatus();
   FormDisableStatus(false);
 });
 
@@ -4890,17 +4929,21 @@ function FetchCall(callsid,reasonid) {
   }
 }
 
-$(document).on( "change", "#cbocallreason", function () {
+$(document).on("change", "#cbocallreason", function () {
   var callreason = $("#cbocallreason :selected").text();
+  var $row = $("#dpppdate").closest(".row");
+
   if (editcall == true) {
     if (callreason == 'CONFIRM RENEWAL') {
-      $("#dpppdate").attr("disabled",false);
+      $row.show();
+      $("#dpppdate").attr("disabled", false);
     } else {
-      $("#dpppdate").attr("disabled",true);
-      $("#dpppdate").val("");
+      $row.hide();
+      $("#dpppdate").attr("disabled", true).val("");
     }
   } else {
-    $("#dpppdate").attr("disabled",true);
+    $row.hide();
+    $("#dpppdate").attr("disabled", true);
   }
 });
 /////////////// END COMBO BOX EVENT ///////////////////
@@ -6358,10 +6401,9 @@ $(document).on( "click", ".btnstatus", function () {
 
 $(document).on( "click", ".btncall", function () {
   insuranceno = $(this).attr('insuranceno');
-
   FormClearCall();
-  LoadCustomerInfoDisplay(xcustno);
   LoadCallData(insuranceno);
+  LoadCustomerInfoDisplay(xcustno);
   FormDisableCall(true);
 });
 
@@ -6573,7 +6615,7 @@ $(document).on("click", "#btnupdatecall", function () {
         }, function () {
           editcall = false;
           FormDisableCall(true);
-          LoadCallData();
+          // LoadCallData();
           $(".iziModal-wrap").scrollTop(0);
 
           if ($.fn.dataTable.isDataTable('#table_trans')) {

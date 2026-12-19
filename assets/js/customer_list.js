@@ -898,9 +898,6 @@ function LoadAccountHistory(custno) {
         }
       },
 
-      { data: "Mortgage" },
-      { data: "Insurance_Company" },
-
       { data: "Issue_Date",
         render: function (data) {
           return getDateFormatted(data).toUpperCase();
@@ -917,8 +914,12 @@ function LoadAccountHistory(custno) {
           return getDateFormatted(data).toUpperCase();
         }
       },
+
+      { data: "Mortgage" },
+      { data: "Insurance_Company" },
+
       { data: "VIN" },
-      { data: "Option_Type" }      
+      // { data: "Option_Type" }      
     ],
     columnDefs: [
       {

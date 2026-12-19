@@ -27,7 +27,7 @@
         ============================================================ */
         $updateStatus = $conn->prepare("
             UPDATE transactions_nb SET
-                Trans_Status = :transstatus,
+                Accounting_status = :transstatus,
                 Trans_Status_Remarks = :transsremarks,
                 Trans_Status_Date = NOW(),
                 User_ID = :userid

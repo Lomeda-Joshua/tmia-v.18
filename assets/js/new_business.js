@@ -351,8 +351,8 @@ $(document).ready( function () {
 
   /* MODAL MODIFY CHANGE STATUS */
   $("#modal-modify-status").iziModal({
-    title: 'Modify / Change Transaction Status',
-    subtitle: 'Fill out all details required here.',
+    title: 'Modify / Change documentation Status',
+    subtitle: 'Fill out and modify documentation details required here.',
     headerColor: 'linear-gradient(0deg, #505050, #bbb, #505050)',
     icon: 'fa-solid fa-chart-bar',
     iconColor: '#000',
@@ -1494,7 +1494,7 @@ function LoadTransactionData() {
       },
       {
         // long text columns: truncate and escape
-        targets: [6, 12, 13, 14],
+        targets: [13, 14],
         render: function(data, type, row, meta) {
           if (type !== 'display' || typeof data !== 'string') return data;
 
@@ -2186,6 +2186,8 @@ function LoadVehicleInfo() {
   $(".box-body").validator('reset');
 }
 
+
+
 function LoadVehicleEDAFSAPInfo() {
   $.ajax({
     type:"POST",
@@ -2500,7 +2502,7 @@ function LoadStatusData() {
           }
         }
 
-        setSelectOption("#cbotransstatus", value.Trans_Status, value.Trans_Status); 
+        setSelectOption("#cbotransstatus", value.Accounting_status, value.Accounting_status); 
         $("#txttranssremarks").val(value.Trans_Status_Remarks);
       });
     }
@@ -5238,6 +5240,7 @@ $(document).on( "click", "#btncancelcall", function () {
   $(".iziModal-wrap").scrollTop(0); 
 });
 
+
 $(document).on("click", "#btnupdatecall", function () {
   var insuranceno = $("#txtinsuranceno").val();
   var commid = $("#cbomodecomm").val();
@@ -5636,6 +5639,26 @@ $(document).on("click", "#btnsubmit", function () {
                 }
 
                 // ======================================================
+                // COVERAGE
+                // ======================================================
+                const coverages = [];
+                $("#tblcoverage tbody tr").each(function () {
+                  coverages.push({
+                    coverage:    $(this).find(".cov-name").val(),
+                    sum_insured: $.trim($(this).find(".cov-sum").val()),   // may be text, e.g. "As per policy"
+                    premium:     RemoveNumFormat($(this).find(".cov-premium").val())
+                  });
+                });
+
+                const coverageFields = {
+                  coverages:        JSON.stringify(coverages),
+                  coverage_premium: getNum("#txtpremiumtotal"),
+                  vat:              getNum("#txtvat"),
+                  doc_stamp_tax:    getNum("#txtdst"),
+                  local_tax:        getNum("#txtlocaltax")
+                };
+
+                // ======================================================
                 // INSURER INFO
                 // ======================================================
                 const insurerFields = {
@@ -5649,6 +5672,18 @@ $(document).on("click", "#btnsubmit", function () {
                   // mortaddress: getUpper("#txtmortaddress"),
                   // selectedPromo: $('input[name="promo"]:checked').val() === "YES" ? 1 : 0
                 };
+
+                // Coverage rows: require a Premium on each row
+                const coverageRowChecks = [];
+                $("#tblcoverage tbody tr").each(function () {
+                  const name  = $(this).find(".cov-name").val();
+                  const $prem = $(this).find(".cov-premium");
+                  coverageRowChecks.push({
+                    value: $.trim($prem.val()),
+                    selector: $prem,                     // jQuery element works, so the focus goes to that row
+                    message: "Please fill out Premium for " + name + "."
+                  });
+                });
 
                 if (!runValidation([
                   { value: insurerFields.instype, selector: "#cboinstype", message: "Please fill out Insurance Type." },

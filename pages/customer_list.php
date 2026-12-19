@@ -779,13 +779,14 @@
               <tr class="tableheader">
                   <th>Insurance no</th>
                   <th>Gross Premium</th>
-                  <th>Mortgagee</th>
-                  <th>Insurance Company</th>
                   <th>Issue date</th>
                   <th>Inception date</th>
                   <th>Policy expiration</th>
+                  <th>Mortgagee</th>
+                  <th>Insurance Company</th>
+                 
                   <th>VIN</th>
-                  <th>Option Type</th>
+                  <!-- <th>Option Type</th> -->
                   
                   
               </tr>

@@ -10,9 +10,10 @@
   $db_handle = new DBController();
   $conn = $db_handle->openConnection();
 
-  $query ="SELECT 
+$query = "SELECT 
               COUNT(CASE WHEN Trans_Status = 'PENDING' THEN 1 END) AS Pending_Counts,
-              COUNT(CASE WHEN Policy_Expiration BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 90 DAY) THEN 1 END) AS Expiring_Counts
+              COUNT(CASE WHEN Policy_Expiration BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 90 DAY)
+                      AND (Trans_Status IS NULL OR Trans_Status <> 'RENEWED') THEN 1 END) AS Expiring_Counts
            FROM transactions_nb";
 
   // Prepare the statement 

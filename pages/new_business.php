@@ -307,7 +307,7 @@
               <th>Insurance No.</th>
               <th>Inception date</th>
               <th>Policy expiration</th>
-              <th>Status</th>
+              <th>Documentation Status</th>
               <th>Customer No.</th>
               <th>Customer Name</th>
               <th>Contact No.</th>
@@ -2139,6 +2139,7 @@
       </div>
     </div>
     <!-- END MODAL CALL STATUS -->
+     
     <!-- MODAL CALL LOGS -->
     <div id="modal-logs" aria-hidden="false" role="dialog" class="iziModal isAttached hasScroll">
       <div class="box">
