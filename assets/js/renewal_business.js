@@ -32,6 +32,7 @@ var activeVehTab;
 // CUstom flags added
 var renewal_flag = 0;
 let searchFlag = 0;
+let policy_source;
 
 
 ///////////////////////// FIRST LOAD SCRIPT ////////////////////////////////////
@@ -1549,7 +1550,17 @@ function LoadTransactionData() {
           }
       },
       { data: "Customer_No" },
-      { data: "Full_Name" },
+
+      {
+        data: null,
+        defaultContent: "",
+        render: function (d, t, row) {
+          const last  = (row.Last_Name  || "").trim();
+          const first = (row.First_Name || "").trim();
+          return (last && first) ? last + ", " + first : (last || first);
+        }
+      },
+
       { data: "Contact_No" },
       { data: "VIN" },
       { data: "CS_No" },
@@ -1560,7 +1571,10 @@ function LoadTransactionData() {
       { data: "ISE_Name" },
       { data: "MP_Name" },
       { data: "Call_Attempts" },
-      // { data: "button" }
+      {   data: "button",
+          targets: 7,
+          width: "70px"
+      }
     ],
     columnDefs: [
       {
@@ -3771,7 +3785,7 @@ function LoadCustomerInfoDisplay() {
         xcustno = value.Customer_No;
         $("#txtsfcustname").val(value.Full_Name);
         $("#txtsfcontactno").val(value.Contact_No);
-        $("#txtsfvin").val(value.Contact_No);
+        $("#txtsfvin").val(value.VIN);
       });
     }
   });
@@ -6414,13 +6428,18 @@ $(document).on( "click", ".btncalllog", function () {
 
 $(document).on( "click", ".btnedit", function () {
   insuranceno = $(this).attr('insuranceno');
+  policy_source = insuranceno.slice(0, 2);
+  let targetUrl;
   
   if (policy_source === "NB") {
     targetUrl = "new_business_modify.php";
   } else if (policy_source === "RB") {
     targetUrl = "renewal_business_modify.php";
   } else {
-    console.warn("Unexpected insurance number prefix:", insuranceno);
+      console.error("Unexpected policy source:", {
+        policy_source,
+        insuranceno
+      });
   }
   
   $.post("send_variable.php", { insuranceno:insuranceno }).done(function(data) {

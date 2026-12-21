@@ -11,6 +11,7 @@ header('Cache-Control: no-store');
 function json_out($payload, $status = 200)
 {
     http_response_code($status);
+    header('Content-Type: application/json');
     echo json_encode($payload);
     exit;
 }
@@ -25,9 +26,11 @@ if (
     json_out(['error' => 'Unauthorized'], 401);
 }
 
-$userId = $_SESSION['userid'];
+$userid   = (int) $_SESSION['userid'];
 $userRole = isset($_SESSION['role']) ? strtoupper(trim((string) $_SESSION['role'])) : ''; // TODO: confirm key/values against fetch_insurance_expiry.php
-$restrictByStaff = !empty($userId) && $userRole === 'INSURANCE STAFF';
+
+// User 1 sees everything; everyone else only sees their own ISE_No records
+$restrictByStaff = ($userid !== 1);
 
 try {
     require_once __DIR__ . '/../config/newdbcontroller.php';
@@ -51,6 +54,8 @@ try {
                 t.Policy_Expiration,
                 t.ISE_No,
                 c.Full_Name,
+                c.Last_Name,
+                c.First_Name,
                 c.Contact_No,
                 v.CS_No,
                 v.Plate_No,
@@ -64,7 +69,7 @@ try {
             WHERE COALESCE(t.Trans_Status, '') NOT IN ('COMPLETED', 'PENDING')";
 
         if ($restrictByStaff) {
-            $sql .= " WHERE t.ISE_No = {$iseParam}";
+            $sql .= " AND t.ISE_No = {$iseParam}";
         }
 
         return $sql;
@@ -78,8 +83,8 @@ try {
     $stmt = $pdo->prepare($sql);
 
     if ($restrictByStaff) {
-        $stmt->bindValue(':ise_rb', $userId);
-        $stmt->bindValue(':ise_nb', $userId);
+        $stmt->bindValue(':ise_rb', $userid);
+        $stmt->bindValue(':ise_nb', $userid);
     }
 
     $stmt->execute();

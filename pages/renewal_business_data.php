@@ -79,6 +79,7 @@ if ((int)$userid !== 1) {
                 GROUP BY Insurance_No
             ) a ON t.Insurance_No = a.Insurance_No
             WHERE COALESCE(t.Trans_Status, '') NOT IN ('RENEWED', 'COMPLETED')
+            {$rbUserFilter}
 
             UNION ALL
 
@@ -92,8 +93,10 @@ if ((int)$userid !== 1) {
                 GROUP BY Insurance_No
             ) a ON t.Insurance_No = a.Insurance_No
             WHERE COALESCE(t.Trans_Status, '') NOT IN ('RENEWED', 'COMPLETED')
+            {$nbUserFilter}
         ) t
     ";
+    
     $conditions = [];
 
     // Build dynamic WHERE conditions
@@ -108,7 +111,7 @@ if ((int)$userid !== 1) {
             t.Order_No LIKE :orderno OR 
             t.CS_No LIKE :csno OR 
             t.Plate_No LIKE :plateno OR 
-            t.Vehicle_Customer_No LIKE :custno OR 
+            t.Customer_No LIKE :custno OR 
             t.Full_Name LIKE :fullname
         )";
     } elseif ($chkall == 0 && isValidDate($datefrom) && isValidDate($dateto)) {
@@ -148,6 +151,11 @@ if ((int)$userid !== 1) {
 		$stmt->bindValue(':dateto', $dateto);
 	}
 
+    if ((int)$userid !== 1) {
+        $stmt->bindValue(':userid_rb', $userid);
+        $stmt->bindValue(':userid_nb', $userid);
+    }
+
 	// Execute
 	$stmt->execute();
 	$data = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -180,13 +188,13 @@ if ((int)$userid !== 1) {
 
             // --- Action buttons ---
             $buttons  = '';
-            if ($row['Option_Type'] == 'PAID') {
+           /*  if ($row['Option_Type'] == 'PAID') {
                 $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnpay" data-toggle="tooltip" title="Payment"><i class="fa-solid fa-peso-sign"></i></label>';
-            }
-            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnnetrem" data-toggle="tooltip" title="Gross Premium / Net Rem"><i class="fa-solid fa-money-bill-transfer"></i></label>';        
+            } */
+          /*   $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnnetrem" data-toggle="tooltip" title="Gross Premium / Net Rem"><i class="fa-solid fa-money-bill-transfer"></i></label>';        
             $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnstatus" data-toggle="tooltip" title="Change Status"><i class="fa-solid fa-chart-bar"></i></label>';
             $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncall" data-toggle="tooltip" title="View & Call"><i class="fa-solid fa-phone"></i></label>';
-            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncalllog" data-toggle="tooltip" title="View Call Logs"><i class="fa-solid fa-volume-control-phone"></i></label>';
+            $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btncalllog" data-toggle="tooltip" title="View Call Logs"><i class="fa-solid fa-volume-control-phone"></i></label>'; */
             $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btnedit" data-toggle="tooltip" title="View & Modify"><i class="fa fa-edit"></i></label>';
             $buttons .= '<label insuranceno="' . $insuranceno . '" class="btn btn-success btn-action btndelete" data-toggle="tooltip" title="Delete"><i class="fa-regular fa-trash-can"></i></label>';
 

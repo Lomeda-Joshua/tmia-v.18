@@ -40,6 +40,7 @@
                         <select id="cbocategory" class="form-control input-sm" required="required" data-error="Category is required.">
                           <option Value="">PLEASE SELECT</option>
                           <option Value="DETAILED REPORT" selected>DETAILED REPORT</option>
+                          <option Value="CALL LOG REPORTS">CALL LOG REPORTS</option>
                         </select>
                         <div class="help-block with-errors"></div>
                       </div>
@@ -135,6 +136,7 @@
                   </div>
                 </div>
                 <div class="box-body">
+                  
                   <div id="viewreportDetail" hidden>
                     <center><h3>Detailed Report</h3></center>
                     <table id="table_detail" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
@@ -159,6 +161,33 @@
                       </thead>
                     </table>
                   </div>
+
+                  <div id="viewreportDetail" hidden>
+                    <center><h3>Detailed Report</h3></center>
+                    <table id="table_detail" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
+                      <thead>
+                        <tr class="tableheader">
+                          <th>#</th>
+                          <th>Insurance No</th>
+                          <th>Trans. Date & Time</th>
+                          <th>Status</th>
+                          <th>Customer No</th>
+                          <th>Customer Name</th>
+                          <th>Contact No.</th>
+                          <th>VIN</th>
+                          <th>CS No.</th>
+                          <th>Plate No.</th>
+                          <th>Model</th>
+                          <th>Variant</th>
+                          <th>Insurance Partner</th>
+                          <th>I.S.E</th>
+                          <th>User</th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+
+
                 </div>
               </div>
               <!-- /.box-body -->

@@ -380,7 +380,7 @@
               <th>I.S.E</th>
               <th>MP Name</th>
               <th>Call Attempts</th>
-              <!-- <th>Action</th> -->
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>

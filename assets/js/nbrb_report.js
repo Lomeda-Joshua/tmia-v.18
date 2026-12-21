@@ -212,6 +212,16 @@ var table;
         LoadDetailedReport(); // initial load
     }
 
+
+    if (category === "CALL LOG REPORTS") {
+        alert("hello");
+        // $("#viewreportDetail").show();
+        LoadDetailedReport(); // initial load
+    }
+
+
+
+
     /* ==========================
        ADJUST COLUMNS FOR RESPONSIVE TABLES
     ========================== */
@@ -325,6 +335,77 @@ function renderStatus(data) {
 
 
 function LoadDetailedReport(){
+  if ($.fn.DataTable.isDataTable('#table_detail')) {
+      $('#table_detail').DataTable().clear().destroy();
+  }
+
+  $.ajax({
+      url: "nbrb_report_detailed.php",
+      type: "POST",
+      data: {
+          category: $("#cbocategory").val(),
+          bustype: $("#cbobustype").val(),
+          transtatus: $("#cbotranstatus").val(),
+          datefrom: $("#dpdatefrom").val(),
+          dateto: $("#dpdateto").val()
+      },
+      columnDefs: [
+          { targets: "_all", defaultContent: EMPTY_TEXT, render: renderText }
+      ],
+      dataType: "json",
+      success: function(response){
+          $('#table_detail').DataTable({
+              data: response,
+              deferRender: true,
+              pageLength: 10,
+              scrollY: "500px",
+              scrollX: true,
+              scrollCollapse: true,
+              fixedHeader: true,
+              fixedColumns: { left: 1 },
+              // responsive: true,
+              columns:[
+                  {data:"urutan", title:"#"},
+                  {data:"Insurance_No", title:"Insurance No"},
+                  {data:"Trans_Date", title:"Transaction Date", render: renderDate},
+                  {data:"Trans_Status", title:"Status"},
+                  {data:"Customer_No", title:"Customer No"},
+                  {data:"Full_Name", title:"Full Name"},
+                  {data:"Contact_No", title:"Contact No"},
+                  {data:"VIN", title:"VIN"},
+                  {data:"CS_No", title:"CS No"},
+                  {data:"Plate_No", title:"Plate No"},
+                  {data:"Model", title:"Model"},
+                  {data:"Variant", title:"Variant"},
+                  {data:"Insurance_Company", title:"Insurance Company"},
+                  {data:"ISE_Name", title:"ISE Name"},
+                  {data:"User_Full_Name", title:"User"}
+              ],
+              order:[[2,"asc"]]
+          });
+
+          $("#modalloading").modal("hide");
+
+          swal({
+              title: "Done!",
+              text: "Report loaded successfully.",
+              icon: "success",
+              button: "OK"
+          });
+          
+          $("#btnprocess").prop("disabled", false); // Re-enable button
+          $("#btnexportxls").prop("disabled", false);
+      },
+      error: function(xhr, error, thrown){
+          $("#modalloading").modal("hide");
+          swal("Error", "Failed loading data: " + thrown, "error");
+      }
+  });
+}
+
+
+
+function LoadCallLogReport(){
   if ($.fn.DataTable.isDataTable('#table_detail')) {
       $('#table_detail').DataTable().clear().destroy();
   }

@@ -13,7 +13,14 @@
   $data = [];
 
   if(isset($_POST['custno'])) {
-    $query ="SELECT * FROM vw_customer_information WHERE Customer_No = :custno";
+        $query = "SELECT vw_customer_information.*,
+                     vehicle_information.VIN,
+                     vehicle_information.CS_No,
+                     vehicle_information.Plate_No
+              FROM vw_customer_information
+              LEFT JOIN vehicle_information
+                     ON vehicle_information.Customer_No = vw_customer_information.Customer_No
+              WHERE vw_customer_information.Customer_No = :custno";
 
     // Prepare the statement
   	$stmt = $conn->prepare($query);

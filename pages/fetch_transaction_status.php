@@ -12,7 +12,12 @@
 
   if (isset($_POST['businesstype'])) {
 
-    $query = "SELECT * FROM transaction_status WHERE Business_Type = :businesstype";
+    // ALL first, then PENDING, COMPLETED, CANCELLED, then anything else alphabetically
+    $query = "SELECT * FROM transaction_status
+              WHERE Business_Type = :businesstype
+              ORDER BY FIELD(Trans_Status, 'ALL', 'PENDING', 'COMPLETED', 'CANCELLED') = 0,
+                       FIELD(Trans_Status, 'ALL', 'PENDING', 'COMPLETED', 'CANCELLED'),
+                       Trans_Status";
 
     // Prepare and execute the statement
     $stmt = $conn->prepare($query);

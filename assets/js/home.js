@@ -285,7 +285,7 @@ $(document).ready( function () {
     });
     //==================================================//
 
-    // showData1();
+    showData1();
     // showData2();
     showChart1();
     // showChart2();
@@ -455,6 +455,7 @@ function showData1() {
           });
         }
       },
+
       { data: "TODAY", title: "Today" },
       { data: "MTD", title: "MTD" },
       { data: "YTD", title: "YTD" }
@@ -961,7 +962,7 @@ function renderCustomLegend(chart) {
 
 
 $(document).on("click","#btngo",function(){
-  // showData1();
+  showData1();
   // showData2();
   showChart1();
   // showChart2();

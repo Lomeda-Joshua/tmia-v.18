@@ -764,7 +764,13 @@ function LoadCustomerData() {
       { data: "urutan" },
       { data: "Customer_No" },
       { data: "Group" },
-      { data: "Full_Name" },
+      { data: null,
+        render: function (d, t, row) {
+          const last  = row.Last_Name  || "";
+          const first = row.First_Name || "";
+          return (last && first) ? last + ", " + first : (last || first);
+        }
+      },
       {
         data: "Birth_Date",
         render: function (data) {
@@ -774,14 +780,22 @@ function LoadCustomerData() {
       { data: "Contact_No" },
       { data: "Email_Address" },
       { data: "Full_Address" },
-      { data: "Remarks" },
+      { data: "Remarks",
+        render: function(data){
+            return data === null || data === undefined ? "N/A" : data;
+        }
+      },
       {
         data: "Active_Status",
         render: function (data) {
           return data == "1" ? "ACTIVE" : "INACTIVE";
         }
       },
-      { data: "Inactive_Date" },
+      { data: "Inactive_Date",
+        render: function(data){
+            return data == null ? "<span style='color:gray;'>N/A</span>" : data;
+        }
+      },
       { data: "button" }
     ],
     columnDefs: [

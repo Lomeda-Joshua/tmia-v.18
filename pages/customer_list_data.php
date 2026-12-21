@@ -19,7 +19,7 @@
 	$requestPath = $_SERVER['REQUEST_URI'] ?? '';
 
 	// Base WHERE clause
-	$whereClause = "WHERE vw_customer_information.Full_Name IS NOT NULL ";
+	$whereClause = "WHERE customer_information.Last_Name IS NOT NULL ";
 	$params = [];
 
 	// Dynamic search conditions
@@ -51,26 +51,28 @@
 		];
 
 	} elseif (strlen($btnselect) === 1 && ctype_alpha($btnselect)) {
-
-		$whereClause .= " AND TRIM(vw_customer_information.Full_Name) LIKE :alpha";
+		$whereClause .= " AND TRIM(customer_information.Last_Name) LIKE :alpha";
 		$params[':alpha'] = $btnselect . '%';
 
 	} elseif ($btnselect === '[0-9]') {
-
-		$whereClause .= " AND TRIM(vw_customer_information.Full_Name) REGEXP '^[0-9]'";
+		$whereClause .= " AND TRIM(customer_information.Last_Name) REGEXP '^[0-9]'";
 
 	} elseif ($btnselect === '[SPECIAL CHAR]') {
+		$whereClause .= " AND TRIM(customer_information.Last_Name) REGEXP '^[^a-zA-Z0-9]'";
 
-		$whereClause .= " AND TRIM(vw_customer_information.Full_Name) REGEXP '^[^a-zA-Z0-9]'";
 	}
 
 
 	// Prepare SQL query
-	$query = "
-		SELECT vw_customer_information.*
-		FROM vw_customer_information
-		$whereClause
-	";
+	    $query = "
+        SELECT vw_customer_information.*,
+               customer_information.Last_Name,
+               customer_information.First_Name
+        FROM vw_customer_information
+        LEFT JOIN customer_information
+               ON customer_information.Customer_No = vw_customer_information.Customer_No
+        $whereClause
+    ";
 
 	$stmt = $conn->prepare($query);
 
