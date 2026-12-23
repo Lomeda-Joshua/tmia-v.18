@@ -32,9 +32,9 @@
               <div class="box center">
                 <!-- /.box-header -->
                 <!-- form start -->
-                <div class="box-body ">
+                <div class="box-body">
                   <div class="row">
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                       <div class="form-group">
                         <label for="cbocategory">Category *</label>
                         <select id="cbocategory" class="form-control input-sm" required="required" data-error="Category is required.">
@@ -45,6 +45,20 @@
                         <div class="help-block with-errors"></div>
                       </div>
                     </div>
+                    
+                    <div class="col-md-1">
+                      <div class="form-group">
+                        <label for="cboDateCategory">Date Category *</label>
+                        <select id="cboDateCategory" class="form-control input-sm" required="required" data-error="Date Category is required.">
+                          <option Value="">PLEASE SELECT</option>
+                          <option Value="ISSUE" selected>ISSUE DATE</option>
+                          <option Value="INCEPTION_DATE">INCEPTION DATE</option>
+                          <option Value="POLICY_EXPIRATION_DATE">POLICY EXPIRATION DATE</option>
+                        </select>
+                        <div class="help-block with-errors"></div>
+                      </div>
+                    </div>
+
                     <div class="col-md-2">
                       <div class="form-group">
                         <label for="cbobustype">Insurance Type *</label>
@@ -162,28 +176,9 @@
                     </table>
                   </div>
 
-                  <div id="viewreportDetail" hidden>
+                  <div id="callLogReportDetail" hidden>
                     <center><h3>Detailed Report</h3></center>
-                    <table id="table_detail" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
-                      <thead>
-                        <tr class="tableheader">
-                          <th>#</th>
-                          <th>Insurance No</th>
-                          <th>Trans. Date & Time</th>
-                          <th>Status</th>
-                          <th>Customer No</th>
-                          <th>Customer Name</th>
-                          <th>Contact No.</th>
-                          <th>VIN</th>
-                          <th>CS No.</th>
-                          <th>Plate No.</th>
-                          <th>Model</th>
-                          <th>Variant</th>
-                          <th>Insurance Partner</th>
-                          <th>I.S.E</th>
-                          <th>User</th>
-                        </tr>
-                      </thead>
+                    <table id="table_callLog" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
                     </table>
                   </div>
 

@@ -31,6 +31,14 @@ var table;
       $(this).trigger("change");
     });
 
+    $("#cboDateCategory").select2({
+      allowClear: false,
+      width: "100%",
+      placeholder: "PLEASE SELECT"
+    }).on('select2:close', function() {
+      $(this).trigger("change");
+    });
+
     $("#cbobustype").select2({
       allowClear: false,
       width: "100%",
@@ -168,6 +176,7 @@ var table;
 
     // Read input values
     var category   = $("#cbocategory").val();
+    var dateCategory  = $("#cboDateCategory").val();
     var bustype    = $("#cbobustype").val();
     var transtatus = $("#cbotranstatus").val();
     var datefrom   = $("#dpdatefrom").val();
@@ -208,18 +217,19 @@ var table;
        LOAD REPORT
     ========================== */
     if (category === "DETAILED REPORT") {
-        $("#viewreportDetail").show();
-        LoadDetailedReport(); // initial load
+
+        $("#viewreportDetail").prop("hidden", false).show();
+        $("#callLogReportDetail").prop("hidden", true).hide();
+
+        LoadDetailedReport();
+
+    }else if (category === "CALL LOG REPORTS") {
+
+        $("#callLogReportDetail").prop("hidden", false).show();
+        $("#viewreportDetail").prop("hidden", true).hide();
+
+        LoadCallLogReport();
     }
-
-
-    if (category === "CALL LOG REPORTS") {
-        alert("hello");
-        // $("#viewreportDetail").show();
-        LoadDetailedReport(); // initial load
-    }
-
-
 
 
     /* ==========================
@@ -229,6 +239,8 @@ var table;
         .DataTable()
         .columns.adjust()
         .responsive.recalc();
+
+
   });
 
   $(document).on("click","#btnexportxls",function(){
@@ -239,7 +251,7 @@ var table;
     var dateto     = $("#dpdateto").val();
 
     if(category === "DETAILED REPORT"){
-
+ 
         var url = "nbrb_report_detailed_exportxls.php"
             + "?category="   + encodeURIComponent(category)
             + "&bustype="    + encodeURIComponent(bustype)
@@ -257,7 +269,26 @@ var table;
             confirmButtonText: "OK"
         });
 
-    }else{
+    } else if( category === "CALL LOG REPORTS" ){
+
+          var url = "nbrb_call_report_exportxls.php"
+            + "?category="   + encodeURIComponent(category)
+            + "&bustype="    + encodeURIComponent(bustype)
+            + "&transtatus=" + encodeURIComponent(transtatus)
+            + "&datefrom="   + encodeURIComponent(datefrom)
+            + "&dateto="     + encodeURIComponent(dateto);
+
+        window.location.href = url;
+
+        swal({
+            title: "Downloaded!",
+            text: "Report successfully exported.",
+            type: "success",
+            confirmButtonColor: "#00a65a",
+            confirmButtonText: "OK"
+        });
+
+    } else{
 
         swal({
             title: "Invalid Category",
@@ -403,59 +434,54 @@ function LoadDetailedReport(){
   });
 }
 
-
-
-function LoadCallLogReport(){
-  if ($.fn.DataTable.isDataTable('#table_detail')) {
-      $('#table_detail').DataTable().clear().destroy();
+function LoadCallLogReport() {
+  if ($.fn.DataTable.isDataTable('#table_callLog')) {
+      $('#table_callLog').DataTable().clear().destroy();
+      $('#table_callLog').empty();            // needed because columns/titles change
   }
 
+  const fmtDate = d => d ? getDateFormatted(d).toUpperCase() : "";
+
   $.ajax({
-      url: "nbrb_report_detailed.php",
+      url: "nbrb_call_report_detailed.php",
       type: "POST",
       data: {
           category: $("#cbocategory").val(),
           bustype: $("#cbobustype").val(),
           transtatus: $("#cbotranstatus").val(),
           datefrom: $("#dpdatefrom").val(),
-          dateto: $("#dpdateto").val()
+          dateto: $("#dpdateto").val(),
+          dateCategory: $("#cboDateCategory").val()
       },
-      columnDefs: [
-          { targets: "_all", defaultContent: EMPTY_TEXT, render: renderText }
-      ],
-      dataType: "json",
-      success: function(response){
-          $('#table_detail').DataTable({
-              data: response,
-              deferRender: true,
-              pageLength: 10,
-              scrollY: "500px",
-              scrollX: true,
-              scrollCollapse: true,
-              fixedHeader: true,
-              fixedColumns: { left: 1 },
-              // responsive: true,
-              columns:[
-                  {data:"urutan", title:"#"},
-                  {data:"Insurance_No", title:"Insurance No"},
-                  {data:"Trans_Date", title:"Transaction Date", render: renderDate},
-                  {data:"Trans_Status", title:"Status"},
-                  {data:"Customer_No", title:"Customer No"},
-                  {data:"Full_Name", title:"Full Name"},
-                  {data:"Contact_No", title:"Contact No"},
-                  {data:"VIN", title:"VIN"},
-                  {data:"CS_No", title:"CS No"},
-                  {data:"Plate_No", title:"Plate No"},
-                  {data:"Model", title:"Model"},
-                  {data:"Variant", title:"Variant"},
-                  {data:"Insurance_Company", title:"Insurance Company"},
-                  {data:"ISE_Name", title:"ISE Name"},
-                  {data:"User_Full_Name", title:"User"}
-              ],
-              order:[[2,"asc"]]
-          });
-
+      success: function (response) {
           $("#modalloading").modal("hide");
+
+          $('#table_callLog').DataTable({
+            data: Array.isArray(response) ? response : [],
+            deferRender: true,
+            pageLength: 10,
+            scrollX: true,
+            autoWidth: false,
+            columnDefs: [
+                  { targets: "_all", defaultContent: "" }
+              ],
+              columns: [
+                  { data: "urutan",             title: "#" },
+                  { data: "Insurance_No",       title: "Insurance No" },
+                  { data: "Customer_Name",      title: "Customer Name" },
+                  { data: "Customer_No",        title: "Customer No" },
+                  { data: "Contact_No",         title: "Contact No" },
+                  { data: "VIN",                title: "VIN" },
+                  { data: "Communication_Type", title: "Communication" },
+                  { data: "Call_Status",        title: "Call Status" },
+                  { data: "Reason_Desc",        title: "Reason" },
+                  { data: "Promised_Pay_Date",  title: "Promised Pay Date", render: renderDate },
+                  { data: "Call_Remarks",       title: "Call Remarks" },
+                  { data: "Call_Log_Date",      title: "Call Log Date",     render: renderDate }
+
+              ],
+              order: [[11, "desc"]]            // Call_Log_Date, newest first
+          });
 
           swal({
               title: "Done!",
@@ -463,13 +489,17 @@ function LoadCallLogReport(){
               icon: "success",
               button: "OK"
           });
-          
-          $("#btnprocess").prop("disabled", false); // Re-enable button
+
+
+          $("#btnprocess").prop("disabled", false);
           $("#btnexportxls").prop("disabled", false);
       },
-      error: function(xhr, error, thrown){
+      error: function (xhr, status, thrown) {
           $("#modalloading").modal("hide");
-          swal("Error", "Failed loading data: " + thrown, "error");
+          const msg = (xhr.responseJSON && xhr.responseJSON.message) || thrown || status;
+          swal("Error", "Failed loading data: " + msg, "error");
+
+          $("#btnprocess").prop("disabled", false);
       }
   });
 }

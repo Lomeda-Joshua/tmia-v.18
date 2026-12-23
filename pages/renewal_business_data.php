@@ -41,6 +41,8 @@
             t.Trans_Status,
             v.Order_No,
             c.Full_Name,
+            c.Last_Name,
+            c.First_Name,
             c.Contact_No,
             t.VIN,
             v.CS_No,

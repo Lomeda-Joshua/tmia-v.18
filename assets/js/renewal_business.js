@@ -1553,7 +1553,6 @@ function LoadTransactionData() {
 
       {
         data: null,
-        defaultContent: "",
         render: function (d, t, row) {
           const last  = (row.Last_Name  || "").trim();
           const first = (row.First_Name || "").trim();
