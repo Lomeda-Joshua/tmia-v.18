@@ -39,6 +39,16 @@ var table;
       $(this).trigger("change");
     });
 
+
+    $("#cbocalltatus").select2({
+        allowClear: false,
+        width: "100%",
+        placeholder: "PLEASE SELECT"
+    }).on('select2:close', function() {
+        $(this).trigger("change");
+    });
+
+
     $("#cbobustype").select2({
       allowClear: false,
       width: "100%",
@@ -167,6 +177,19 @@ var table;
     }
   });
 //////////////////////////////////////////////////////
+
+
+$(document).on("change", "#cboDateCategory", function () {
+  const categoryValue = $(this).val() ?? "";
+  console.log("hello");
+});
+
+
+$(document).on("change", "#cbocategory", function () {
+  console.log("hello");
+});
+
+
 
 ////////////////////////////// BUTTONS CLICKED /////////////////////////////////
   $(document).on("click", "#btnprocess", function () {

@@ -34,7 +34,7 @@
                 <!-- form start -->
                 <div class="box-body">
                   <div class="row">
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                       <div class="form-group">
                         <label for="cbocategory">Category *</label>
                         <select id="cbocategory" class="form-control input-sm" required="required" data-error="Category is required.">
@@ -59,7 +59,7 @@
                       </div>
                     </div>
 
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                       <div class="form-group">
                         <label for="cbobustype">Insurance Type *</label>
                         <select id="cbobustype" class="form-control input-sm" required="required" data-error="Insurance Type is required.">
@@ -71,7 +71,18 @@
                         <div class="help-block with-errors"></div>
                       </div>
                     </div>
-                    <div class="col-md-2">
+                    
+                    <div class="col-md-2" id="call_status_container">
+                      <div class="form-group">
+                        <label for="cbocalltatus">Call Status *</label>
+                        <select id="cbocalltatus" class="form-control input-sm" required="required" data-error="Transaction Status is required.">
+                          <option Value="">PLEASE SELECT</option>
+                        </select>
+                        <div class="help-block with-errors"></div>
+                      </div>
+                    </div>
+
+                     <div class="col-md-1" id="trans_status_container">
                       <div class="form-group">
                         <label for="cbotranstatus">Transaction Status *</label>
                         <select id="cbotranstatus" class="form-control input-sm" required="required" data-error="Transaction Status is required.">
@@ -80,6 +91,8 @@
                         <div class="help-block with-errors"></div>
                       </div>
                     </div>
+
+
                     <div class="col-md-2">
                       <div class="form-group">
                         <label for="dpdatefrom">Date From *</label>
@@ -92,6 +105,7 @@
                         </div>
                       </div>
                     </div>
+
                     <div class="col-md-2">
                       <div class="form-group">
                         <label for="dpdateto">Date To *</label>
@@ -104,6 +118,8 @@
                         </div>
                       </div>
                     </div>
+
+                    
                     <div hidden>
                       <div class="col-md-3">
                         <div class="form-group">
